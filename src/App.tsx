@@ -1,7 +1,14 @@
+import { PomodoroProvider } from './pomodoro';
 import './App.css';
 
-function App() {
+const IntFoc = () => {
   return <></>;
-}
+};
 
-export default App;
+export default function App() {
+  return (
+    <PomodoroProvider>
+      <IntFoc />
+    </PomodoroProvider>
+  );
+}
