@@ -6,14 +6,14 @@ import {
   usePomodoroContext,
 } from '../../pomodoro';
 import { formatHHMMSS } from '../../util/helpers';
-import PhaseLabel from './PhaseLabel';
 import TimerControls from './TimerControls';
+import PhaseLabel from './TimerPhaseLabel';
 
 const Timer = () => {
   const { state, dispatch } = usePomodoroContext();
 
   const remainingSec =
-    state.currentPhase.targetTime - state.currentPhase.elapsed;
+    state.currentPhase.targetSec - state.currentPhase.elapsedSec;
 
   const isPaused = state.status === TimerStatus.Paused;
 
@@ -22,8 +22,11 @@ const Timer = () => {
       <PhaseLabel phase={state.currentPhase.phaseType} />
       <time aria-live="polite">{formatHHMMSS(remainingSec)}</time>
       <TimerControls
-        isCanReset={isCanResetPhase(state.status, state.currentPhase.elapsed)}
-        isCanSkip={isCanSkipPhase(state.status, state.currentPhase.elapsed)}
+        isCanReset={isCanResetPhase(
+          state.status,
+          state.currentPhase.elapsedSec,
+        )}
+        isCanSkip={isCanSkipPhase(state.status, state.currentPhase.elapsedSec)}
         toggleBtnText={isPaused ? 'Start' : 'Pause'}
         handleReset={() => dispatch({ type: Action.Reset, now: Date.now() })}
         handleSkip={() => dispatch({ type: Action.Skip, now: Date.now() })}

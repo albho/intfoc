@@ -1,10 +1,12 @@
 import './App.css';
-import Timer from './components/Timer';
+import Settings from './components/settings';
+import Timer from './components/timer';
 import { PomodoroProvider } from './pomodoro';
 
 const IntFoc = () => {
   return (
     <>
+      <Settings />
       <Timer />
     </>
   );

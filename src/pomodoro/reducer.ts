@@ -10,27 +10,24 @@ import {
   type TimerStatusType,
 } from './types';
 
-const getPhaseDuration = (
-  phase: PhaseType,
-  settings: PomodoroSettings,
-): number => {
+const getPhaseSec = (phase: PhaseType, settings: PomodoroSettings): number => {
   switch (phase) {
     case Phase.Focus:
-      return settings.focusDuration;
+      return settings.timer.focusSec;
     case Phase.ShortBreak:
-      return settings.shortBreakDuration;
+      return settings.timer.shortBreakSec;
     case Phase.LongBreak:
-      return settings.longBreakDuration;
+      return settings.timer.longBreakSec;
   }
 };
 
 const getNextPhaseType = (
   currentPhase: PhaseType,
   focusPhasesInCycle: number,
-  cyclesBeforeLongBreak: number,
+  numIntervalsPerCycle: number,
 ): PhaseType => {
   if (currentPhase !== Phase.Focus) return Phase.Focus;
-  return focusPhasesInCycle >= cyclesBeforeLongBreak
+  return focusPhasesInCycle >= numIntervalsPerCycle
     ? Phase.LongBreak
     : Phase.ShortBreak;
 };
@@ -39,11 +36,11 @@ const createHistoryRecord = (
   state: PomodoroState,
   now: number,
 ): PhaseRecord => {
-  const { phaseType, elapsed, targetTime } = state.currentPhase;
+  const { phaseType, elapsedSec, targetSec } = state.currentPhase;
   return {
     phaseType: phaseType,
-    elapsedDuration: elapsed,
-    targetDuration: targetTime,
+    elapsedSec,
+    targetSec,
     completedAt: now,
   };
 };
@@ -67,12 +64,13 @@ const createNextState = (
   const nextPhase = getNextPhaseType(
     state.currentPhase.phaseType,
     newFocusPhasesInCycle,
-    state.settings.cyclesBeforeLongBreak,
+    state.settings.timer.numIntervalsPerCycle,
   );
 
   const longBreakTriggered = nextPhase === Phase.LongBreak;
 
-  const isNextStartPaused = isForceStartPaused || state.settings.isAutoPause;
+  const isNextStartPaused =
+    isForceStartPaused || !state.settings.timer.isAutoStart;
 
   return {
     ...state,
@@ -85,18 +83,21 @@ const createNextState = (
     history: [...state.history, createHistoryRecord(state, now)],
     currentPhase: {
       phaseType: nextPhase,
-      elapsed: 0,
-      targetTime: getPhaseDuration(nextPhase, state.settings),
+      elapsedSec: 0,
+      targetSec: getPhaseSec(nextPhase, state.settings),
     },
   };
 };
 
-export const isCanSkipPhase = (status: TimerStatusType, elapsed: number) => {
-  return status === TimerStatus.Paused && elapsed > 0;
+export const isCanSkipPhase = (status: TimerStatusType, elapsedSec: number) => {
+  return status === TimerStatus.Paused && elapsedSec > 0;
 };
 
-export const isCanResetPhase = (status: TimerStatusType, elapsed: number) => {
-  return status === TimerStatus.Paused && elapsed > 0;
+export const isCanResetPhase = (
+  status: TimerStatusType,
+  elapsedSec: number,
+) => {
+  return status === TimerStatus.Paused && elapsedSec > 0;
 };
 
 export const pomodoroReducer = (
@@ -128,15 +129,15 @@ export const pomodoroReducer = (
       }
 
       const deltaSec = (action.now - state.lastTickAt) / 1000;
-      const newElapsed = state.currentPhase.elapsed + deltaSec;
+      const newElapsedSec = state.currentPhase.elapsedSec + deltaSec;
 
-      if (newElapsed >= state.currentPhase.targetTime) {
+      if (newElapsedSec >= state.currentPhase.targetSec) {
         return createNextState(
           {
             ...state,
             currentPhase: {
               ...state.currentPhase,
-              elapsed: state.currentPhase.targetTime,
+              elapsedSec: state.currentPhase.targetSec,
             },
           },
           action.now,
@@ -148,26 +149,26 @@ export const pomodoroReducer = (
         lastTickAt: action.now,
         currentPhase: {
           ...state.currentPhase,
-          elapsed: newElapsed,
+          elapsedSec: newElapsedSec,
         },
       };
     }
 
     case Action.Skip: {
-      return isCanSkipPhase(state.status, state.currentPhase.elapsed)
+      return isCanSkipPhase(state.status, state.currentPhase.elapsedSec)
         ? createNextState(state, action.now, { isForceStartPaused: true })
         : state;
     }
 
     case Action.Reset: {
-      return isCanResetPhase(state.status, state.currentPhase.elapsed)
+      return isCanResetPhase(state.status, state.currentPhase.elapsedSec)
         ? {
             ...state,
             status: TimerStatus.Paused,
             lastTickAt: null,
             currentPhase: {
               ...state.currentPhase,
-              elapsed: 0,
+              elapsedSec: 0,
             },
           }
         : state;
@@ -183,10 +184,10 @@ export const pomodoroReducer = (
         ...state,
         settings: newSettings,
         currentPhase:
-          state.currentPhase.elapsed === 0
+          state.currentPhase.elapsedSec === 0
             ? {
                 ...state.currentPhase,
-                targetTime: getPhaseDuration(
+                targetSec: getPhaseSec(
                   state.currentPhase.phaseType,
                   newSettings,
                 ),

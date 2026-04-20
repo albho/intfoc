@@ -6,11 +6,13 @@ import {
 } from './types';
 
 const DEFAULT_SETTINGS: PomodoroSettings = {
-  focusDuration: 25 * 60,
-  shortBreakDuration: 5 * 60,
-  longBreakDuration: 15 * 60,
-  cyclesBeforeLongBreak: 4,
-  isAutoPause: true,
+  timer: {
+    focusSec: 25 * 60,
+    shortBreakSec: 5 * 60,
+    longBreakSec: 15 * 60,
+    numIntervalsPerCycle: 4,
+    isAutoStart: false,
+  },
 };
 
 export const INITIAL_STATE: PomodoroState = {
@@ -18,8 +20,8 @@ export const INITIAL_STATE: PomodoroState = {
   settings: DEFAULT_SETTINGS,
   currentPhase: {
     phaseType: Phase.Focus,
-    elapsed: 0,
-    targetTime: DEFAULT_SETTINGS.focusDuration,
+    elapsedSec: 0,
+    targetSec: DEFAULT_SETTINGS.timer.focusSec,
   },
   lastTickAt: null,
   totalCyclesCompleted: 0,

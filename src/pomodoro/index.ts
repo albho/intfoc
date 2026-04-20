@@ -1,6 +1,11 @@
 import { PomodoroProvider, usePomodoroContext } from './Context';
 import { isCanResetPhase, isCanSkipPhase } from './reducer';
-import { Action, type PhaseType, TimerStatus } from './types';
+import {
+  Action,
+  TimerStatus,
+  type PhaseType,
+  type PomodoroSettingsTimer,
+} from './types';
 export {
   Action,
   isCanResetPhase,
@@ -9,4 +14,5 @@ export {
   TimerStatus,
   usePomodoroContext,
   type PhaseType,
+  type PomodoroSettingsTimer,
 };

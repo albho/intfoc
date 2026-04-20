@@ -22,25 +22,29 @@ export type PhaseType = (typeof Phase)[keyof typeof Phase];
 
 export type TimerStatusType = (typeof TimerStatus)[keyof typeof TimerStatus];
 
+export interface PomodoroSettingsTimer {
+  focusSec: number;
+  shortBreakSec: number;
+  longBreakSec: number;
+  numIntervalsPerCycle: number;
+  isAutoStart: boolean;
+}
+
 export interface PomodoroSettings {
-  focusDuration: number;
-  shortBreakDuration: number;
-  longBreakDuration: number;
-  cyclesBeforeLongBreak: number;
-  isAutoPause: boolean;
+  timer: PomodoroSettingsTimer;
 }
 
 export interface PhaseRecord {
   phaseType: PhaseType;
-  elapsedDuration: number;
-  targetDuration: number;
+  elapsedSec: number;
+  targetSec: number;
   completedAt: number;
 }
 
 export interface CurrentPhaseStats {
   phaseType: PhaseType;
-  elapsed: number;
-  targetTime: number;
+  elapsedSec: number;
+  targetSec: number;
 }
 
 export interface PomodoroState {

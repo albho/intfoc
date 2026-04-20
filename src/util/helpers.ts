@@ -8,4 +8,13 @@ const formatHHMMSS = (totalSec: number): string => {
   return hours > 0 ? `${hours}:${mm}:${ss}` : `${mm}:${ss}`;
 };
 
-export { formatHHMMSS };
+const secToMin = (sec: number) => sec / 60;
+
+const minToSec = (min: number) => min * 60;
+
+const strToNum = (value: string) => {
+  const num = Number(value);
+  return Number.isNaN(num) ? 0 : num;
+};
+
+export { formatHHMMSS, minToSec, secToMin, strToNum };
