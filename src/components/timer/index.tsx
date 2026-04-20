@@ -5,7 +5,7 @@ import {
   TimerStatus,
   usePomodoroContext,
 } from '../../pomodoro';
-import { formatHHMMSS } from '../../util/helpers';
+import { formatHHMMSS } from '../../utils/helpers';
 import TimerControls from './TimerControls';
 import PhaseLabel from './TimerPhaseLabel';
 
@@ -26,7 +26,10 @@ const Timer = () => {
           state.timerStatus,
           state.currentPhase.elapsedSec,
         )}
-        isCanSkip={isCanSkipPhase(state.timerStatus, state.currentPhase.elapsedSec)}
+        isCanSkip={isCanSkipPhase(
+          state.timerStatus,
+          state.currentPhase.elapsedSec,
+        )}
         toggleBtnText={isPaused ? 'Start' : 'Pause'}
         handleReset={() => dispatch({ type: Action.Reset, now: Date.now() })}
         handleSkip={() => dispatch({ type: Action.Skip, now: Date.now() })}

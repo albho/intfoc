@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+:root {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Shared colors */
+  --color-light: #ffffff;
+  --color-light-secondary: #ebebeb;
+  --color-dark: #111111;
+  --color-dark-secondary: #232323;
+
+  --color-accent-1: #00c853;
+  --color-accent-1--light: #00c8532f;
+  --color-accent-2: #0091ea;
+  --color-accent-2--light: #0091ea2f;
+  --color-accent-3: #aa00ff;
+  --color-accent-3--light: #aa00ff2f;
+
+  /* Theme colors */
+  --color-bg: var(--color-light);
+  --color-bg-secondary: var(--color-light-secondary);
+
+  --color-text: var(--color-dark);
+  --color-text-secondary: var(--color-dark-secondary);
+
+  --color-border: #e2e2e5;
+
+  /* Misc */
+  --border-radius: 0.5rem;
+  --border-radius-lg: 0.75rem;
+
+  --transition-duration: 0.25s;
+}
+
+.dark {
+  --color-bg: var(--color-dark);
+  --color-bg-secondary: var(--color-dark-secondary);
+
+  --color-text: var(--color-light);
+  --color-text-secondary: var(--color-light-secondary);
+
+  --color-border: #1d1d1a;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: black;
+}
