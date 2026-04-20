@@ -2,12 +2,12 @@ import {
   Action,
   Phase,
   TimerStatus,
-  type CurrentPhaseStats,
-  type PhaseType,
   type PhaseRecord,
+  type PhaseType,
   type PomodoroAction,
   type PomodoroSettings,
   type PomodoroState,
+  type TimerStatusType,
 } from './types';
 
 const getPhaseDuration = (
@@ -48,7 +48,17 @@ const createHistoryRecord = (
   };
 };
 
-const createNextState = (state: PomodoroState, now: number): PomodoroState => {
+interface CreateNextStateOptions {
+  isForceStartPaused?: boolean;
+}
+
+const createNextState = (
+  state: PomodoroState,
+  now: number,
+  options: CreateNextStateOptions = {},
+): PomodoroState => {
+  const { isForceStartPaused = false } = options;
+
   const newFocusPhasesInCycle =
     state.currentPhase.phaseType === Phase.Focus
       ? state.focusPhasesInCycle + 1
@@ -62,12 +72,12 @@ const createNextState = (state: PomodoroState, now: number): PomodoroState => {
 
   const longBreakTriggered = nextPhase === Phase.LongBreak;
 
+  const isNextStartPaused = isForceStartPaused || state.settings.isAutoPause;
+
   return {
     ...state,
-    status: state.settings.isAutoPause
-      ? TimerStatus.Paused
-      : TimerStatus.Running,
-    lastTickAt: state.settings.isAutoPause ? null : state.lastTickAt,
+    status: isNextStartPaused ? TimerStatus.Paused : TimerStatus.Running,
+    lastTickAt: isNextStartPaused ? null : Date.now(),
     totalCyclesCompleted: longBreakTriggered
       ? state.totalCyclesCompleted + 1
       : state.totalCyclesCompleted,
@@ -81,12 +91,12 @@ const createNextState = (state: PomodoroState, now: number): PomodoroState => {
   };
 };
 
-export const isCanSkipPhase = (currentPhase: CurrentPhaseStats) => {
-  return currentPhase.elapsed >= 0;
+export const isCanSkipPhase = (status: TimerStatusType, elapsed: number) => {
+  return status === TimerStatus.Paused && elapsed > 0;
 };
 
-export const isCanResetPhase = (currentPhase: CurrentPhaseStats) => {
-  return currentPhase.elapsed >= 0;
+export const isCanResetPhase = (status: TimerStatusType, elapsed: number) => {
+  return status === TimerStatus.Paused && elapsed > 0;
 };
 
 export const pomodoroReducer = (
@@ -144,13 +154,13 @@ export const pomodoroReducer = (
     }
 
     case Action.Skip: {
-      return isCanSkipPhase(state.currentPhase)
-        ? createNextState(state, action.now)
+      return isCanSkipPhase(state.status, state.currentPhase.elapsed)
+        ? createNextState(state, action.now, { isForceStartPaused: true })
         : state;
     }
 
     case Action.Reset: {
-      return isCanResetPhase(state.currentPhase)
+      return isCanResetPhase(state.status, state.currentPhase.elapsed)
         ? {
             ...state,
             status: TimerStatus.Paused,

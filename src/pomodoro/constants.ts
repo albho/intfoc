@@ -1,8 +1,8 @@
 import {
+  Phase,
   type PomodoroSettings,
   type PomodoroState,
   TimerStatus,
-  Phase,
 } from './types';
 
 const DEFAULT_SETTINGS: PomodoroSettings = {
@@ -10,7 +10,7 @@ const DEFAULT_SETTINGS: PomodoroSettings = {
   shortBreakDuration: 5 * 60,
   longBreakDuration: 15 * 60,
   cyclesBeforeLongBreak: 4,
-  isAutoPause: false,
+  isAutoPause: true,
 };
 
 export const INITIAL_STATE: PomodoroState = {
