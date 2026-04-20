@@ -22,7 +22,7 @@ export type PhaseType = (typeof Phase)[keyof typeof Phase];
 
 export type TimerStatusType = (typeof TimerStatus)[keyof typeof TimerStatus];
 
-export interface PomodoroSettingsTimer {
+export interface SettingsTimerIF {
   focusSec: number;
   shortBreakSec: number;
   longBreakSec: number;
@@ -30,65 +30,65 @@ export interface PomodoroSettingsTimer {
   isAutoStart: boolean;
 }
 
-export interface PomodoroSettings {
-  timer: PomodoroSettingsTimer;
+export interface SettingsIF {
+  timer: SettingsTimerIF;
 }
 
-export interface PhaseRecord {
+export interface PhaseRecordIF {
   phaseType: PhaseType;
   elapsedSec: number;
   targetSec: number;
   completedAt: number;
 }
 
-export interface CurrentPhaseStats {
+export interface CurrentPhaseIF {
   phaseType: PhaseType;
   elapsedSec: number;
   targetSec: number;
 }
 
-export interface PomodoroState {
-  status: TimerStatusType;
-  settings: PomodoroSettings;
-  currentPhase: CurrentPhaseStats;
+export interface AppStateIF {
+  timerStatus: TimerStatusType;
+  settings: SettingsIF;
+  currentPhase: CurrentPhaseIF;
   lastTickAt: number | null;
   focusPhasesInCycle: number;
-  history: PhaseRecord[];
+  history: PhaseRecordIF[];
 }
 
-export interface StartAction {
+export interface StartActionIF {
   type: typeof Action.Start;
   now: number;
 }
 
-export interface PauseAction {
+export interface PauseActionIF {
   type: typeof Action.Pause;
 }
 
-export interface TickAction {
+export interface TickActionIF {
   type: typeof Action.Tick;
   now: number;
 }
 
-export interface SkipAction {
+export interface SkipActionIF {
   type: typeof Action.Skip;
   now: number;
 }
 
-export interface ResetAction {
+export interface ResetActionIF {
   type: typeof Action.Reset;
   now: number;
 }
 
-export interface UpdateSettingsAction {
+export interface UpdateSettingsActionIF {
   type: typeof Action.UpdateSettings;
-  settings: Partial<PomodoroSettings>;
+  settings: Partial<SettingsIF>;
 }
 
-export type PomodoroAction =
-  | StartAction
-  | PauseAction
-  | TickAction
-  | SkipAction
-  | ResetAction
-  | UpdateSettingsAction;
+export type ActionType =
+  | StartActionIF
+  | PauseActionIF
+  | TickActionIF
+  | SkipActionIF
+  | ResetActionIF
+  | UpdateSettingsActionIF;

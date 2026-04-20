@@ -1,12 +1,12 @@
 import {
   Phase,
-  type CurrentPhaseStats,
-  type PhaseRecord,
+  type CurrentPhaseIF,
+  type PhaseRecordIF,
 } from '../../pomodoro';
 
 interface ReportCurrentCycleProps {
-  currentPhase: CurrentPhaseStats;
-  history: PhaseRecord[];
+  currentPhase: CurrentPhaseIF;
+  history: PhaseRecordIF[];
 }
 
 const ReportCurrentCycle = (props: ReportCurrentCycleProps) => {

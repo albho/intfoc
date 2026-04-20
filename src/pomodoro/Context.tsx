@@ -4,6 +4,7 @@ import {
   useEffect,
   useReducer,
   useRef,
+  type ActionDispatch,
   type ReactNode,
 } from 'react';
 
@@ -11,22 +12,22 @@ import { pomodoroReducer } from './reducer';
 import {
   Action,
   TimerStatus,
-  type PomodoroAction,
-  type PomodoroState,
+  type ActionType,
+  type AppStateIF,
 } from './types';
 
 import { INITIAL_STATE, TICK_INTERVAL_MS } from './constants';
 
 interface PomodoroContextValue {
-  state: PomodoroState;
-  dispatch: React.ActionDispatch<[action: PomodoroAction]>;
+  state: AppStateIF;
+  dispatch: ActionDispatch<[action: ActionType]>;
 }
 
 const PomodoroContext = createContext<PomodoroContextValue | null>(null);
 
 interface PomodoroProviderProps {
   children: ReactNode;
-  persistedState?: Partial<PomodoroState>;
+  persistedState?: Partial<AppStateIF>;
 }
 
 export const PomodoroProvider = ({
@@ -41,17 +42,17 @@ export const PomodoroProvider = ({
         ? {
             ...initialState,
             ...persistedState,
-            status: TimerStatus.Paused,
+            timerStatus: TimerStatus.Paused,
             lastTickAt: null,
           }
         : initialState;
     },
   );
 
-  const statusRef = useRef(state.status);
+  const statusRef = useRef(state.timerStatus);
   useEffect(() => {
-    statusRef.current = state.status;
-  }, [state.status]);
+    statusRef.current = state.timerStatus;
+  }, [state.timerStatus]);
 
   useEffect(() => {
     const id = setInterval(() => {

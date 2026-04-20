@@ -2,15 +2,15 @@ import {
   Action,
   Phase,
   TimerStatus,
-  type PhaseRecord,
+  type ActionType,
+  type AppStateIF,
+  type PhaseRecordIF,
   type PhaseType,
-  type PomodoroAction,
-  type PomodoroSettings,
-  type PomodoroState,
+  type SettingsIF,
   type TimerStatusType,
 } from './types';
 
-const getPhaseSec = (phase: PhaseType, settings: PomodoroSettings): number => {
+const getPhaseSec = (phase: PhaseType, settings: SettingsIF): number => {
   switch (phase) {
     case Phase.Focus: {
       return settings.timer.focusSec;
@@ -35,10 +35,7 @@ const getNextPhaseType = (
     : Phase.ShortBreak;
 };
 
-const createHistoryRecord = (
-  state: PomodoroState,
-  now: number,
-): PhaseRecord => {
+const createHistoryRecord = (state: AppStateIF, now: number): PhaseRecordIF => {
   const { phaseType, elapsedSec, targetSec } = state.currentPhase;
   return {
     phaseType: phaseType,
@@ -53,10 +50,10 @@ interface CreateNextStateOptions {
 }
 
 const createNextState = (
-  state: PomodoroState,
+  state: AppStateIF,
   now: number,
   options: CreateNextStateOptions = {},
-): PomodoroState => {
+): AppStateIF => {
   const { isForceStartPaused = false } = options;
 
   const newFocusPhasesInCycle =
@@ -75,7 +72,7 @@ const createNextState = (
 
   return {
     ...state,
-    status: isNextStartPaused ? TimerStatus.Paused : TimerStatus.Running,
+    timerStatus: isNextStartPaused ? TimerStatus.Paused : TimerStatus.Running,
     lastTickAt: isNextStartPaused ? null : Date.now(),
     focusPhasesInCycle:
       nextPhase === Phase.LongBreak ? 0 : newFocusPhasesInCycle,
@@ -88,42 +85,48 @@ const createNextState = (
   };
 };
 
-export const isCanSkipPhase = (status: TimerStatusType, elapsedSec: number) => {
-  return status === TimerStatus.Paused && elapsedSec > 0;
+export const isCanSkipPhase = (
+  timerStatus: TimerStatusType,
+  elapsedSec: number,
+) => {
+  return timerStatus === TimerStatus.Paused && elapsedSec > 0;
 };
 
 export const isCanResetPhase = (
-  status: TimerStatusType,
+  timerStatus: TimerStatusType,
   elapsedSec: number,
 ) => {
-  return status === TimerStatus.Paused && elapsedSec > 0;
+  return timerStatus === TimerStatus.Paused && elapsedSec > 0;
 };
 
 export const pomodoroReducer = (
-  state: PomodoroState,
-  action: PomodoroAction,
-): PomodoroState => {
+  state: AppStateIF,
+  action: ActionType,
+): AppStateIF => {
   switch (action.type) {
     case Action.Start: {
-      if (state.status === TimerStatus.Running) return state;
+      if (state.timerStatus === TimerStatus.Running) return state;
       return {
         ...state,
-        status: TimerStatus.Running,
+        timerStatus: TimerStatus.Running,
         lastTickAt: action.now,
       };
     }
 
     case Action.Pause: {
-      if (state.status === TimerStatus.Paused) return state;
+      if (state.timerStatus === TimerStatus.Paused) return state;
       return {
         ...state,
-        status: TimerStatus.Paused,
+        timerStatus: TimerStatus.Paused,
         lastTickAt: null,
       };
     }
 
     case Action.Tick: {
-      if (state.status !== TimerStatus.Running || state.lastTickAt === null) {
+      if (
+        state.timerStatus !== TimerStatus.Running ||
+        state.lastTickAt === null
+      ) {
         return state;
       }
 
@@ -154,16 +157,16 @@ export const pomodoroReducer = (
     }
 
     case Action.Skip: {
-      return isCanSkipPhase(state.status, state.currentPhase.elapsedSec)
+      return isCanSkipPhase(state.timerStatus, state.currentPhase.elapsedSec)
         ? createNextState(state, action.now, { isForceStartPaused: true })
         : state;
     }
 
     case Action.Reset: {
-      return isCanResetPhase(state.status, state.currentPhase.elapsedSec)
+      return isCanResetPhase(state.timerStatus, state.currentPhase.elapsedSec)
         ? {
             ...state,
-            status: TimerStatus.Paused,
+            timerStatus: TimerStatus.Paused,
             lastTickAt: null,
             currentPhase: {
               ...state.currentPhase,
@@ -174,7 +177,7 @@ export const pomodoroReducer = (
     }
 
     case Action.UpdateSettings: {
-      const newSettings: PomodoroSettings = {
+      const newSettings: SettingsIF = {
         ...state.settings,
         ...action.settings,
       };

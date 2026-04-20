@@ -1,12 +1,8 @@
-import {
-  Phase,
-  type CurrentPhaseStats,
-  type PhaseRecord,
-} from '../../pomodoro';
+import { Phase, type CurrentPhaseIF, type PhaseRecordIF } from '../../pomodoro';
 
 interface ReportSummaryProps {
-  currentPhase: CurrentPhaseStats;
-  history: PhaseRecord[];
+  currentPhase: CurrentPhaseIF;
+  history: PhaseRecordIF[];
 }
 
 interface SummaryStats {
@@ -15,7 +11,7 @@ interface SummaryStats {
   numSecsOnBreak: number;
 }
 
-const getInitialStats = (currentPhase: CurrentPhaseStats): SummaryStats => ({
+const getInitialStats = (currentPhase: CurrentPhaseIF): SummaryStats => ({
   numCyclesCompleted: 0,
   numSecsFocused:
     currentPhase.phaseType === Phase.Focus ? currentPhase.elapsedSec : 0,
@@ -24,8 +20,8 @@ const getInitialStats = (currentPhase: CurrentPhaseStats): SummaryStats => ({
 });
 
 const getStats = (
-  history: PhaseRecord[],
-  currentPhase: CurrentPhaseStats,
+  history: PhaseRecordIF[],
+  currentPhase: CurrentPhaseIF,
 ): SummaryStats => {
   return history.reduce((stats, { phaseType, elapsedSec }) => {
     switch (phaseType) {

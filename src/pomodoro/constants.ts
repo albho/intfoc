@@ -1,11 +1,11 @@
 import {
   Phase,
-  type PomodoroSettings,
-  type PomodoroState,
+  type SettingsIF,
+  type AppStateIF,
   TimerStatus,
 } from './types';
 
-const DEFAULT_SETTINGS: PomodoroSettings = {
+const DEFAULT_SETTINGS: SettingsIF = {
   timer: {
     focusSec: 25 * 60,
     shortBreakSec: 5 * 60,
@@ -15,8 +15,8 @@ const DEFAULT_SETTINGS: PomodoroSettings = {
   },
 };
 
-export const INITIAL_STATE: PomodoroState = {
-  status: TimerStatus.Paused,
+export const INITIAL_STATE: AppStateIF = {
+  timerStatus: TimerStatus.Paused,
   settings: DEFAULT_SETTINGS,
   currentPhase: {
     phaseType: Phase.Focus,

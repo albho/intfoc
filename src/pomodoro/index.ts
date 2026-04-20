@@ -4,10 +4,10 @@ import {
   Action,
   Phase,
   TimerStatus,
-  type CurrentPhaseStats,
-  type PhaseRecord,
+  type CurrentPhaseIF,
+  type PhaseRecordIF,
   type PhaseType,
-  type PomodoroSettingsTimer,
+  type SettingsTimerIF,
 } from './types';
 export {
   Action,
@@ -17,8 +17,8 @@ export {
   PomodoroProvider,
   TimerStatus,
   usePomodoroContext,
-  type CurrentPhaseStats,
-  type PhaseRecord,
+  type CurrentPhaseIF,
+  type PhaseRecordIF,
   type PhaseType,
-  type PomodoroSettingsTimer,
+  type SettingsTimerIF,
 };

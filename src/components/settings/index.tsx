@@ -2,7 +2,7 @@ import { useState } from 'react';
 import {
   Action,
   usePomodoroContext,
-  type PomodoroSettingsTimer,
+  type SettingsTimerIF,
 } from '../../pomodoro';
 import SettingsTimer from './SettingsTimer';
 
@@ -11,7 +11,7 @@ const Settings = () => {
 
   const { timer } = state.settings;
 
-  const [timerSettings, setTimerSettings] = useState<PomodoroSettingsTimer>({
+  const [timerSettings, setTimerSettings] = useState<SettingsTimerIF>({
     focusSec: timer.focusSec,
     shortBreakSec: timer.shortBreakSec,
     longBreakSec: timer.longBreakSec,

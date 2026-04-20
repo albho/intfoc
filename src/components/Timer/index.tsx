@@ -15,7 +15,7 @@ const Timer = () => {
   const remainingSec =
     state.currentPhase.targetSec - state.currentPhase.elapsedSec;
 
-  const isPaused = state.status === TimerStatus.Paused;
+  const isPaused = state.timerStatus === TimerStatus.Paused;
 
   return (
     <section>
@@ -23,10 +23,10 @@ const Timer = () => {
       <time aria-live="polite">{formatHHMMSS(remainingSec)}</time>
       <TimerControls
         isCanReset={isCanResetPhase(
-          state.status,
+          state.timerStatus,
           state.currentPhase.elapsedSec,
         )}
-        isCanSkip={isCanSkipPhase(state.status, state.currentPhase.elapsedSec)}
+        isCanSkip={isCanSkipPhase(state.timerStatus, state.currentPhase.elapsedSec)}
         toggleBtnText={isPaused ? 'Start' : 'Pause'}
         handleReset={() => dispatch({ type: Action.Reset, now: Date.now() })}
         handleSkip={() => dispatch({ type: Action.Skip, now: Date.now() })}
