@@ -12,12 +12,15 @@ import {
 
 const getPhaseSec = (phase: PhaseType, settings: PomodoroSettings): number => {
   switch (phase) {
-    case Phase.Focus:
+    case Phase.Focus: {
       return settings.timer.focusSec;
-    case Phase.ShortBreak:
+    }
+    case Phase.ShortBreak: {
       return settings.timer.shortBreakSec;
-    case Phase.LongBreak:
+    }
+    case Phase.LongBreak: {
       return settings.timer.longBreakSec;
+    }
   }
 };
 
@@ -67,8 +70,6 @@ const createNextState = (
     state.settings.timer.numIntervalsPerCycle,
   );
 
-  const longBreakTriggered = nextPhase === Phase.LongBreak;
-
   const isNextStartPaused =
     isForceStartPaused || !state.settings.timer.isAutoStart;
 
@@ -76,10 +77,8 @@ const createNextState = (
     ...state,
     status: isNextStartPaused ? TimerStatus.Paused : TimerStatus.Running,
     lastTickAt: isNextStartPaused ? null : Date.now(),
-    totalCyclesCompleted: longBreakTriggered
-      ? state.totalCyclesCompleted + 1
-      : state.totalCyclesCompleted,
-    focusPhasesInCycle: longBreakTriggered ? 0 : newFocusPhasesInCycle,
+    focusPhasesInCycle:
+      nextPhase === Phase.LongBreak ? 0 : newFocusPhasesInCycle,
     history: [...state.history, createHistoryRecord(state, now)],
     currentPhase: {
       phaseType: nextPhase,

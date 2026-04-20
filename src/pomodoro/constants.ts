@@ -24,7 +24,6 @@ export const INITIAL_STATE: PomodoroState = {
     targetSec: DEFAULT_SETTINGS.timer.focusSec,
   },
   lastTickAt: null,
-  totalCyclesCompleted: 0,
   focusPhasesInCycle: 0,
   history: [],
 };

@@ -1,4 +1,5 @@
 import './App.css';
+import Report from './components/report';
 import Settings from './components/settings';
 import Timer from './components/timer';
 import { PomodoroProvider } from './pomodoro';
@@ -8,6 +9,7 @@ const IntFoc = () => {
     <>
       <Settings />
       <Timer />
+      <Report />
     </>
   );
 };

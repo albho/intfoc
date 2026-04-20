@@ -52,7 +52,6 @@ export interface PomodoroState {
   settings: PomodoroSettings;
   currentPhase: CurrentPhaseStats;
   lastTickAt: number | null;
-  totalCyclesCompleted: number;
   focusPhasesInCycle: number;
   history: PhaseRecord[];
 }
