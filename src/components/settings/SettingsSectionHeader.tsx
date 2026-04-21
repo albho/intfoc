@@ -25,7 +25,7 @@ const SettingsSectionHeader = (props: SettingsSectionHeaderProps) => {
         type="button"
         title="Undo"
         aria-label="Undo"
-        className="ml-auto text-foreground-1 opacity-50 enabled:opacity-100 enabled:text-accent-0 enabled:hover:text-accent-0--hover transition duration-150 ease-out"
+        className="ml-auto text-foreground-0 opacity-50 enabled:opacity-100 enabled:hover:text-accent-0 transition duration-150 ease-out"
         disabled={props.isUndoDisabled}
         onClick={props.handleUndoClick}
       >

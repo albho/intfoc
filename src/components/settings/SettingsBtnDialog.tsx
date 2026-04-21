@@ -60,7 +60,12 @@ const SettingsBtnDialog = (props: SettingsBtnDialogProps) => {
         aria-haspopup="dialog"
         aria-expanded={props.isOpen}
         aria-controls={props.isOpen ? dialogId : undefined}
-        className="aspect-square rounded-full p-1 bg-surface-1 border border-line ring-2 ring-transparent hover:ring-[var(--color-outline)] transition-[box-shadow] duration-150 ease-out"
+        className={[
+          'aspect-square rounded-full p-1 bg-surface-1 border border-line',
+          'ring-2 transition-[box-shadow] duration-150 ease-out',
+          props.isOpen ? 'ring-[var(--color-outline)]' : 'ring-transparent',
+          'hover:ring-[var(--color-outline)]',
+        ].join(' ')}
         onClick={() => props.setIsOpen(prev => !prev)}
       >
         <AnimatePresence mode="wait" initial={false}>
