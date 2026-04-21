@@ -1,23 +1,24 @@
-import { useEffect, useState } from 'react';
-import { applyTheme, getInitialTheme, type Theme } from '../../utils/theme';
+import type { Theme } from './theme';
+import { useTheme } from './useTheme';
+
+const THEMES: Theme[] = ['system', 'light', 'dark'];
 
 const ThemeToggle = () => {
-  const [theme, setTheme] = useState<Theme>('light');
-
-  useEffect(() => {
-    setTheme(getInitialTheme());
-  }, []);
-
-  const toggle = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
-    applyTheme(next);
-  };
+  const { theme, setTheme } = useTheme();
 
   return (
-    <button onClick={toggle}>
-      {theme === 'dark' ? 'Light mode' : 'Dark mode'}
-    </button>
+    <div role="group" aria-label="Theme">
+      {THEMES.map(option => (
+        <button
+          key={option}
+          type="button"
+          onClick={() => setTheme(option)}
+          aria-pressed={theme === option}
+        >
+          {option}
+        </button>
+      ))}
+    </div>
   );
 };
 

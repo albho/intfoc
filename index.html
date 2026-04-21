@@ -8,14 +8,22 @@
     <script>
       (() => {
         const stored = localStorage.getItem('theme');
-        const isDark =
-          stored === 'dark' ||
-          (!stored &&
-            window.matchMedia('(prefers-color-scheme: dark)').matches);
+        const theme =
+          stored === 'light' || stored === 'dark' || stored === 'system'
+            ? stored
+            : 'system';
+
+        const resolved =
+          theme === 'system'
+            ? window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+            : theme;
 
         const root = document.documentElement;
-        root.classList.toggle('dark', isDark);
-        root.style.colorScheme = isDark ? 'dark' : 'light';
+        root.classList.toggle('dark', resolved === 'dark');
+        root.classList.toggle('light', resolved === 'light');
+        root.setAttribute('data-theme', resolved);
       })();
     </script>
   </head>
