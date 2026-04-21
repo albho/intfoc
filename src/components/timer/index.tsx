@@ -5,7 +5,7 @@ import {
   TimerStatus,
   usePomodoroContext,
 } from '../../pomodoro';
-import { formatHHMMSS } from '../../utils/helpers';
+import { formatHHMMSS } from './helpers';
 import TimerControls from './TimerControls';
 import PhaseLabel from './TimerPhaseLabel';
 

@@ -28,6 +28,7 @@ const Settings = () => {
         />
       </div>
       <button
+        type="button"
         onClick={() => {
           dispatch({
             type: Action.UpdateSettings,

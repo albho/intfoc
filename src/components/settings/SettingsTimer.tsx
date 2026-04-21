@@ -1,6 +1,6 @@
 import type { Dispatch, SetStateAction } from 'react';
 import type { SettingsTimerIF } from '../../pomodoro';
-import { minToSec, secToMin, strToNum } from '../../utils/helpers';
+import { minToSec, secToMin, strToNum } from '../timer/helpers';
 
 interface SettingsTimerProps {
   timerSettings: SettingsTimerIF;

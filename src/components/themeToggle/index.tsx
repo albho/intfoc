@@ -1,4 +1,4 @@
-import type { Theme } from './theme';
+import type { Theme } from './helpers';
 import { useTheme } from './useTheme';
 
 const THEMES: Theme[] = ['system', 'light', 'dark'];

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { applyTheme, getInitialTheme, type Theme } from './theme';
+import { applyTheme, getInitialTheme, type Theme } from './helpers';
 
 export const useTheme = () => {
   const [theme, setThemeState] = useState<Theme>(() => getInitialTheme());
