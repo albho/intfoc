@@ -18,41 +18,32 @@
 
   --duration-base: 0.25s;
 
-  --white: #ffffff;
-  --gray-50: #ebebeb;
-  --gray-900: #111111;
-  --gray-800: #232323;
-
   --green-500: #00c853;
   --green-500-soft: #00c8532f;
   --blue-500: #0091ea;
   --blue-500-soft: #0091ea2f;
   --purple-500: #aa00ff;
   --purple-500-soft: #aa00ff2f;
-}
 
-/* Semantic theme tokens */
-:root {
-  --surface: var(--white);
-  --surface-secondary: var(--gray-50);
+  --color-bg-0: #ffffff;
+  --color-bg-1: #f4f5f6;
 
-  --text: var(--gray-900);
-  --text-secondary: var(--gray-800);
+  --color-text-0: #050607;
+  --color-text-1: #6e7480;
 
-  --border: #e2e2e5;
-
-  --accent: var(--green-500);
-  --accent-soft: var(--green-500-soft);
+  --color-border: #dcdedf;
+  --color-outline: #9fa6b259;
 }
 
 .dark {
-  --surface: var(--gray-900);
-  --surface-secondary: var(--gray-800);
+  --color-bg-0: #050607;
+  --color-bg-1: #15181c;
 
-  --text: var(--white);
-  --text-secondary: var(--gray-50);
+  --color-text-0: #ffffff;
+  --color-text-1: #9fa6b2;
 
-  --border: #1d1d1a;
+  --color-border: #2a2f36;
+  --color-outline: #9fa6b273;
 }
 
 /* Tailwind theme tokens */
@@ -90,11 +81,17 @@
   --text-timer-lg: 5.61rem;
   --text-timer-lg--line-height: 1;
 
+  /* Transitions */
+  --duration-base: 0.25s;
+
   /* Colors (mapped to your semantic tokens) */
-  --color-surface: var(--surface-secondary);
-  --color-text: var(--text);
-  --color-text-secondary: var(--text-secondary);
-  --color-border: var(--border);
+  --color-bg-0: var(--color-bg-0);
+  --color-bg-1: var(--color-bg-1);
+
+  --color-text-0: var(--color-text-0);
+  --color-text-1: var(--color-text-1);
+
+  --color-border: var(--color-border);
 
   --color-accent-1: var(--green-500);
   --color-accent-1-soft: var(--green-500-soft);
@@ -108,12 +105,16 @@
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--surface);
-  color: var(--text);
+  background-color: var(--color-bg-0);
+  color: var(--color-text-0);
   -webkit-font-smoothing: antialiased;
 }
 
+button:hover {
+  cursor: pointer;
+}
+
 ::selection {
-  background: var(--accent);
+  background: var(--green-500);
   color: black;
 }
