@@ -36,7 +36,7 @@ const SettingsTimer = (props: SettingsTimerProps) => {
       ].map((phase, i) => (
         <div
           key={phase.id}
-          className={`col-start-${i + 1} row-start-1 flex flex-col`}
+          className={`col-start-${i + 1} row-start-1 flex flex-col gap-1`}
         >
           <label htmlFor={phase.id} className="text-sm text-foreground-1">
             {phase.label}
@@ -61,7 +61,7 @@ const SettingsTimer = (props: SettingsTimerProps) => {
         </div>
       ))}
 
-      <div className="col-start-1 col-span-2 row-start-2 flex flex-col">
+      <div className="col-start-1 col-span-2 row-start-2 flex flex-col gap-1">
         <label
           htmlFor="settings-field-num-intervals-per-cycle"
           className="text-sm text-foreground-1"
@@ -89,7 +89,7 @@ const SettingsTimer = (props: SettingsTimerProps) => {
         />
       </div>
 
-      <div className="col-start-3 row-start-2 flex flex-col">
+      <div className="col-start-3 row-start-2 flex flex-col gap-1">
         <label
           id="settings-field-auto-start"
           className="text-sm text-foreground-1"

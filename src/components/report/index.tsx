@@ -97,7 +97,7 @@ const Report = () => {
             animate="center"
             exit="exit"
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className="px-10 text-center text-xs font-mono uppercase"
+            className="px-10 text-center text-sm font-mono uppercase"
           >
             {activePage.label}
           </motion.div>

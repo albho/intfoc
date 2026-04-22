@@ -15,7 +15,7 @@ const SettingsNotification = (props: SettingsNotificationProps) => {
 
   return (
     <div className="flex gap-3">
-      <div className="flex-1 flex flex-col">
+      <div className="flex-1 flex flex-col gap-1">
         <label
           id="settings-field-sound-on"
           className="text-sm text-foreground-1"
@@ -33,7 +33,7 @@ const SettingsNotification = (props: SettingsNotificationProps) => {
           }}
         />
       </div>
-      <div className="flex-1 flex flex-col">
+      <div className="flex-1 flex flex-col gap-1">
         <label id="settings-field-volume" className="text-sm text-foreground-1">
           Volume
         </label>

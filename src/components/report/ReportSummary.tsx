@@ -56,8 +56,7 @@ const formatDurationCompact = (totalSec: number) => {
 
   return hours === 0 ? (
     <span>
-      {minutes}
-      <span className="text-xs text-foreground-1">M</span>
+      5<span className="text-xs text-foreground-1">M</span>
     </span>
   ) : (
     <span>
@@ -105,7 +104,7 @@ const ReportSummary = (props: ReportSummaryProps) => {
         >
           <div className="text-lg font-mono text-center">{tile.value}</div>
 
-          <div className="text-xs text-center text-foreground-1">
+          <div className="text-sm text-center text-foreground-1">
             {tile.label}
           </div>
         </div>
