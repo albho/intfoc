@@ -18,9 +18,11 @@ const Timer = () => {
   const isPaused = state.timerStatus === TimerStatus.Paused;
 
   return (
-    <section>
+    <section className="w-100 flex flex-col items-center">
       <PhaseLabel phase={state.currentPhase.phaseType} />
-      <time aria-live="polite">{formatHHMMSS(remainingSec)}</time>
+      <time aria-live="polite" className="font-mono text-timer">
+        {formatHHMMSS(remainingSec)}
+      </time>
       <TimerControls
         isCanReset={isCanResetPhase(
           state.timerStatus,

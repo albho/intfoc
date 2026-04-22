@@ -11,6 +11,17 @@
   --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
 
+  /* Font sizes */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.333rem;
+  --text-xl: 1.777rem;
+  --text-2xl: 2.369rem;
+
+  /* Timer sizes */
+  --text-timer: 5.61rem;
+
   /* Colors: static */
   --color-light-surface-0: #ffffff;
   --color-light-surface-1: #f4f5f6;
@@ -30,12 +41,19 @@
   --color-dark-line: #2a2f36;
   --color-dark-outline: #9fa6b273;
 
-  --accent-0: #00c853;
-  --accent-0--hover: #00a844;
-  --accent-1: #0091ea;
-  --accent-1--hover: #0077c2;
-  --accent-2: #aa00ff;
-  --accent-2--hover: #8a00cc;
+  --color-accent-0: #00c853;
+  --color-accent-0--hover: #00a844;
+  --color-accent-1: #0091ea;
+  --color-accent-1--hover: #0077c2;
+  --color-accent-2: #aa00ff;
+  --color-accent-2--hover: #8a00cc;
+
+  --color-accent-soft-0: #00c8532f;
+  --color-accent-soft-0--hover: #00c8534a;
+  --color-accent-soft-1: #0091ea33;
+  --color-accent-soft-1--hover: #0091ea52;
+  --color-accent-soft-2: #aa00ff33;
+  --color-accent-soft-2--hover: #aa00ff55;
 
   /* Colors: light theme */
   --color-surface-0: var(--color-light-surface-0);
@@ -60,6 +78,21 @@
   --color-outline: var(--color-dark-outline);
 }
 
+@media (min-width: 640px) {
+  :root {
+    /* Font sizes */
+    --text-xs: 0.875rem;
+    --text-sm: 1rem;
+    --text-base: 1.333rem;
+    --text-lg: 1.777rem;
+    --text-xl: 2.369rem;
+    --text-2xl: 3.157rem;
+
+    /* Timer sizes */
+    --text-timer: 7.48rem;
+  }
+}
+
 /* Tailwind theme tokens */
 @theme {
   /* Fonts */
@@ -67,26 +100,15 @@
   --font-mono: var(--font-mono);
 
   /* Font sizes */
-  --text-xs: 0.75rem;
-  --text-xs--line-height: 1rem;
-  --text-sm: 0.875rem;
-  --text-sm--line-height: 1.25rem;
-  --text-base: 1rem;
-  --text-base--line-height: 1.5rem;
-  --text-lg: 1.333rem;
-  --text-lg--line-height: 1.75rem;
-  --text-xl: 1.777rem;
-  --text-xl--line-height: 2rem;
-  --text-2xl: 2.369rem;
-  --text-2xl--line-height: 2.5rem;
+  --text-xs: var(--text-xs);
+  --text-sm: var(--text-sm);
+  --text-base: var(--text-base);
+  --text-lg: var(--text-lg);
+  --text-xl: var(--text-xl);
+  --text-2xl: var(--text-2xl);
 
   /* Timer sizes */
-  --text-timer-sm: 3.157rem;
-  --text-timer-sm--line-height: 1;
-  --text-timer-md: 4.209rem;
-  --text-timer-md--line-height: 1;
-  --text-timer-lg: 5.61rem;
-  --text-timer-lg--line-height: 1;
+  --text-timer: var(--text-timer);
 
   /* Colors: dynamic */
   --color-surface-0: var(--color-surface-0);
@@ -113,12 +135,19 @@
   --color-dark-line: var(--color-dark-line);
   --color-dark-outline: var(--color-dark-outline);
 
-  --color-accent-0: var(--accent-0);
-  --color-accent-0--hover: var(--accent-0--hover);
-  --color-accent-1: var(--accent-1);
-  --color-accent-1--hover: var(--accent-1--hover);
-  --color-accent-2: var(--accent-2);
-  --color-accent-2--hover: var(--accent-2--hover);
+  --color-accent-0: var(--color-accent-0);
+  --color-accent-0--hover: var(--color-accent-0--hover);
+  --color-accent-1: var(--color-accent-1);
+  --color-accent-1--hover: var(--color-accent-1--hover);
+  --color-accent-2: var(--color-accent-2);
+  --color-accent-2--hover: var(--color-accent-2--hover);
+
+  --color-accent-soft-0: var(--color-accent-soft-0);
+  --color-accent-soft-0--hover: var(--color-accent-soft-0--hover);
+  --color-accent-soft-1: var(--color-accent-soft-1);
+  --color-accent-soft-1--hover: var(--color-accent-soft-1--hover);
+  --color-accent-soft-2: var(--color-accent-soft-2);
+  --color-accent-soft-2--hover: var(--color-accent-soft-2--hover);
 }
 
 body {

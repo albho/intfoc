@@ -9,9 +9,10 @@ interface TimerControlsProps {
 
 const TimerControls = (props: TimerControlsProps) => {
   return (
-    <div>
+    <div className="w-full flex items-center gap-2 px-4">
       <button
         aria-label="Reset"
+        className={`p-3 opacity-25 enabled:opacity-100 transition duration-150 ease-out`}
         type="button"
         onClick={props.handleReset}
         disabled={!props.isCanReset}
@@ -19,19 +20,31 @@ const TimerControls = (props: TimerControlsProps) => {
         <svg
           aria-hidden="true"
           focusable="false"
+          className="text-inherit"
+          fill="currentColor"
           xmlns="http://www.w3.org/2000/svg"
-          height="40px"
+          height="24px"
           viewBox="0 -960 960 960"
-          width="40px"
+          width="24px"
         >
-          <path d="M445.28-142.77q-113.36-12.31-189.32-97.05T180-439.59q0-66.28 28.74-125.76 28.75-59.47 79.98-100.96l35.74 36q-45.51 33.21-69.86 83.66-24.34 50.44-24.34 107.06 0 93.95 61.06 163.71 61.06 69.75 153.96 82.85v50.26Zm70.26.77v-50.26q92.97-15.38 153.79-84.57 60.82-69.2 60.82-162.76 0-104.46-72.64-177.1t-177.1-72.64H458l61.85 61.84-35.8 35.8-122.77-122.77 122.77-122.77 35.8 35.79L458-739.59h22.41q125.54 0 212.77 87.57 87.23 87.56 87.23 212.43 0 114.82-75.82 199.31Q628.77-155.8 515.54-142Z" />
+          <path d="M440-122q-121-15-200.5-105.5T160-440q0-66 26-126.5T260-672l57 57q-38 34-57.5 79T240-440q0 88 56 155.5T440-202v80Zm80 0v-80q87-16 143.5-83T720-440q0-100-70-170t-170-70h-3l44 44-56 56-140-140 140-140 56 56-44 44h3q134 0 227 93t93 227q0 121-79.5 211.5T520-122Z" />
         </svg>
       </button>
-      <button type="button" onClick={props.handleToggle}>
+      <button
+        type="button"
+        onClick={props.handleToggle}
+        className={[
+          'flex-grow-1 p-3 rounded-full',
+          'text-lg font-mono uppercase',
+          'transition duration-150 ease-out',
+          'bg-surface-2 hover:bg-surface-3',
+        ].join(' ')}
+      >
         {props.toggleBtnText}
       </button>
       <button
         aria-label="Skip"
+        className={`p-3 opacity-25 enabled:opacity-100 transition duration-150 ease-out`}
         type="button"
         onClick={props.handleSkip}
         disabled={!props.isCanSkip}
@@ -39,12 +52,13 @@ const TimerControls = (props: TimerControlsProps) => {
         <svg
           aria-hidden="true"
           focusable="false"
+          fill="currentColor"
           xmlns="http://www.w3.org/2000/svg"
-          height="40px"
+          height="24px"
           viewBox="0 -960 960 960"
-          width="40px"
+          width="24px"
         >
-          <path d="M665.13-267.69v-424.62h50.25v424.62h-50.25Zm-420.51 0v-424.62L556.31-480 244.62-267.69Z" />
+          <path d="M660-240v-480h80v480h-80Zm-440 0v-480l360 240-360 240Zm80-240Zm0 90 136-90-136-90v180Z" />
         </svg>
       </button>
     </div>

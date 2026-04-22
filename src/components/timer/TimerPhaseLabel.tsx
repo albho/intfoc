@@ -5,7 +5,7 @@ interface TimerPhaseLabelProps {
 }
 
 const TimerPhaseLabel = (props: TimerPhaseLabelProps) => {
-  return <div>{props.phase}</div>;
+  return <div className="text-sm font-mono uppercase">{props.phase}</div>;
 };
 
 export default TimerPhaseLabel;
