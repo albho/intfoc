@@ -9,15 +9,28 @@ interface ReportCurrentCycleProps {
   isRunning: boolean;
   currentPhase: CurrentPhaseIF;
   history: PhaseRecordIF[];
+  settings: {
+    timer: {
+      focusSec: number;
+      shortBreakSec: number;
+      longBreakSec: number;
+      numIntervalsPerCycle: number;
+    };
+  };
+}
+
+interface CycleCell {
+  key: string;
+  phaseType: PhaseType;
+  targetSec: number;
+  elapsedSec: number;
+  isCurrent: boolean;
 }
 
 const clampProgress = (elapsedSec: number, targetSec: number) => {
   if (targetSec <= 0) return 0;
   return Math.max(0, Math.min(elapsedSec / targetSec, 1));
 };
-
-// grid placement mapping
-const fillOrderToGridIndex = [4, 0, 5, 1, 6, 2, 7, 3];
 
 const PHASE_FILL_CLASS: Record<
   PhaseType,
@@ -42,53 +55,162 @@ const getFillClass = (phaseType: PhaseType, isCurrent: boolean) => {
   return isCurrent ? phaseClasses.current : phaseClasses.complete;
 };
 
+const getPlannedPhaseTypeForSlot = (
+  slotIndex: number,
+  numIntervalsPerCycle: number,
+): PhaseType => {
+  const isBottomRow = slotIndex % 2 === 0;
+
+  if (isBottomRow) return Phase.Focus;
+
+  const columnIndex = Math.floor(slotIndex / 2);
+  const isLastColumn = columnIndex === numIntervalsPerCycle - 1;
+
+  return isLastColumn ? Phase.LongBreak : Phase.ShortBreak;
+};
+
+const getPlannedTargetSecForSlot = (
+  slotIndex: number,
+  settings: ReportCurrentCycleProps['settings'],
+): number => {
+  const phaseType = getPlannedPhaseTypeForSlot(
+    slotIndex,
+    settings.timer.numIntervalsPerCycle,
+  );
+
+  switch (phaseType) {
+    case Phase.Focus:
+      return settings.timer.focusSec;
+    case Phase.ShortBreak:
+      return settings.timer.shortBreakSec;
+    case Phase.LongBreak:
+      return settings.timer.longBreakSec;
+  }
+};
+
+const toCycleCell = (
+  item: PhaseRecordIF | CurrentPhaseIF,
+  fallbackKey: string,
+  isCurrent: boolean,
+): CycleCell => ({
+  key: 'completedAt' in item ? `${item.completedAt}` : fallbackKey,
+  phaseType: item.phaseType,
+  targetSec: item.targetSec,
+  elapsedSec: item.elapsedSec,
+  isCurrent,
+});
+
 const ReportCurrentCycle = (props: ReportCurrentCycleProps) => {
-  const allItems = [...props.history, props.currentPhase];
+  const { numIntervalsPerCycle } = props.settings.timer;
+  const totalSlots = numIntervalsPerCycle * 2;
 
   const lastLongBreakIndex = props.history.findLastIndex(
     p => p.phaseType === Phase.LongBreak,
   );
 
-  const items = allItems.slice(
-    lastLongBreakIndex + 1,
-    lastLongBreakIndex + 1 + 8,
+  const cycleHistory = props.history.slice(lastLongBreakIndex + 1);
+  const knownItems = [...cycleHistory, props.currentPhase].slice(0, totalSlots);
+
+  const slots: (CycleCell | null)[] = Array.from(
+    { length: totalSlots },
+    (_, slotIndex) => {
+      const item = knownItems[slotIndex];
+
+      if (item) {
+        return toCycleCell(
+          item,
+          `current-${slotIndex}`,
+          slotIndex === knownItems.length - 1,
+        );
+      }
+
+      return null;
+    },
   );
 
-  const cells: (PhaseRecordIF | CurrentPhaseIF | null)[] = Array(8).fill(null);
+  const columns = Array.from(
+    { length: numIntervalsPerCycle },
+    (_, columnIndex) => {
+      const bottomSlotIndex = columnIndex * 2;
+      const topSlotIndex = bottomSlotIndex + 1;
 
-  items.forEach((item, i) => {
-    cells[fillOrderToGridIndex[i]] = item;
-  });
+      const bottomCell =
+        slots[bottomSlotIndex] ??
+        ({
+          key: `future-${bottomSlotIndex}`,
+          phaseType: getPlannedPhaseTypeForSlot(
+            bottomSlotIndex,
+            numIntervalsPerCycle,
+          ),
+          targetSec: getPlannedTargetSecForSlot(
+            bottomSlotIndex,
+            props.settings,
+          ),
+          elapsedSec: 0,
+          isCurrent: false,
+        } satisfies CycleCell);
 
-  const currentItem = items[items.length - 1];
+      const topCell =
+        slots[topSlotIndex] ??
+        ({
+          key: `future-${topSlotIndex}`,
+          phaseType: getPlannedPhaseTypeForSlot(
+            topSlotIndex,
+            numIntervalsPerCycle,
+          ),
+          targetSec: getPlannedTargetSecForSlot(topSlotIndex, props.settings),
+          elapsedSec: 0,
+          isCurrent: false,
+        } satisfies CycleCell);
+
+      return {
+        top: topCell,
+        bottom: bottomCell,
+      };
+    },
+  );
+
+  const renderCell = (cell: CycleCell) => {
+    const progress = clampProgress(cell.elapsedSec, cell.targetSec);
+
+    return (
+      <div
+        key={cell.key}
+        className={[
+          'relative overflow-hidden rounded',
+          'transition duration-250',
+          props.isRunning && cell.isCurrent ? 'bg-surface-2' : 'bg-surface-1',
+        ].join(' ')}
+      >
+        {progress > 0 && (
+          <div
+            className={`absolute inset-x-0 bottom-0 ${getFillClass(cell.phaseType, cell.isCurrent)}`}
+            style={{ height: `${progress * 100}%` }}
+          />
+        )}
+      </div>
+    );
+  };
 
   return (
-    <div className="grid h-full grid-cols-4 grid-rows-[1fr_5fr] gap-2">
-      {cells.map((item, i) => {
-        const progress = item
-          ? clampProgress(item.elapsedSec, item.targetSec)
-          : 0;
-
-        const isCurrent = item === currentItem;
-
-        return (
-          <div
-            key={item && 'completedAt' in item ? item.completedAt : `cell-${i}`}
-            className={[
-              'relative overflow-hidden rounded',
-              'transition duration-250',
-              props.isRunning && isCurrent ? 'bg-surface-2' : 'bg-surface-1',
-            ].join(' ')}
-          >
-            {item && (
-              <div
-                className={`absolute inset-x-0 bottom-0 ${getFillClass(item.phaseType, isCurrent)}`}
-                style={{ height: `${progress * 100}%` }}
-              />
-            )}
-          </div>
-        );
-      })}
+    <div
+      className="grid h-full gap-2"
+      style={{
+        gridTemplateColumns: `repeat(${numIntervalsPerCycle}, minmax(0, 1fr))`,
+      }}
+    >
+      {columns.map((column, columnIndex) => (
+        <div
+          key={`column-${columnIndex}`}
+          className="grid h-full gap-2"
+          style={{
+            gridTemplateRows: `${column.top.targetSec}fr ${column.bottom.targetSec}fr`,
+          }}
+        >
+          {renderCell(column.top)}
+          {renderCell(column.bottom)}
+        </div>
+      ))}
     </div>
   );
 };

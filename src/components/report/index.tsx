@@ -30,6 +30,7 @@ const Report = () => {
       label: 'Current cycle',
       component: (
         <ReportCurrentCycle
+          settings={state.settings}
           isRunning={state.timerStatus === TimerStatus.Running}
           currentPhase={state.currentPhase}
           history={state.history}
