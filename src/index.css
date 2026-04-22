@@ -159,6 +159,6 @@ body {
 }
 
 ::selection {
-  background: var(--accent-0);
-  color: black;
+  background: var(--color-accent-0);
+  color: var(--color-dark-surface-0);
 }

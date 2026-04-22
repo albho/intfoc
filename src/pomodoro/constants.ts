@@ -1,6 +1,6 @@
-import { type AppStateIF, Phase, type SettingsIF, TimerStatus } from './types';
+import { type SettingsIF } from './types';
 
-const DEFAULT_SETTINGS: SettingsIF = {
+export const DEFAULT_SETTINGS: SettingsIF = {
   timer: {
     focusSec: 25 * 60,
     shortBreakSec: 5 * 60,
@@ -8,19 +8,6 @@ const DEFAULT_SETTINGS: SettingsIF = {
     numIntervalsPerCycle: 4,
     isAutoStart: false,
   },
-};
-
-export const INITIAL_STATE: AppStateIF = {
-  timerStatus: TimerStatus.Paused,
-  settings: DEFAULT_SETTINGS,
-  currentPhase: {
-    phaseType: Phase.Focus,
-    elapsedSec: 0,
-    targetSec: DEFAULT_SETTINGS.timer.focusSec,
-  },
-  lastTickAt: null,
-  focusPhasesInCycle: 0,
-  history: [],
 };
 
 export const TICK_INTERVAL_MS = 200;

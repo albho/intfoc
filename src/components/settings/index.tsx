@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import {
   Action,
   usePomodoroContext,
@@ -15,13 +15,22 @@ const Settings = () => {
 
   const { timer } = state.settings;
 
-  const initialTimerSettings = {
-    focusSec: timer.focusSec,
-    shortBreakSec: timer.shortBreakSec,
-    longBreakSec: timer.longBreakSec,
-    numIntervalsPerCycle: timer.numIntervalsPerCycle,
-    isAutoStart: timer.isAutoStart,
-  };
+  const initialTimerSettings = useMemo(
+    () => ({
+      focusSec: timer.focusSec,
+      shortBreakSec: timer.shortBreakSec,
+      longBreakSec: timer.longBreakSec,
+      numIntervalsPerCycle: timer.numIntervalsPerCycle,
+      isAutoStart: timer.isAutoStart,
+    }),
+    [
+      timer.focusSec,
+      timer.shortBreakSec,
+      timer.longBreakSec,
+      timer.numIntervalsPerCycle,
+      timer.isAutoStart,
+    ],
+  );
 
   const [timerSettings, setTimerSettings] =
     useState<SettingsTimerIF>(initialTimerSettings);

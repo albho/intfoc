@@ -9,14 +9,16 @@ import {
 } from 'react';
 
 import { pomodoroReducer } from './reducer';
-import {
-  Action,
-  TimerStatus,
-  type ActionType,
-  type AppStateIF,
-} from './types';
+import { Action, TimerStatus, type ActionType, type AppStateIF } from './types';
 
-import { INITIAL_STATE, TICK_INTERVAL_MS } from './constants';
+import { DEFAULT_SETTINGS, TICK_INTERVAL_MS } from './constants';
+import {
+  getDataFromHistory,
+  getStoredHistory,
+  getStoredSettings,
+  saveHistory,
+  saveSettings,
+} from './helpers';
 
 interface PomodoroContextValue {
   state: AppStateIF;
@@ -34,6 +36,27 @@ export const PomodoroProvider = ({
   children,
   persistedState,
 }: PomodoroProviderProps) => {
+  const settings =
+    typeof window !== 'undefined'
+      ? (getStoredSettings() ?? DEFAULT_SETTINGS)
+      : DEFAULT_SETTINGS;
+
+  const history = getStoredHistory();
+
+  const { currentPhase, focusPhasesInCycle } = getDataFromHistory({
+    history,
+    settings,
+  });
+
+  const INITIAL_STATE: AppStateIF = {
+    timerStatus: TimerStatus.Paused,
+    settings,
+    currentPhase,
+    lastTickAt: null,
+    focusPhasesInCycle,
+    history,
+  };
+
   const [state, dispatch] = useReducer(
     pomodoroReducer,
     INITIAL_STATE,
@@ -48,6 +71,14 @@ export const PomodoroProvider = ({
         : initialState;
     },
   );
+
+  useEffect(() => {
+    saveSettings(state.settings);
+  }, [state.settings]);
+
+  useEffect(() => {
+    saveHistory(state.history);
+  }, [state.history]);
 
   const statusRef = useRef(state.timerStatus);
   useEffect(() => {

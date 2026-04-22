@@ -1,5 +1,5 @@
 import { PomodoroProvider, usePomodoroContext } from './Context';
-import { isCanResetPhase, isCanSkipPhase } from './reducer';
+import { isCanResetPhase, isCanSkipPhase } from './helpers';
 import {
   Action,
   Phase,
