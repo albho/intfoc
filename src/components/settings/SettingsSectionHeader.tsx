@@ -12,6 +12,7 @@ const SettingsSectionHeader = (props: SettingsSectionHeaderProps) => {
     <div className="flex gap-2 items-center">
       <svg
         aria-hidden="true"
+        focusable="false"
         fill="currentColor"
         xmlns="http://www.w3.org/2000/svg"
         width="16px"
@@ -31,6 +32,7 @@ const SettingsSectionHeader = (props: SettingsSectionHeaderProps) => {
       >
         <svg
           aria-hidden="true"
+          focusable="false"
           className="text-inherit"
           fill="currentColor"
           xmlns="http://www.w3.org/2000/svg"

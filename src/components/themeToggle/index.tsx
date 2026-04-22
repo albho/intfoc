@@ -59,6 +59,7 @@ const ThemeToggle = () => {
             >
               <svg
                 aria-hidden="true"
+                focusable="false"
                 className="size-4 text-foreground-0"
                 fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg"
