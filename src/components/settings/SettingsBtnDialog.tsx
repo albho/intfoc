@@ -61,7 +61,7 @@ const SettingsBtnDialog = (props: SettingsBtnDialogProps) => {
         aria-expanded={props.isOpen}
         aria-controls={props.isOpen ? dialogId : undefined}
         className={[
-          'aspect-square rounded-full p-1 bg-surface-1 border border-line',
+          'aspect-square rounded-full p-1 bg-surface-0 border border-line',
           'ring-2 transition-[box-shadow] duration-150 ease-out',
           props.isOpen ? 'ring-[var(--color-outline)]' : 'ring-transparent',
           'hover:ring-[var(--color-outline)]',

@@ -86,7 +86,12 @@ const Settings = () => {
           ))}
         </div>
         <button
-          className="font-mono font-bold uppercase w-full p-3 rounded opacity-50 bg-surface-2 enabled:opacity-100 enabled:bg-accent-0 enabled:text-dark-foreground-0 enabled:hover:bg-accent-0--hover transition duration-150 ease-out"
+          className={[
+            'w-full p-3 rounded',
+            'font-mono font-semibold uppercase bg-surface-2 opacity-50',
+            'enabled:opacity-100 enabled:bg-accent-surface-0 enabled:text-accent-0 enabled:hover:bg-accent-surface-0--hover',
+            'transition duration-150 ease-out',
+          ].join(' ')}
           type="button"
           disabled={!hasTimerSettingsChanged}
           onClick={() => {

@@ -12,7 +12,7 @@ const TimerControls = (props: TimerControlsProps) => {
     <div className="w-full flex items-center gap-2 px-4">
       <button
         aria-label="Reset"
-        className={`p-3 opacity-25 enabled:opacity-100 transition duration-150 ease-out`}
+        className="p-3 opacity-25 enabled:opacity-100 enabled:hover:text-foreground-1 transition duration-150 ease-out"
         type="button"
         onClick={props.handleReset}
         disabled={!props.isCanReset}
@@ -35,16 +35,16 @@ const TimerControls = (props: TimerControlsProps) => {
         onClick={props.handleToggle}
         className={[
           'flex-grow p-3 rounded-full',
-          'text-lg font-mono uppercase',
-          'bg-surface-2 hover:bg-surface-3',
-          'hover:transition-colors hover:duration-150 hover:ease-out',
+          'text-lg font-mono uppercase bg-surface-2',
+          'hover:bg-surface-3 hover:ease-out',
+          'transition duration-150',
         ].join(' ')}
       >
         {props.toggleBtnText}
       </button>
       <button
         aria-label="Skip"
-        className={`p-3 opacity-25 enabled:opacity-100 transition duration-150 ease-out`}
+        className="p-3 opacity-25 enabled:opacity-100 enabled:hover:text-foreground-1 transition duration-150 ease-out"
         type="button"
         onClick={props.handleSkip}
         disabled={!props.isCanSkip}

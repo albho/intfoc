@@ -16,44 +16,26 @@
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.333rem;
-  --text-xl: 1.777rem;
-  --text-2xl: 2.369rem;
-
-  /* Timer sizes */
-  --text-timer: 5.61rem;
+  --text-timer: 4.21rem;
 
   /* Colors: static */
-  --color-light-surface-0: #ffffff;
-  --color-light-surface-1: #f4f5f6;
-  --color-light-surface-2: #e6e8eb;
-  --color-light-surface-3: #d8dbe0;
-  --color-light-foreground-0: #050607;
-  --color-light-foreground-1: #6e7480;
-  --color-light-line: #dcdedf;
-  --color-light-outline: #9fa6b259;
+  --color-light-surface-0: #ffffff; /* page */
+  --color-light-surface-1: #f1f3f5; /* cards */
+  --color-light-surface-2: #e2e8f0; /* buttons */
+  --color-light-surface-3: #cfd8e3; /* button hover/active */
+  --color-light-foreground-0: #0b0c0e;
+  --color-light-foreground-1: #5f6673;
+  --color-light-line: #cfd6df;
+  --color-light-outline: #5f6c7b66;
 
-  --color-dark-surface-0: #050607;
-  --color-dark-surface-1: #15181c;
-  --color-dark-surface-2: #23272c;
-  --color-dark-surface-3: #2f343a;
-  --color-dark-foreground-0: #ffffff;
-  --color-dark-foreground-1: #9fa6b2;
-  --color-dark-line: #2a2f36;
-  --color-dark-outline: #9fa6b273;
-
-  --color-accent-0: #00c853;
-  --color-accent-0--hover: #00a844;
-  --color-accent-1: #0091ea;
-  --color-accent-1--hover: #0077c2;
-  --color-accent-2: #aa00ff;
-  --color-accent-2--hover: #8a00cc;
-
-  --color-accent-soft-0: #00c8532f;
-  --color-accent-soft-0--hover: #00c8534a;
-  --color-accent-soft-1: #0091ea33;
-  --color-accent-soft-1--hover: #0091ea52;
-  --color-accent-soft-2: #aa00ff33;
-  --color-accent-soft-2--hover: #aa00ff55;
+  --color-dark-surface-0: #0a0b0d;
+  --color-dark-surface-1: #14161a;
+  --color-dark-surface-2: #1c2026;
+  --color-dark-surface-3: #262b33;
+  --color-dark-foreground-0: #f5f7fa;
+  --color-dark-foreground-1: #9aa3af;
+  --color-dark-line: #232830;
+  --color-dark-outline: #9aa3af80;
 
   /* Colors: light theme */
   --color-surface-0: var(--color-light-surface-0);
@@ -64,6 +46,16 @@
   --color-foreground-1: var(--color-light-foreground-1);
   --color-line: var(--color-light-line);
   --color-outline: var(--color-light-outline);
+
+  --color-accent-0: #00c853;
+  --color-accent-1: #0091ea;
+  --color-accent-2: #aa00ff;
+  --color-accent-surface-0: #00c8531f;
+  --color-accent-surface-1: #0091ea1f;
+  --color-accent-surface-2: #aa00ff1f;
+  --color-accent-surface-0--hover: #00c85333;
+  --color-accent-surface-1--hover: #0091ea33;
+  --color-accent-surface-2--hover: #aa00ff33;
 }
 
 .dark {
@@ -76,6 +68,23 @@
   --color-foreground-1: var(--color-dark-foreground-1);
   --color-line: var(--color-dark-line);
   --color-outline: var(--color-dark-outline);
+
+  --color-accent-0: #00943d;
+  --color-accent-1: #006fc2;
+  --color-accent-2: #8400cc;
+  --color-accent-surface-0: #00c85314;
+  --color-accent-surface-1: #0091ea14;
+  --color-accent-surface-2: #aa00ff14;
+  --color-accent-surface-0--hover: #00c85320;
+  --color-accent-surface-1--hover: #0091ea20;
+  --color-accent-surface-2--hover: #aa00ff20;
+}
+
+/* Standard syntax */
+@media screen and (min-width: 768px) {
+  :root {
+    --text-timer: 5.61rem;
+  }
 }
 
 /* Tailwind theme tokens */
@@ -89,10 +98,6 @@
   --text-sm: var(--text-sm);
   --text-base: var(--text-base);
   --text-lg: var(--text-lg);
-  --text-xl: var(--text-xl);
-  --text-2xl: var(--text-2xl);
-
-  /* Timer sizes */
   --text-timer: var(--text-timer);
 
   /* Colors: dynamic */
@@ -121,29 +126,31 @@
   --color-dark-outline: var(--color-dark-outline);
 
   --color-accent-0: var(--color-accent-0);
-  --color-accent-0--hover: var(--color-accent-0--hover);
   --color-accent-1: var(--color-accent-1);
-  --color-accent-1--hover: var(--color-accent-1--hover);
   --color-accent-2: var(--color-accent-2);
-  --color-accent-2--hover: var(--color-accent-2--hover);
-
-  --color-accent-soft-0: var(--color-accent-soft-0);
-  --color-accent-soft-0--hover: var(--color-accent-soft-0--hover);
-  --color-accent-soft-1: var(--color-accent-soft-1);
-  --color-accent-soft-1--hover: var(--color-accent-soft-1--hover);
-  --color-accent-soft-2: var(--color-accent-soft-2);
-  --color-accent-soft-2--hover: var(--color-accent-soft-2--hover);
+  --color-accent-surface-0: var(--color-accent-surface-0);
+  --color-accent-surface-1: var(--color-accent-surface-1);
+  --color-accent-surface-2: var(--color-accent-surface-2);
+  --color-accent-surface-0--hover: var(--color-accent-surface-0--hover);
+  --color-accent-surface-1--hover: var(--color-accent-surface-1--hover);
+  --color-accent-surface-2--hover: var(--color-accent-surface-2--hover);
 }
 
 body {
   font-family: var(--font-sans);
   font-weight: 500;
   color: var(--color-foreground-0);
-  background-color: var(--color-surface-0);
+  background-color: var(--color-surface-1);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
   background: var(--color-accent-0);
   color: var(--color-dark-surface-0);
+}
+
+html[data-theme-changing] *,
+html[data-theme-changing] *::before,
+html[data-theme-changing] *::after {
+  transition: none !important;
 }

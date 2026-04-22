@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
-import { usePomodoroContext } from '../../pomodoro';
+import { TimerStatus, usePomodoroContext } from '../../pomodoro';
 import ReportCurrentCycle from './ReportCurrentCycle';
 import ReportSummary from './ReportSummary';
 
@@ -30,6 +30,7 @@ const Report = () => {
       label: 'Current cycle',
       component: (
         <ReportCurrentCycle
+          isRunning={state.timerStatus === TimerStatus.Running}
           currentPhase={state.currentPhase}
           history={state.history}
         />
@@ -65,14 +66,14 @@ const Report = () => {
   const activePage = reportPages[pageIndex];
 
   return (
-    <section className="m-4 grid aspect-4/3 min-h-0 grid-rows-[auto_1fr] gap-4 rounded-lg border border-line p-4">
+    <section className="flex-1 max-w-sm m-4 grid min-h-0 grid-rows-[auto_1fr] gap-4 rounded-lg border border-line p-4">
       <div className="relative flex items-center justify-center">
         <button
           type="button"
           aria-label="Previous report"
           onClick={goPrev}
           disabled={isFirstPage}
-          className="absolute left-0 disabled:opacity-50"
+          className="absolute left-0 disabled:opacity-25 enabled:hover:text-foreground-1 transition duration-150"
         >
           <svg
             className="text-inherit"
@@ -102,7 +103,7 @@ const Report = () => {
         </AnimatePresence>
 
         <button
-          className="absolute right-0 disabled:opacity-50"
+          className="absolute right-0 disabled:opacity-25 enabled:hover:text-foreground-1 transition duration-150"
           type="button"
           aria-label="Next report"
           onClick={goNext}

@@ -31,9 +31,19 @@ export const applyTheme = (theme: Theme) => {
   const resolvedTheme = resolveTheme(theme);
   const root = document.documentElement;
 
+  root.setAttribute('data-theme-changing', '');
+
+  void root.offsetHeight;
+
   root.classList.toggle('dark', resolvedTheme === 'dark');
   root.classList.toggle('light', resolvedTheme === 'light');
   root.setAttribute('data-theme', resolvedTheme);
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      root.removeAttribute('data-theme-changing');
+    });
+  });
 };
 
 export const setTheme = (theme: Theme) => {

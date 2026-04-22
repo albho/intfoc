@@ -34,7 +34,7 @@ const ThemeToggle = () => {
       <div
         role="group"
         aria-label="Theme"
-        className="relative inline-grid h-8 grid-cols-3 rounded-full border border-line"
+        className="relative inline-grid h-8 grid-cols-3 rounded-full bg-surface-0 border border-line"
       >
         <motion.div
           initial={false}
