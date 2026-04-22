@@ -1,9 +1,4 @@
-import {
-  Phase,
-  type SettingsIF,
-  type AppStateIF,
-  TimerStatus,
-} from './types';
+import { type AppStateIF, Phase, type SettingsIF, TimerStatus } from './types';
 
 const DEFAULT_SETTINGS: SettingsIF = {
   timer: {
