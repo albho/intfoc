@@ -25,15 +25,15 @@ const PHASE_FILL_CLASS: Record<
 > = {
   [Phase.Focus]: {
     current: 'bg-accent-0',
-    complete: 'bg-accent-soft-0',
+    complete: 'bg-accent-surface-0',
   },
   [Phase.ShortBreak]: {
     current: 'bg-accent-1',
-    complete: 'bg-accent-soft-1',
+    complete: 'bg-accent-surface-1',
   },
   [Phase.LongBreak]: {
     current: 'bg-accent-2',
-    complete: 'bg-accent-soft-2',
+    complete: 'bg-accent-surface-2',
   },
 };
 
@@ -76,7 +76,7 @@ const ReportCurrentCycle = (props: ReportCurrentCycleProps) => {
             key={item && 'completedAt' in item ? item.completedAt : `cell-${i}`}
             className={[
               'relative overflow-hidden rounded',
-              'transition duration-150',
+              'transition duration-250',
               props.isRunning && isCurrent ? 'bg-surface-2' : 'bg-surface-1',
             ].join(' ')}
           >
