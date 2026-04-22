@@ -38,7 +38,10 @@ export const PomodoroProvider = ({
 }: PomodoroProviderProps) => {
   const settings =
     typeof window !== 'undefined'
-      ? (getStoredSettings() ?? DEFAULT_SETTINGS)
+      ? {
+          ...DEFAULT_SETTINGS,
+          ...(getStoredSettings() ?? {}),
+        }
       : DEFAULT_SETTINGS;
 
   const history = getStoredHistory();

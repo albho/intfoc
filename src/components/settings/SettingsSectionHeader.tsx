@@ -9,7 +9,7 @@ interface SettingsSectionHeaderProps {
 
 const SettingsSectionHeader = (props: SettingsSectionHeaderProps) => {
   return (
-    <div className="flex gap-2 items-center">
+    <div className="flex gap-1 items-center mb-3">
       <svg
         aria-hidden="true"
         focusable="false"

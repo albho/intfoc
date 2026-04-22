@@ -10,7 +10,7 @@ interface SettingsTimerProps {
 
 const SettingsTimer = (props: SettingsTimerProps) => {
   return (
-    <div className="flex flex-col gap-4 md:grid md:grid-cols-3 md:grid-row-2">
+    <div className="grid grid-cols-3 grid-row-2 gap-3">
       {[
         {
           id: 'settings-field-focus-min',

@@ -1,10 +1,7 @@
-import { Fragment, useEffect, useMemo, useState } from 'react';
-import {
-  Action,
-  usePomodoroContext,
-  type SettingsTimerIF,
-} from '../../pomodoro';
+import { useEffect, useMemo, useState } from 'react';
+import { Action, usePomodoroContext } from '../../pomodoro';
 import SettingsBtnDialog from './SettingsBtnDialog';
+import SettingsNotification from './SettingsNotification';
 import SettingsSectionHeader from './SettingsSectionHeader';
 import SettingsTimer from './SettingsTimer';
 
@@ -13,7 +10,7 @@ const Settings = () => {
 
   const { state, dispatch } = usePomodoroContext();
 
-  const { timer } = state.settings;
+  const { timer, notification } = state.settings;
 
   const initialTimerSettings = useMemo(
     () => ({
@@ -32,19 +29,39 @@ const Settings = () => {
     ],
   );
 
-  const [timerSettings, setTimerSettings] =
-    useState<SettingsTimerIF>(initialTimerSettings);
+  const initialNotificationSettings = useMemo(
+    () => ({
+      isSoundOn: notification.isSoundOn,
+      volume: notification.volume,
+    }),
+    [notification.isSoundOn, notification.volume],
+  );
+
+  const [timerSettings, setTimerSettings] = useState(initialTimerSettings);
+  const [notificationSettings, setNotificationSettings] = useState(
+    initialNotificationSettings,
+  );
 
   const hasTimerSettingsChanged =
-    timerSettings.focusSec !== timer.focusSec ||
-    timerSettings.shortBreakSec !== timer.shortBreakSec ||
-    timerSettings.longBreakSec !== timer.longBreakSec ||
-    timerSettings.numIntervalsPerCycle !== timer.numIntervalsPerCycle ||
-    timerSettings.isAutoStart !== timer.isAutoStart;
+    initialTimerSettings.focusSec !== timerSettings.focusSec ||
+    initialTimerSettings.shortBreakSec !== timerSettings.shortBreakSec ||
+    initialTimerSettings.longBreakSec !== timerSettings.longBreakSec ||
+    initialTimerSettings.numIntervalsPerCycle !==
+      timerSettings.numIntervalsPerCycle ||
+    initialTimerSettings.isAutoStart !== timerSettings.isAutoStart;
+
+  const hasNotificationSettingsChanged =
+    initialNotificationSettings.isSoundOn !== notificationSettings.isSoundOn ||
+    initialNotificationSettings.volume !== notificationSettings.volume;
+
+  useEffect(() => {
+    console.log(notificationSettings);
+  }, [notificationSettings]);
 
   useEffect(() => {
     if (!isOpen) {
       setTimerSettings(initialTimerSettings);
+      setNotificationSettings(initialNotificationSettings);
     }
   }, [isOpen]);
 
@@ -68,6 +85,27 @@ const Settings = () => {
         />
       ),
     },
+    {
+      id: 'notification',
+      header: (
+        <SettingsSectionHeader
+          svgPath={
+            <path d="M518-492ZM479.79-96Q450-96 429-117.15T408-168h144q0 30-21.21 51t-51 21ZM192-216v-72h48v-240q0-87 53.5-153T432-763v-53q0-20 14-34t34-14q20 0 34 14t14 34v53q32 6 60.5 20.5T640-708l-52 51q-22-19-49.59-29-27.59-10-58.37-10Q410-696 361-647t-49 119v240h456v72H192Zm483-222-51-51q11-11 16-24t5-27q0-14-5-26.5T624-590l51-51q20 20 31 46t11 55q0 29-11 55.5T675-438Zm51 51q31-30 47-69.55 16-39.54 16-82.95 0-43.41-16-82.95Q757-662 726-693l51-51q41 41 62.5 93.5t21.5 110q0 57.5-21.5 110.5T777-336l-51-51Z" />
+          }
+          label="Notification"
+          isUndoDisabled={!hasNotificationSettingsChanged}
+          handleUndoClick={() =>
+            setNotificationSettings(initialNotificationSettings)
+          }
+        />
+      ),
+      body: (
+        <SettingsNotification
+          notificationSettings={notificationSettings}
+          setNotificationSettings={setNotificationSettings}
+        />
+      ),
+    },
   ];
 
   return (
@@ -77,12 +115,12 @@ const Settings = () => {
       </div>
 
       <div className="p-4 flex flex-col gap-4">
-        <div className="flex flex-col gap-3 pb-4 border-b border-line">
+        <div className="flex flex-col gap-6 pb-4 border-b border-line">
           {sections.map(section => (
-            <Fragment key={section.id}>
+            <div key={section.id}>
               {section.header}
               {section.body}
-            </Fragment>
+            </div>
           ))}
         </div>
         <button
@@ -93,11 +131,14 @@ const Settings = () => {
             'transition duration-150 ease-out',
           ].join(' ')}
           type="button"
-          disabled={!hasTimerSettingsChanged}
+          disabled={!hasTimerSettingsChanged && !hasNotificationSettingsChanged}
           onClick={() => {
             dispatch({
               type: Action.UpdateSettings,
-              settings: { timer: timerSettings },
+              settings: {
+                timer: timerSettings,
+                notification: notificationSettings,
+              },
             });
             setIsOpen(false);
           }}

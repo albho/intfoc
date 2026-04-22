@@ -121,7 +121,7 @@ const SettingsBtnDialog = (props: SettingsBtnDialogProps) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -5 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className="absolute top-full right-0 z-100 mt-2 rounded-md border border-line bg-surface-0 shadow-md w-[min(calc(100dvw-1.5rem),480px)]"
+            className="absolute top-full right-0 z-100 mt-2 rounded-md border border-line bg-surface-0 shadow-md w-min-fit w-[min(calc(100dvw-1.5rem),480px)]"
           >
             {props.children}
           </motion.section>

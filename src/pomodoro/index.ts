@@ -8,6 +8,7 @@ import {
   type CurrentPhaseIF,
   type PhaseRecordIF,
   type PhaseType,
+  type SettingsNotificationIF,
   type SettingsTimerIF,
 } from './types';
 export {
@@ -22,5 +23,6 @@ export {
   type CurrentPhaseIF,
   type PhaseRecordIF,
   type PhaseType,
+  type SettingsNotificationIF,
   type SettingsTimerIF,
 };

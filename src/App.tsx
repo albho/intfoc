@@ -1,4 +1,5 @@
 import IntFocLogo from './components/logo';
+import NotificationPlayer from './components/notificationPlayer';
 import Report from './components/report';
 import Settings from './components/settings';
 import ThemeToggle from './components/themeToggle';
@@ -9,6 +10,7 @@ const IntFoc = () => {
   return (
     <div className="min-w-xs px-3 max-w-5xl mx-auto">
       <h1 className="sr-only">IntFoc: Interval Focus Pomodoro Timer</h1>
+      <NotificationPlayer />
 
       <div className="h-dvh min-h-160 flex flex-col">
         <header className="py-4 flex items-center justify-between">

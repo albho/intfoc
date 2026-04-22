@@ -8,6 +8,10 @@ export const DEFAULT_SETTINGS: SettingsIF = {
     numIntervalsPerCycle: 4,
     isAutoStart: false,
   },
+  notification: {
+    isSoundOn: true,
+    volume: 50,
+  },
 };
 
 export const TIMER_LIMITS = {

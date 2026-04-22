@@ -30,8 +30,14 @@ export interface SettingsTimerIF {
   isAutoStart: boolean;
 }
 
+export interface SettingsNotificationIF {
+  isSoundOn: boolean;
+  volume: number;
+}
+
 export interface SettingsIF {
   timer: SettingsTimerIF;
+  notification: SettingsNotificationIF;
 }
 
 export interface PhaseRecordIF {
