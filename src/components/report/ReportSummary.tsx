@@ -6,12 +6,14 @@ interface ReportSummaryProps {
 }
 
 interface SummaryStats {
+  numFocusSessionsCompleted: number;
   numCyclesCompleted: number;
   numSecsFocused: number;
   numSecsOnBreak: number;
 }
 
 const getInitialStats = (currentPhase: CurrentPhaseIF): SummaryStats => ({
+  numFocusSessionsCompleted: 0,
   numCyclesCompleted: 0,
   numSecsFocused:
     currentPhase.phaseType === Phase.Focus ? currentPhase.elapsedSec : 0,
@@ -26,6 +28,7 @@ const getStats = (
   return history.reduce((stats, { phaseType, elapsedSec }) => {
     switch (phaseType) {
       case Phase.Focus: {
+        stats.numFocusSessionsCompleted += 1;
         stats.numSecsFocused += elapsedSec;
         break;
       }
@@ -54,40 +57,59 @@ const formatDurationCompact = (totalSec: number) => {
   return hours === 0 ? (
     <span>
       {minutes}
-      <span>M</span>
+      <span className="text-xs text-foreground-1">M</span>
     </span>
   ) : (
     <span>
       {hours}
-      <span>H</span>
+      <span className="text-xs text-foreground-1">H</span>
       {String(minutes).padStart(2, '0')}
-      <span>M</span>
+      <span className="text-xs text-foreground-1">M</span>
     </span>
   );
 };
 
 const ReportSummary = (props: ReportSummaryProps) => {
-  const { numCyclesCompleted, numSecsFocused, numSecsOnBreak } = getStats(
-    props.history,
-    props.currentPhase,
-  );
+  const {
+    numFocusSessionsCompleted,
+    numCyclesCompleted,
+    numSecsFocused,
+    numSecsOnBreak,
+  } = getStats(props.history, props.currentPhase);
+
+  const tiles = [
+    {
+      value: numFocusSessionsCompleted,
+      label: `focus ${numFocusSessionsCompleted === 1 ? 'session' : 'sessions'}`,
+    },
+    {
+      value: numCyclesCompleted,
+      label: numCyclesCompleted === 1 ? 'cycle' : 'cycles',
+    },
+    {
+      value: formatDurationCompact(numSecsFocused),
+      label: 'focused',
+    },
+    {
+      value: formatDurationCompact(numSecsOnBreak),
+      label: 'on break',
+    },
+  ];
 
   return (
-    <div>
-      <div>
-        <div>{numCyclesCompleted}</div>
-        <div>cycles completed</div>
-      </div>
+    <div className="h-full grid grid-cols-2 auto-rows-fr gap-2">
+      {tiles.map((tile, i) => (
+        <div
+          key={i}
+          className="rounded bg-surface-1 flex flex-col items-center justify-center"
+        >
+          <div className="text-lg font-mono text-center">{tile.value}</div>
 
-      <div>
-        <div>{formatDurationCompact(numSecsFocused)}</div>
-        <div>focused</div>
-      </div>
-
-      <div>
-        <div>{formatDurationCompact(numSecsOnBreak)}</div>
-        <div>on break</div>
-      </div>
+          <div className="text-xs text-center text-foreground-1">
+            {tile.label}
+          </div>
+        </div>
+      ))}
     </div>
   );
 };
