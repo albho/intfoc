@@ -34,10 +34,10 @@ const TimerControls = (props: TimerControlsProps) => {
         type="button"
         onClick={props.handleToggle}
         className={[
-          'flex-grow-1 p-3 rounded-full',
+          'flex-grow p-3 rounded-full',
           'text-lg font-mono uppercase',
-          'transition duration-150 ease-out',
           'bg-surface-2 hover:bg-surface-3',
+          'hover:transition-colors hover:duration-150 hover:ease-out',
         ].join(' ')}
       >
         {props.toggleBtnText}
