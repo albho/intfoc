@@ -139,9 +139,7 @@ export const saveHistory = (history: PhaseRecordIF[]) => {
   try {
     const trimmed = history.slice(-MAX_HISTORY);
     localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(trimmed));
-  } catch {
-    // TODO: Make it clear how many items can be stored
-  }
+  } catch {}
 };
 
 interface GetDataFromHistoryArgs {
