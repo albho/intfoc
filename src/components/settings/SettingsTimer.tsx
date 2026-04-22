@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react';
-import type { SettingsTimerIF } from '../../pomodoro';
+import { type SettingsTimerIF, TIMER_LIMITS } from '../../pomodoro';
 import { minToSec, secToMin, strToNum } from '../timer/helpers';
 import Switch from './SettingsSwitch';
 
@@ -17,18 +17,21 @@ const SettingsTimer = (props: SettingsTimerProps) => {
           label: 'Focus',
           value: props.timerSettings.focusSec,
           field: 'focusSec',
+          max: TIMER_LIMITS.focusSec,
         },
         {
           id: 'settings-field-short-break-min',
           label: 'Short break',
           value: props.timerSettings.shortBreakSec,
           field: 'shortBreakSec',
+          max: TIMER_LIMITS.shortBreakSec,
         },
         {
           id: 'settings-field-long-break-min',
           label: 'Long break',
           value: props.timerSettings.longBreakSec,
           field: 'longBreakSec',
+          max: TIMER_LIMITS.longBreakSec,
         },
       ].map((phase, i) => (
         <div
@@ -43,16 +46,21 @@ const SettingsTimer = (props: SettingsTimerProps) => {
             className="border border-line rounded h-8 px-2"
             type="number"
             min={0}
+            max={secToMin(phase.max)} // UI cap (minutes)
             value={secToMin(phase.value)}
             onChange={e => {
+              const minutes = strToNum(e.target.value);
+              const sec = minToSec(minutes);
+
               props.setTimerSettings(prev => ({
                 ...prev,
-                [phase.field]: minToSec(strToNum(e.target.value)),
+                [phase.field]: Math.min(sec, phase.max), // state cap
               }));
             }}
           />
         </div>
       ))}
+
       <div className="col-start-1 col-span-2 row-start-2 flex flex-col">
         <label
           htmlFor="settings-field-num-intervals-per-cycle"
@@ -64,16 +72,23 @@ const SettingsTimer = (props: SettingsTimerProps) => {
           id="settings-field-num-intervals-per-cycle"
           className="border border-line rounded h-8 px-2"
           type="number"
-          min={0}
+          min={1}
+          max={TIMER_LIMITS.numIntervalsPerCycle}
           value={props.timerSettings.numIntervalsPerCycle}
           onChange={e => {
+            const value = strToNum(e.target.value);
+
             props.setTimerSettings(prev => ({
               ...prev,
-              numIntervalsPerCycle: strToNum(e.target.value),
+              numIntervalsPerCycle: Math.min(
+                Math.max(1, value),
+                TIMER_LIMITS.numIntervalsPerCycle,
+              ),
             }));
           }}
         />
       </div>
+
       <div className="col-start-3 row-start-2 flex flex-col">
         <label
           id="settings-field-auto-start"

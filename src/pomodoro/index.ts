@@ -1,3 +1,4 @@
+import { TIMER_LIMITS } from './constants';
 import { PomodoroProvider, usePomodoroContext } from './Context';
 import { isCanResetPhase, isCanSkipPhase } from './helpers';
 import {
@@ -15,6 +16,7 @@ export {
   isCanSkipPhase,
   Phase,
   PomodoroProvider,
+  TIMER_LIMITS,
   TimerStatus,
   usePomodoroContext,
   type CurrentPhaseIF,

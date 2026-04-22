@@ -10,4 +10,11 @@ export const DEFAULT_SETTINGS: SettingsIF = {
   },
 };
 
+export const TIMER_LIMITS = {
+  focusSec: 90 * 60,
+  shortBreakSec: 20 * 60,
+  longBreakSec: 60 * 60,
+  numIntervalsPerCycle: 10,
+} as const;
+
 export const TICK_INTERVAL_MS = 200;
