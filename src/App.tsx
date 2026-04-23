@@ -3,6 +3,7 @@ import IntFocLogo from './components/logo';
 import NotificationPlayer from './components/notificationPlayer';
 import Report from './components/report';
 import Settings from './components/settings';
+import Status from './components/status';
 import ThemeToggle from './components/themeToggle';
 import Timer from './components/timer';
 import { PomodoroProvider } from './pomodoro';
@@ -93,6 +94,9 @@ const IntFoc = () => {
           ref={divRef}
           className="relative mb-4 flex flex-1 flex-col bg-surface-0"
         >
+          <div className="absolute top-2 left-3">
+            <Status />
+          </div>
           {isFullscreen ? (
             <button
               type="button"
