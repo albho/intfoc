@@ -9,12 +9,12 @@ interface SwitchProps {
 const Switch = (props: SwitchProps) => {
   return (
     <button
+      type="button"
+      role="switch"
       aria-labelledby={props.ariaLabelledBy}
       aria-checked={props.checked}
-      role="switch"
-      type="button"
+      className="relative h-8 w-full flex items-center rounded border border-line p-1"
       onClick={props.onClick}
-      className="relative inline-flex h-8 w-full items-center rounded border border-line p-1"
     >
       <motion.div
         initial={false}
@@ -23,16 +23,16 @@ const Switch = (props: SwitchProps) => {
         className="absolute top-1 left-1 h-[calc(100%-0.5rem)] w-[calc(50%-0.25rem)] rounded bg-surface-2"
       />
 
-      <div className="relative z-10 flex w-full text-xs">
+      <div className="relative flex w-full text-xs">
         <span
-          className={`font-bold uppercase w-1/2 text-center transition-opacity text-foreground-0 ${
+          className={`font-bold uppercase w-1/2 text-center transition duration-150 ${
             props.checked ? 'opacity-50' : ''
           }`}
         >
           Off
         </span>
         <span
-          className={`font-bold uppercase w-1/2 text-center transition-opacity text-foreground-0 ${
+          className={`font-bold uppercase w-1/2 text-center transition duration-150 ${
             props.checked ? '' : 'opacity-50'
           }`}
         >

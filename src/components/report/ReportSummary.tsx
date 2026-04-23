@@ -55,15 +55,16 @@ const formatDurationCompact = (totalSec: number) => {
   const minutes = totalMinutes % 60;
 
   return hours === 0 ? (
-    <span>
-      5<span className="text-xs text-foreground-1">M</span>
+    <span className="text-xl">
+      {hours}
+      <span className="text-lg text-foreground-1">M</span>
     </span>
   ) : (
-    <span>
+    <span className="text-xl">
       {hours}
-      <span className="text-xs text-foreground-1">H</span>
+      <span className="text-base text-foreground-1 mr-2">H</span>
       {String(minutes).padStart(2, '0')}
-      <span className="text-xs text-foreground-1">M</span>
+      <span className="text-base text-foreground-1">M</span>
     </span>
   );
 };
@@ -79,8 +80,8 @@ const ReportSummary = (props: ReportSummaryProps) => {
   const tiles = [
     {
       value: numFocusSessionsCompleted,
-      label: `focus ${numFocusSessionsCompleted === 1 ? 'session' : 'sessions'}`,
-      bgClass: 'bg-surface-2',
+      label: `focus ${numFocusSessionsCompleted === 1 ? 'block' : 'blocks'}`,
+      bgClass: 'bg-glass-surface',
     },
     {
       value: numCyclesCompleted,
@@ -104,13 +105,11 @@ const ReportSummary = (props: ReportSummaryProps) => {
       {tiles.map((tile, i) => (
         <div
           key={i}
-          className={`${tile.bgClass} rounded flex flex-col items-center justify-center`}
+          className={`${tile.bgClass} rounded-md flex flex-col items-center justify-center`}
         >
-          <div className="text-lg font-mono text-center">{tile.value}</div>
+          <div className="text-xl font-mono">{tile.value}</div>
 
-          <div className="text-sm text-center text-foreground-1">
-            {tile.label}
-          </div>
+          <div className="text-foreground-1">{tile.label}</div>
         </div>
       ))}
     </div>

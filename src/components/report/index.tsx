@@ -6,7 +6,7 @@ import ReportSummary from './ReportSummary';
 
 const variants = {
   enter: (direction: number) => ({
-    x: direction > 0 ? 20 : -20,
+    x: direction > 0 ? 10 : -10,
     opacity: 0,
   }),
   center: {
@@ -14,7 +14,7 @@ const variants = {
     opacity: 1,
   },
   exit: (direction: number) => ({
-    x: direction > 0 ? -20 : 20,
+    x: direction > 0 ? -10 : 10,
     opacity: 0,
   }),
 };
@@ -67,22 +67,20 @@ const Report = () => {
   const activePage = reportPages[pageIndex];
 
   return (
-    <section className="flex-1 max-w-sm m-4 grid min-h-0 grid-rows-[auto_1fr] gap-4 rounded-xl bg-surface-1 border border-line p-4">
-      <div className="relative flex items-center justify-center">
+    <section className="flex-1 max-w-sm m-4 p-4 grid grid-rows-[auto_1fr] gap-4 rounded-xl bg-glass-card border border-glass-card-border">
+      <div className="relative flex justify-center">
         <button
           type="button"
           aria-label="Previous report"
-          onClick={goPrev}
+          className="absolute left-0 disabled:opacity-25 enabled:hover:opacity-50 transition duration-150"
           disabled={isFirstPage}
-          className="absolute left-0 disabled:opacity-25 enabled:hover:text-foreground-1 transition duration-150"
+          onClick={goPrev}
         >
           <svg
-            className="text-inherit"
+            className="size-4"
             fill="currentColor"
             xmlns="http://www.w3.org/2000/svg"
-            height="20px"
             viewBox="0 -960 960 960"
-            width="20px"
           >
             <path d="M576-240 336-480l240-240 51 51-189 189 189 189-51 51Z" />
           </svg>
@@ -97,33 +95,31 @@ const Report = () => {
             animate="center"
             exit="exit"
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className="px-10 text-center text-sm font-mono uppercase"
+            className="text-center text-sm font-mono uppercase"
           >
             {activePage.label}
           </motion.div>
         </AnimatePresence>
 
         <button
-          className="absolute right-0 disabled:opacity-25 enabled:hover:text-foreground-1 transition duration-150"
           type="button"
           aria-label="Next report"
-          onClick={goNext}
+          className="absolute right-0 disabled:opacity-25 enabled:hover:opacity-50 transition duration-150"
           disabled={isLastPage}
+          onClick={goNext}
         >
           <svg
-            className="text-inherit"
+            className="size-4"
             fill="currentColor"
             xmlns="http://www.w3.org/2000/svg"
-            height="20px"
             viewBox="0 -960 960 960"
-            width="20px"
           >
             <path d="M522-480 333-669l51-51 240 240-240 240-51-51 189-189Z" />
           </svg>
         </button>
       </div>
 
-      <div className="relative min-h-0 overflow-hidden">
+      <div className="relative min-h-0">
         <AnimatePresence mode="wait" custom={direction} initial={false}>
           <motion.div
             key={activePage.id}
@@ -133,7 +129,7 @@ const Report = () => {
             animate="center"
             exit="exit"
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className="h-full min-h-0"
+            className="h-full"
           >
             {activePage.component}
           </motion.div>

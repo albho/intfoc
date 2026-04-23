@@ -100,19 +100,17 @@ const IntFoc = () => {
           {isFullscreen ? (
             <button
               type="button"
-              onClick={exitFullscreen}
-              className="absolute top-0 right-0 m-1 opacity-25 transition duration-150 hover:opacity-50"
-              aria-label="Exit fullscreen"
               title="Exit fullscreen"
+              aria-label="Exit fullscreen"
+              className="absolute top-0 right-0 m-1 opacity-50 hover:opacity-100 transition duration-150"
+              onClick={exitFullscreen}
             >
               <svg
                 aria-hidden="true"
-                className="text-foreground-1"
+                className="size-5"
                 fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg"
-                height="24"
                 viewBox="0 -960 960 960"
-                width="24"
               >
                 <path d="M240-120v-120H120v-80h200v200h-80Zm400 0v-200h200v80H720v120h-80ZM120-640v-80h120v-120h80v200H120Zm520 0v-200h80v120h120v80H640Z" />
               </svg>
@@ -120,10 +118,10 @@ const IntFoc = () => {
           ) : (
             <button
               type="button"
-              onClick={enterFullscreen}
-              className="absolute top-0 right-0 m-1 opacity-25 transition duration-150 hover:opacity-50"
-              aria-label="Enter fullscreen"
               title="Enter fullscreen"
+              aria-label="Enter fullscreen"
+              className="absolute top-0 right-0 m-1 opacity-50 hover:opacity-100 transition duration-150"
+              onClick={enterFullscreen}
             >
               <svg
                 aria-hidden="true"

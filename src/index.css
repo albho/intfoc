@@ -16,58 +16,61 @@
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.333rem;
+  --text-xl: 1.777rem;
   --text-timer: 4.21rem;
 
   /* Colors */
-  --color-light-surface-0: #e7ebf0; /* page */
-  --color-light-surface-1: #f3f5f7; /* card */
-  --color-light-surface-2: #d6dde6; /* button */
-  --color-light-surface-3: #c6d0db; /* button hover */
-  --color-light-foreground-0: #14181d;
-  --color-light-foreground-1: #667281;
-  --color-light-line: #c9d2dc;
-  --color-light-outline: #6672813d;
+  --color-surface-0: #f0f0f0;
+  --color-surface-1: #ffffff;
+  --color-surface-2: #d8dce2;
+  --color-surface-3: #c4c9d1;
+  --color-glass-card: rgba(213, 216, 220, 0.72);
+  --color-glass-card--hover: rgba(198, 202, 208, 0.86);
+  --color-glass-card-border: rgba(0, 0, 0, 0.11);
+  --color-glass-card-border--hover: rgba(0, 0, 0, 0.2);
+  --color-glass-surface: rgba(190, 194, 200, 0.65);
+  --color-glass-surface--hover: rgba(172, 177, 185, 0.8);
+  --color-foreground-0: #0d0f11;
+  --color-foreground-1: #4a5260;
+  --color-line: #c8ccd2;
+  --color-outline: rgba(60, 70, 85, 0.3);
 
-  --color-dark-surface-0: #0a0b0d; /* base */
-  --color-dark-surface-1: #15181d; /* cards (slightly lifted) */
-  --color-dark-surface-2: #1f242b; /* buttons */
-  --color-dark-surface-3: #2a313a; /* button hover */
-  --color-dark-foreground-0: #e6e8eb; /* primary text */
-  --color-dark-foreground-1: #a3adb8; /* secondary */
-  --color-dark-line: #262c35;
-  --color-dark-outline: #a3adb866;
-
-  /* Colors: light theme */
-  --color-surface-0: var(--color-light-surface-0);
-  --color-surface-1: var(--color-light-surface-1);
-  --color-surface-2: var(--color-light-surface-2);
-  --color-surface-3: var(--color-light-surface-3);
-  --color-foreground-0: var(--color-light-foreground-0);
-  --color-foreground-1: var(--color-light-foreground-1);
-  --color-line: var(--color-light-line);
-  --color-outline: var(--color-light-outline);
-
-  --color-accent-0: #00c853; /* green (unchanged, already great) */
-  --color-accent-1: #2d8cff; /* brighter blue */
-  --color-accent-2: #b15cff; /* softened, more readable purple */
-  --color-accent-surface-0: #00c8531a;
-  --color-accent-surface-1: #2d8cff1a;
-  --color-accent-surface-2: #b15cff1a;
-  --color-accent-surface-0--hover: #00c85326;
-  --color-accent-surface-1--hover: #2d8cff26;
-  --color-accent-surface-2--hover: #b15cff26;
+  --color-accent-0: #00c853;
+  --color-accent-1: #2979ff;
+  --color-accent-2: #b44fff;
+  --color-accent-surface-0: rgba(0, 200, 83, 0.18);
+  --color-accent-surface-1: rgba(41, 121, 255, 0.18);
+  --color-accent-surface-2: rgba(180, 79, 255, 0.18);
+  --color-accent-surface-0--hover: rgba(0, 200, 83, 0.3);
+  --color-accent-surface-1--hover: rgba(41, 121, 255, 0.3);
+  --color-accent-surface-2--hover: rgba(180, 79, 255, 0.3);
 }
 
 .dark {
-  /* Colors: dark theme */
-  --color-surface-0: var(--color-dark-surface-0);
-  --color-surface-1: var(--color-dark-surface-1);
-  --color-surface-2: var(--color-dark-surface-2);
-  --color-surface-3: var(--color-dark-surface-3);
-  --color-foreground-0: var(--color-dark-foreground-0);
-  --color-foreground-1: var(--color-dark-foreground-1);
-  --color-line: var(--color-dark-line);
-  --color-outline: var(--color-dark-outline);
+  --color-surface-0: #010101;
+  --color-surface-1: #121212;
+  --color-surface-2: #1f242b;
+  --color-surface-3: #2a313a;
+  --color-glass-card: rgba(21, 24, 29, 0.6);
+  --color-glass-card--hover: rgba(30, 34, 40, 0.75);
+  --color-glass-card-border: rgba(200, 210, 225, 0.07);
+  --color-glass-card-border--hover: rgba(200, 210, 225, 0.13);
+  --color-glass-surface: rgba(28, 33, 40, 0.72);
+  --color-glass-surface--hover: rgba(38, 44, 53, 0.85);
+  --color-foreground-0: #e6e8eb;
+  --color-foreground-1: #a3adb8;
+  --color-line: #262c35;
+  --color-outline: #1f242b;
+
+  --color-accent-0: #00e564;
+  --color-accent-1: #2d8cff;
+  --color-accent-2: #c46eff;
+  --color-accent-surface-0: rgba(0, 229, 100, 0.1);
+  --color-accent-surface-1: rgba(45, 140, 255, 0.1);
+  --color-accent-surface-2: rgba(196, 110, 255, 0.1);
+  --color-accent-surface-0--hover: rgba(0, 229, 100, 0.18);
+  --color-accent-surface-1--hover: rgba(45, 140, 255, 0.18);
+  --color-accent-surface-2--hover: rgba(196, 110, 255, 0.18);
 }
 
 /* Standard syntax */
@@ -90,30 +93,21 @@
   --text-lg: var(--text-lg);
   --text-timer: var(--text-timer);
 
-  /* Colors: dynamic */
+  /* Colors */
   --color-surface-0: var(--color-surface-0);
   --color-surface-1: var(--color-surface-1);
   --color-surface-2: var(--color-surface-2);
   --color-surface-3: var(--color-surface-3);
+  --color-glass-card: var(--color-glass-card);
+  --color-glass-card--hover: var(--color-glass-card--hover);
+  --color-glass-card-border: var(--color-glass-card-border);
+  --color-glass-card-border--hover: var(--color-glass-card-border--hover);
+  --color-glass-surface: var(--color-glass-surface);
+  --color-glass-surface--hover: var(--color-glass-surface--hover);
   --color-foreground-0: var(--color-foreground-0);
   --color-foreground-1: var(--color-foreground-1);
   --color-line: var(--color-line);
   --color-outline: var(--color-outline);
-
-  /* Colors: static */
-  --color-light-surface-0: var(--color-light-surface-0);
-  --color-light-surface-1: var(--color-light-surface-1);
-  --color-light-foreground-0: var(--color-light-foreground-0);
-  --color-light-foreground-1: var(--color-light-foreground-1);
-  --color-light-line: var(--color-light-line);
-  --color-light-outline: var(--color-light-outline);
-
-  --color-dark-surface-0: var(--color-dark-surface-0);
-  --color-dark-surface-1: var(--color-dark-surface-1);
-  --color-dark-foreground-0: var(--color-dark-foreground-0);
-  --color-dark-foreground-1: var(--color-dark-foreground-1);
-  --color-dark-line: var(--color-dark-line);
-  --color-dark-outline: var(--color-dark-outline);
 
   --color-accent-0: var(--color-accent-0);
   --color-accent-1: var(--color-accent-1);

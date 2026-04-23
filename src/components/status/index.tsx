@@ -58,7 +58,7 @@ const Status = () => {
         'before:content-[""] before:h-2 before:w-2 before:rounded-full before:ring-3',
         'before:transition before:duration-150',
         state.timerStatus === TimerStatus.Paused
-          ? 'opacity-50 before:bg-foreground-1 before:ring-transparent'
+          ? 'opacity-25 before:bg-foreground-1 before:ring-transparent'
           : state.currentPhase.phaseType === Phase.Focus
             ? 'before:bg-accent-0 before:ring-accent-surface-0'
             : state.currentPhase.phaseType === Phase.ShortBreak

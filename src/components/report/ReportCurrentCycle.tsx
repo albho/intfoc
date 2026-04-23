@@ -25,6 +25,7 @@ interface CycleCell {
   targetSec: number;
   elapsedSec: number;
   isCurrent: boolean;
+  isPast: boolean;
 }
 
 const clampProgress = (elapsedSec: number, targetSec: number) => {
@@ -34,25 +35,20 @@ const clampProgress = (elapsedSec: number, targetSec: number) => {
 
 const PHASE_FILL_CLASS: Record<
   PhaseType,
-  { current: string; complete: string }
+  { current: string; incompleteSurface: string }
 > = {
   [Phase.Focus]: {
     current: 'bg-accent-0',
-    complete: 'bg-accent-surface-0',
+    incompleteSurface: 'bg-accent-surface-0',
   },
   [Phase.ShortBreak]: {
     current: 'bg-accent-1',
-    complete: 'bg-accent-surface-1',
+    incompleteSurface: 'bg-accent-surface-1',
   },
   [Phase.LongBreak]: {
     current: 'bg-accent-2',
-    complete: 'bg-accent-surface-2',
+    incompleteSurface: 'bg-accent-surface-2',
   },
-};
-
-const getFillClass = (phaseType: PhaseType, isCurrent: boolean) => {
-  const phaseClasses = PHASE_FILL_CLASS[phaseType];
-  return isCurrent ? phaseClasses.current : phaseClasses.complete;
 };
 
 const getPlannedPhaseTypeForSlot = (
@@ -98,6 +94,7 @@ const toCycleCell = (
   targetSec: item.targetSec,
   elapsedSec: item.elapsedSec,
   isCurrent,
+  isPast: !isCurrent,
 });
 
 const ReportCurrentCycle = (props: ReportCurrentCycleProps) => {
@@ -148,6 +145,7 @@ const ReportCurrentCycle = (props: ReportCurrentCycleProps) => {
           ),
           elapsedSec: 0,
           isCurrent: false,
+          isPast: false,
         } satisfies CycleCell);
 
       const topCell =
@@ -161,6 +159,7 @@ const ReportCurrentCycle = (props: ReportCurrentCycleProps) => {
           targetSec: getPlannedTargetSecForSlot(topSlotIndex, props.settings),
           elapsedSec: 0,
           isCurrent: false,
+          isPast: false,
         } satisfies CycleCell);
 
       return {
@@ -172,19 +171,26 @@ const ReportCurrentCycle = (props: ReportCurrentCycleProps) => {
 
   const renderCell = (cell: CycleCell) => {
     const progress = clampProgress(cell.elapsedSec, cell.targetSec);
+    const isPastIncomplete = cell.isPast && progress < 1;
 
     return (
       <div
         key={cell.key}
         className={[
-          'relative overflow-hidden rounded',
-          'transition duration-250',
-          props.isRunning && cell.isCurrent ? 'bg-surface-3' : 'bg-surface-2',
+          'relative overflow-hidden rounded-md',
+          'transition duration-150',
+          props.isRunning && cell.isCurrent
+            ? 'bg-glass-surface--hover'
+            : isPastIncomplete
+              ? PHASE_FILL_CLASS[cell.phaseType].incompleteSurface
+              : 'bg-glass-surface',
         ].join(' ')}
       >
         {progress > 0 && (
           <div
-            className={`absolute inset-x-0 bottom-0 ${getFillClass(cell.phaseType, cell.isCurrent)}`}
+            className={`absolute inset-x-0 bottom-0 ${
+              PHASE_FILL_CLASS[cell.phaseType].current
+            }`}
             style={{ height: `${progress * 100}%` }}
           />
         )}

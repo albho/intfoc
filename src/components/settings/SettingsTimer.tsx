@@ -43,7 +43,7 @@ const SettingsTimer = (props: SettingsTimerProps) => {
           </label>
           <input
             id={phase.id}
-            className="border border-line rounded h-8 px-2"
+            className="h-8 px-2 border border-line rounded"
             type="number"
             min={0}
             max={secToMin(phase.max)} // UI cap (minutes)
@@ -70,7 +70,7 @@ const SettingsTimer = (props: SettingsTimerProps) => {
         </label>
         <input
           id="settings-field-num-intervals-per-cycle"
-          className="border border-line rounded h-8 px-2"
+          className="h-8 px-2 border border-line rounded"
           type="number"
           min={1}
           max={TIMER_LIMITS.numIntervalsPerCycle}

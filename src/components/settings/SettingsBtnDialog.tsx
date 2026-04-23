@@ -76,7 +76,7 @@ const SettingsBtnDialog = (props: SettingsBtnDialogProps) => {
           aria-controls={props.isOpen ? dialogId : undefined}
           className={[
             'relative z-50 aspect-square rounded-full border border-line bg-surface-0 p-1',
-            'ring-2 transition-[box-shadow] duration-150 ease-out',
+            'ring-2 transition duration-150 ease-out',
             props.isOpen ? 'ring-[var(--color-outline)]' : 'ring-transparent',
             'hover:ring-[var(--color-outline)]',
           ].join(' ')}
@@ -88,12 +88,10 @@ const SettingsBtnDialog = (props: SettingsBtnDialogProps) => {
                 key="gear"
                 aria-hidden="true"
                 focusable="false"
-                className="text-foreground-1"
+                className="text-foreground-1 size-5 p-[2px]"
                 fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg"
-                height="20"
                 viewBox="0 -960 960 960"
-                width="20"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -106,12 +104,10 @@ const SettingsBtnDialog = (props: SettingsBtnDialogProps) => {
                 key="close"
                 aria-hidden="true"
                 focusable="false"
-                className="text-foreground-1"
+                className="text-foreground-1 size-5 p-[2px]"
                 fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg"
-                height="20"
                 viewBox="0 -960 960 960"
-                width="20"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -126,16 +122,16 @@ const SettingsBtnDialog = (props: SettingsBtnDialogProps) => {
         <AnimatePresence>
           {props.isOpen && (
             <motion.section
+              aria-label="Settings"
               id={dialogId}
               ref={dialogRef}
               role="dialog"
-              aria-label="Settings"
               tabIndex={-1}
               initial={{ opacity: 0, y: -5 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -5 }}
               transition={{ duration: 0.15, ease: 'easeOut' }}
-              className="absolute top-full right-0 z-50 mt-2 w-[min(calc(100dvw-1.5rem),480px)] rounded-md border border-line bg-surface-0 shadow-md"
+              className="absolute right-0 z-50 mt-2 w-[clamp(300px,calc(100dvw-1.5rem),480px)] rounded-lg border border-line bg-surface-1 shadow-md"
             >
               {props.children}
             </motion.section>

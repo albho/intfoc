@@ -34,13 +34,13 @@ const ThemeToggle = () => {
       <div
         role="group"
         aria-label="Theme"
-        className="relative inline-grid h-8 grid-cols-3 rounded-full bg-surface-0 border border-line"
+        className="relative h-8 rounded-full bg-surface-0 border border-line inline-grid grid-cols-3"
       >
         <motion.div
           initial={false}
           animate={{ x: `${activeIndex * 100}%` }}
           transition={{ duration: 0.15, ease: 'easeInOut' }}
-          className="absolute top-0 left-0 aspect-square h-full rounded-full bg-surface-2 border border-line"
+          className="absolute top-0 left-0 aspect-square h-full rounded-full bg-surface-2"
         />
 
         {THEMES.map(option => {
@@ -49,18 +49,18 @@ const ThemeToggle = () => {
           return (
             <button
               key={option.label}
+              type="button"
               aria-label={option.label}
               aria-pressed={isActive}
-              type="button"
-              onClick={() => setTheme(option.label)}
-              className={`relative z-10 flex aspect-square h-full items-center justify-center rounded-full transition-opacity ${
-                isActive ? 'opacity-100' : 'opacity-50'
+              className={`relative h-full aspect-square grid place-items-center rounded-full hover:opacity-100 transition duration-150 ${
+                isActive ? '' : 'opacity-50'
               }`}
+              onClick={() => setTheme(option.label)}
             >
               <svg
                 aria-hidden="true"
                 focusable="false"
-                className="size-4 text-foreground-0"
+                className="size-4"
                 fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 -960 960 960"

@@ -120,13 +120,13 @@ const Settings = () => {
           ))}
         </div>
         <button
+          type="button"
           className={[
             'w-full p-3 rounded',
-            'font-mono font-semibold uppercase bg-surface-2 opacity-50',
+            'font-mono font-semibold uppercase bg-surface-2 opacity-25',
             'enabled:opacity-100 enabled:bg-accent-surface-0 enabled:text-accent-0 enabled:hover:bg-accent-surface-0--hover',
             'transition duration-150 ease-out',
           ].join(' ')}
-          type="button"
           disabled={!hasTimerSettingsChanged && !hasNotificationSettingsChanged}
           onClick={() => {
             dispatch({

@@ -64,19 +64,17 @@ const VolumeSlider = (props: VolumeSliderProps) => {
       aria-valuemax={100}
       aria-valuenow={props.value}
       aria-valuetext={`${props.value}%`}
+      className="relative h-8 w-full flex items-center overflow-hidden rounded border border-line"
       onPointerDown={handlePointerDown}
       onKeyDown={handleKeyDown}
-      className="relative inline-flex h-8 w-full items-center overflow-hidden rounded border border-line select-none touch-none"
     >
       <div
         className="absolute top-0 left-0 h-full bg-surface-2"
         style={{ width: `${props.value}%` }}
       />
 
-      <div className="relative z-10 flex w-full items-center justify-center">
-        <span className="text-xs font-bold text-foreground-0">
-          {props.value}
-        </span>
+      <div className="relative w-full">
+        <span className="text-xs font-bold">{props.value}</span>
       </div>
     </button>
   );
