@@ -80,18 +80,22 @@ const ReportSummary = (props: ReportSummaryProps) => {
     {
       value: numFocusSessionsCompleted,
       label: `focus ${numFocusSessionsCompleted === 1 ? 'session' : 'sessions'}`,
+      bgClass: 'bg-surface-2',
     },
     {
       value: numCyclesCompleted,
       label: numCyclesCompleted === 1 ? 'cycle' : 'cycles',
+      bgClass: 'bg-accent-surface-2',
     },
     {
       value: formatDurationCompact(numSecsFocused),
       label: 'focused',
+      bgClass: 'bg-accent-surface-0',
     },
     {
       value: formatDurationCompact(numSecsOnBreak),
       label: 'on break',
+      bgClass: 'bg-accent-surface-1',
     },
   ];
 
@@ -100,7 +104,7 @@ const ReportSummary = (props: ReportSummaryProps) => {
       {tiles.map((tile, i) => (
         <div
           key={i}
-          className="rounded bg-surface-1 flex flex-col items-center justify-center"
+          className={`${tile.bgClass} rounded flex flex-col items-center justify-center`}
         >
           <div className="text-lg font-mono text-center">{tile.value}</div>
 

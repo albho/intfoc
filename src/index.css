@@ -18,24 +18,24 @@
   --text-lg: 1.333rem;
   --text-timer: 4.21rem;
 
-  /* Colors: static */
-  --color-light-surface-0: #ffffff; /* page */
-  --color-light-surface-1: #f1f3f5; /* cards */
-  --color-light-surface-2: #e2e8f0; /* buttons */
-  --color-light-surface-3: #cfd8e3; /* button hover/active */
-  --color-light-foreground-0: #0b0c0e;
-  --color-light-foreground-1: #5f6673;
-  --color-light-line: #cfd6df;
-  --color-light-outline: #5f6c7b66;
+  /* Colors */
+  --color-light-surface-0: #e7ebf0; /* page */
+  --color-light-surface-1: #f3f5f7; /* card */
+  --color-light-surface-2: #d6dde6; /* button */
+  --color-light-surface-3: #c6d0db; /* button hover */
+  --color-light-foreground-0: #14181d;
+  --color-light-foreground-1: #667281;
+  --color-light-line: #c9d2dc;
+  --color-light-outline: #6672813d;
 
-  --color-dark-surface-0: #0a0b0d;
-  --color-dark-surface-1: #14161a;
-  --color-dark-surface-2: #1c2026;
-  --color-dark-surface-3: #262b33;
-  --color-dark-foreground-0: #f5f7fa;
-  --color-dark-foreground-1: #9aa3af;
-  --color-dark-line: #232830;
-  --color-dark-outline: #9aa3af80;
+  --color-dark-surface-0: #0a0b0d; /* base */
+  --color-dark-surface-1: #15181d; /* cards (slightly lifted) */
+  --color-dark-surface-2: #1f242b; /* buttons */
+  --color-dark-surface-3: #2a313a; /* button hover */
+  --color-dark-foreground-0: #e6e8eb; /* primary text */
+  --color-dark-foreground-1: #a3adb8; /* secondary */
+  --color-dark-line: #262c35;
+  --color-dark-outline: #a3adb866;
 
   /* Colors: light theme */
   --color-surface-0: var(--color-light-surface-0);
@@ -47,15 +47,15 @@
   --color-line: var(--color-light-line);
   --color-outline: var(--color-light-outline);
 
-  --color-accent-0: #00c853;
-  --color-accent-1: #0091ea;
-  --color-accent-2: #aa00ff;
-  --color-accent-surface-0: #00c8531f;
-  --color-accent-surface-1: #0091ea1f;
-  --color-accent-surface-2: #aa00ff1f;
-  --color-accent-surface-0--hover: #00c85333;
-  --color-accent-surface-1--hover: #0091ea33;
-  --color-accent-surface-2--hover: #aa00ff33;
+  --color-accent-0: #00c853; /* green (unchanged, already great) */
+  --color-accent-1: #2d8cff; /* brighter blue */
+  --color-accent-2: #b15cff; /* softened, more readable purple */
+  --color-accent-surface-0: #00c8531a;
+  --color-accent-surface-1: #2d8cff1a;
+  --color-accent-surface-2: #b15cff1a;
+  --color-accent-surface-0--hover: #00c85326;
+  --color-accent-surface-1--hover: #2d8cff26;
+  --color-accent-surface-2--hover: #b15cff26;
 }
 
 .dark {
@@ -68,16 +68,6 @@
   --color-foreground-1: var(--color-dark-foreground-1);
   --color-line: var(--color-dark-line);
   --color-outline: var(--color-dark-outline);
-
-  --color-accent-0: #00943d;
-  --color-accent-1: #006fc2;
-  --color-accent-2: #8400cc;
-  --color-accent-surface-0: #00c85314;
-  --color-accent-surface-1: #0091ea14;
-  --color-accent-surface-2: #aa00ff14;
-  --color-accent-surface-0--hover: #00c85320;
-  --color-accent-surface-1--hover: #0091ea20;
-  --color-accent-surface-2--hover: #aa00ff20;
 }
 
 /* Standard syntax */

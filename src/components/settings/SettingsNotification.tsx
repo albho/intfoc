@@ -51,7 +51,7 @@ const SettingsNotification = (props: SettingsNotificationProps) => {
       <div className="flex-1 flex items-end">
         <audio ref={audioRef} src={sound} preload="auto" />
         <button
-          className="h-8 rounded w-full bg-surface-2 border border-line text-xs uppercase hover:bg-surface-3 transition duration-150"
+          className="h-8 rounded w-full bg-surface-2 border border-line text-xs font-bold uppercase hover:bg-surface-3 transition duration-150"
           onClick={() => {
             const audio = audioRef.current;
             if (audio) {
@@ -63,7 +63,7 @@ const SettingsNotification = (props: SettingsNotificationProps) => {
             }
           }}
         >
-          Play
+          Test
         </button>
       </div>
     </div>

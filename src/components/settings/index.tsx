@@ -55,10 +55,6 @@ const Settings = () => {
     initialNotificationSettings.volume !== notificationSettings.volume;
 
   useEffect(() => {
-    console.log(notificationSettings);
-  }, [notificationSettings]);
-
-  useEffect(() => {
     if (!isOpen) {
       setTimerSettings(initialTimerSettings);
       setNotificationSettings(initialNotificationSettings);

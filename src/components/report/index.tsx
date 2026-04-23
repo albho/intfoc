@@ -67,7 +67,7 @@ const Report = () => {
   const activePage = reportPages[pageIndex];
 
   return (
-    <section className="flex-1 max-w-sm m-4 grid min-h-0 grid-rows-[auto_1fr] gap-4 rounded-lg border border-line p-4">
+    <section className="flex-1 max-w-sm m-4 grid min-h-0 grid-rows-[auto_1fr] gap-4 rounded-xl bg-surface-1 border border-line p-4">
       <div className="relative flex items-center justify-center">
         <button
           type="button"

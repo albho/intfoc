@@ -179,7 +179,7 @@ const ReportCurrentCycle = (props: ReportCurrentCycleProps) => {
         className={[
           'relative overflow-hidden rounded',
           'transition duration-250',
-          props.isRunning && cell.isCurrent ? 'bg-surface-2' : 'bg-surface-1',
+          props.isRunning && cell.isCurrent ? 'bg-surface-3' : 'bg-surface-2',
         ].join(' ')}
       >
         {progress > 0 && (
