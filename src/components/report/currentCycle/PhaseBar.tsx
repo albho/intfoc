@@ -30,17 +30,21 @@ const PhaseBar = (props: PhaseBarProps) => {
   const progress = clampProgress(props.phase.elapsedSec, props.phase.targetSec);
   const isPastIncomplete =
     props.phase.schedule === PhaseBarSchedule.Past && progress < 1;
+  const isCurrent = props.phase.schedule === PhaseBarSchedule.Current;
 
   return (
     <div
       className={[
         'relative overflow-hidden rounded-md',
         'transition duration-150',
-        props.isRunning && props.phase.schedule === PhaseBarSchedule.Current
-          ? 'bg-glass-surface--hover'
-          : isPastIncomplete
-            ? PHASE_FILL[props.phase.phaseType].light
-            : 'bg-glass-surface',
+        isCurrent
+          ? props.isRunning
+            ? 'animate-bg-surface-blink-start'
+            : 'animate-bg-surface-blink-pause'
+          : '',
+        isPastIncomplete
+          ? PHASE_FILL[props.phase.phaseType].light
+          : 'bg-glass-surface',
       ].join(' ')}
     >
       {progress > 0 && (
