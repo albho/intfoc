@@ -22,14 +22,8 @@ const Timer = () => {
         {formatHHMMSS(remainingSec)}
       </time>
       <TimerControls
-        isCanReset={isCanResetPhase(
-          state.timerStatus,
-          state.currentPhase.elapsedSec,
-        )}
-        isCanSkip={isCanSkipPhase(
-          state.timerStatus,
-          state.currentPhase.elapsedSec,
-        )}
+        isCanReset={isCanResetPhase(state.currentPhase.elapsedSec)}
+        isCanSkip={isCanSkipPhase(state.currentPhase.elapsedSec)}
         toggleBtnText={isPaused ? 'Start' : 'Pause'}
         handleReset={() => dispatch({ type: Action.Reset, now: Date.now() })}
         handleSkip={() => dispatch({ type: Action.Skip, now: Date.now() })}

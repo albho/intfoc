@@ -70,13 +70,13 @@ export const pomodoroReducer = (
     }
 
     case Action.Skip: {
-      return isCanSkipPhase(state.timerStatus, state.currentPhase.elapsedSec)
+      return isCanSkipPhase(state.currentPhase.elapsedSec)
         ? createNextState(state, action.now, { isForceStartPaused: true })
         : state;
     }
 
     case Action.Reset: {
-      return isCanResetPhase(state.timerStatus, state.currentPhase.elapsedSec)
+      return isCanResetPhase(state.currentPhase.elapsedSec)
         ? {
             ...state,
             timerStatus: TimerStatus.Paused,

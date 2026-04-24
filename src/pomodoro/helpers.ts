@@ -87,17 +87,15 @@ export const createNextState = (
 };
 
 export const isCanSkipPhase = (
-  timerStatus: TimerStatusType,
   elapsedSec: number,
 ) => {
-  return timerStatus === TimerStatus.Paused && elapsedSec > 0;
+  return elapsedSec > 0;
 };
 
 export const isCanResetPhase = (
-  timerStatus: TimerStatusType,
   elapsedSec: number,
 ) => {
-  return timerStatus === TimerStatus.Paused && elapsedSec > 0;
+  return elapsedSec > 0;
 };
 
 const SETTINGS_STORAGE_KEY = 'intfoc-settings';

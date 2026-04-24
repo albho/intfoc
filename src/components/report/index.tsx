@@ -3,8 +3,9 @@ import { useState } from 'react';
 import { TimerStatus, usePomodoroContext } from '../../pomodoro';
 import ReportCurrentCycle from './ReportCurrentCycle';
 import ReportSummary from './ReportSummary';
+import { SvgNext, SvgPrev } from './svgs';
 
-const variants = {
+const transitionVariants = {
   enter: (direction: number) => ({
     x: direction > 0 ? 10 : -10,
     opacity: 0,
@@ -76,21 +77,14 @@ const Report = () => {
           disabled={isFirstPage}
           onClick={goPrev}
         >
-          <svg
-            className="size-4"
-            fill="currentColor"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 -960 960 960"
-          >
-            <path d="M576-240 336-480l240-240 51 51-189 189 189 189-51 51Z" />
-          </svg>
+          <SvgPrev className="size-4" />
         </button>
 
         <AnimatePresence mode="wait" custom={direction} initial={false}>
           <motion.div
             key={activePage.id}
             custom={direction}
-            variants={variants}
+            variants={transitionVariants}
             initial="enter"
             animate="center"
             exit="exit"
@@ -108,14 +102,7 @@ const Report = () => {
           disabled={isLastPage}
           onClick={goNext}
         >
-          <svg
-            className="size-4"
-            fill="currentColor"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 -960 960 960"
-          >
-            <path d="M522-480 333-669l51-51 240 240-240 240-51-51 189-189Z" />
-          </svg>
+          <SvgNext className="size-4" />
         </button>
       </div>
 
@@ -124,7 +111,7 @@ const Report = () => {
           <motion.div
             key={activePage.id}
             custom={direction}
-            variants={variants}
+            variants={transitionVariants}
             initial="enter"
             animate="center"
             exit="exit"
