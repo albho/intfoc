@@ -4,8 +4,8 @@ import { playNotif } from './helpers';
 import mp3Eleven from './sounds/ElevenLabs_Timer_alert_beep,_marking_end_of_countdown.mp3';
 import { useNotifAudio } from './useNotifAudio';
 
-const NotifAudio = (props: NotifAudioProps) => (
-  <audio ref={props.audioRef} src={mp3Eleven} preload="auto" />
+export const NotifAudio = (props: NotifAudioProps) => (
+  <audio ref={props.audioRef} src={mp3Eleven} />
 );
 
 const NotifAudioPlayer = () => {
@@ -30,4 +30,4 @@ interface NotifAudioProps {
 
 export default NotifAudioPlayer;
 
-export { mp3Eleven, NotifAudio, playNotif, useNotifAudio };
+export { mp3Eleven, playNotif, useNotifAudio };

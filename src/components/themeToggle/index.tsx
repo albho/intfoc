@@ -45,6 +45,8 @@ const ThemeToggle = () => {
 
         {THEMES.map(option => {
           const isActive = theme === option.label;
+          const labelCapitalized =
+            option.label.charAt(0).toUpperCase() + option.label.slice(1);
 
           return (
             <button
@@ -52,6 +54,7 @@ const ThemeToggle = () => {
               type="button"
               aria-label={option.label}
               aria-pressed={isActive}
+              title={labelCapitalized}
               className={`relative h-full aspect-square grid place-items-center rounded-full hover:opacity-100 transition duration-150 ${
                 isActive ? '' : 'opacity-50'
               }`}

@@ -13,6 +13,7 @@ const TimerControls = (props: TimerControlsProps) => {
       <button
         type="button"
         aria-label="Reset"
+        title="Reset"
         className="p-3 opacity-25 enabled:opacity-100 enabled:hover:opacity-50 transition duration-150 ease-out"
         disabled={!props.isCanReset}
         onClick={props.handleReset}
@@ -43,6 +44,7 @@ const TimerControls = (props: TimerControlsProps) => {
       <button
         type="button"
         aria-label="Skip"
+        title="Skip"
         className="p-3 opacity-25 enabled:opacity-100 enabled:hover:opacity-50 transition duration-150 ease-out"
         disabled={!props.isCanSkip}
         onClick={props.handleSkip}

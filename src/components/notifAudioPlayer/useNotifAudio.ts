@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
+import { type PhaseRecordIF } from '../../pomodoro';
 import { playNotif } from './helpers';
 
 export const useNotifAudio = (
   audioRef: React.RefObject<HTMLAudioElement | null>,
-  history: any[],
+  history: PhaseRecordIF[],
   volume: number,
   isSoundOn: boolean,
 ) => {
@@ -13,7 +14,7 @@ export const useNotifAudio = (
     if (!isSoundOn) return;
 
     const historyLength = history.length;
-    const lastEntry = history.at(-1);
+    const lastEntry = historyLength > 0 ? history.at(-1) : null;
 
     const didAddHistoryEntry = historyLength > prevHistoryLengthRef.current;
     const didCompletePhase =

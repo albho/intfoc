@@ -5,17 +5,17 @@ export const Phase = {
 } as const;
 
 export const TimerStatus = {
-  Paused: 'PAUSED',
-  Running: 'RUNNING',
+  Paused: 'Paused',
+  Running: 'Running',
 } as const;
 
 export const Action = {
-  Start: 'START',
-  Pause: 'PAUSE',
-  Tick: 'TICK',
-  Skip: 'SKIP',
-  Reset: 'RESET',
-  UpdateSettings: 'UPDATE_SETTINGS',
+  Start: 'Start',
+  Pause: 'Pause',
+  Tick: 'Tick',
+  Skip: 'Skip',
+  Reset: 'Reset',
+  UpdateSettings: 'Update Settings',
 } as const;
 
 export type PhaseType = (typeof Phase)[keyof typeof Phase];
