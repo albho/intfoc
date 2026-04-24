@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import IntFocLogo from './components/logo';
-import NotificationPlayer from './components/notificationPlayer';
+import NotifAudioPlayer from './components/notifAudioPlayer';
 import Report from './components/report';
 import Settings from './components/settings';
 import Status from './components/status';
@@ -79,7 +79,7 @@ const IntFoc = () => {
   return (
     <div className="mx-auto min-w-xs max-w-5xl px-3">
       <h1 className="sr-only">IntFoc: Interval Focus Pomodoro Timer</h1>
-      <NotificationPlayer />
+      <NotifAudioPlayer />
 
       <div className="flex h-dvh min-h-160 flex-col">
         <header className="flex items-center justify-between py-4">

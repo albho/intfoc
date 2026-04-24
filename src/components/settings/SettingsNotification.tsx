@@ -1,7 +1,6 @@
 import { type Dispatch, type SetStateAction, useRef } from 'react';
 import { type SettingsNotificationIF } from '../../pomodoro';
-import sound from '../../sounds/ElevenLabs_Timer_alert_beep,_marking_end_of_countdown.mp3';
-import { volumePercentToGain } from '../notificationPlayer';
+import { NotifAudio, playNotif } from '../notifAudioPlayer';
 import SettingsSlider from './SettingsSlider';
 import Switch from './SettingsSwitch';
 
@@ -49,18 +48,12 @@ const SettingsNotification = (props: SettingsNotificationProps) => {
         />
       </div>
       <div className="flex-1 flex items-end">
-        <audio ref={audioRef} src={sound} preload="auto" />
+        <NotifAudio audioRef={audioRef} />
         <button
-          className="h-8 rounded w-full text-xs font-bold uppercase border border-line bg-surface-2 hover:bg-surface-3 transition duration-150"
+          className="h-8 rounded w-full text-xs font-bold uppercase border border-line bg-surface-2 disabled:opacity-25 enabled:hover:bg-surface-3 transition duration-150"
+          disabled={!props.notificationSettings.isSoundOn}
           onClick={() => {
-            const audio = audioRef.current;
-            if (audio) {
-              audio.currentTime = 0;
-              audio.volume = volumePercentToGain(
-                props.notificationSettings.volume,
-              );
-              audio.play().catch(() => {});
-            }
+            playNotif(audioRef.current, props.notificationSettings.volume);
           }}
         >
           Test
