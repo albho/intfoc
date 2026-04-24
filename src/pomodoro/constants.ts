@@ -12,7 +12,7 @@ export const DEFAULT_SETTINGS: SettingsIF = {
     isSoundOn: true,
     volume: 50,
   },
-};
+} as const;
 
 export const TIMER_LIMITS = {
   focusSec: 90 * 60,
