@@ -2,10 +2,10 @@ import {
   Phase,
   type CurrentPhaseIF,
   type PhaseRecordIF,
+  type PhaseType,
   type SettingsTimerIF,
-} from '../../../pomodoro';
+} from '../../pomodoro';
 import PhaseBar from './PhaseBar';
-import { PhaseBarSchedule, type PhaseBarIF } from './types';
 
 const repeatArr = (arr: PhaseBarIF[], n: number): PhaseBarIF[] => {
   const result = [];
@@ -22,6 +22,22 @@ const chunkBy2 = (arr: PhaseBarIF[]): PhaseBarIF[][] => {
   }
   return result;
 };
+
+export const PhaseBarSchedule = {
+  Past: 'Past',
+  Current: 'Current',
+  Future: 'Future',
+} as const;
+
+export type PhaseBarScheduleType =
+  (typeof PhaseBarSchedule)[keyof typeof PhaseBarSchedule];
+
+export interface PhaseBarIF {
+  phaseType: PhaseType;
+  targetSec: number;
+  elapsedSec: number;
+  schedule: PhaseBarScheduleType;
+}
 
 const PHASE_BAR_FUTURE = {
   elapsedSec: 0,

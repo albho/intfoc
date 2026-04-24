@@ -1,15 +1,15 @@
 import { type Dispatch, type SetStateAction, useRef } from 'react';
 import { type SettingsNotificationIF } from '../../pomodoro';
-import { NotifAudio, playNotif } from '../notifAudioPlayer';
-import SettingsSlider from './SettingsSlider';
-import Switch from './SettingsSwitch';
+import { NotifAudio, playNotif } from '../NotifAudioPlayer';
+import SettingsSlider from './Slider';
+import Switch from './Switch';
 
-interface SettingsNotificationProps {
-  notificationSettings: SettingsNotificationIF;
-  setNotificationSettings: Dispatch<SetStateAction<SettingsNotificationIF>>;
+interface NotificationProps {
+  notifSettings: SettingsNotificationIF;
+  setNotifSettings: Dispatch<SetStateAction<SettingsNotificationIF>>;
 }
 
-const SettingsNotification = (props: SettingsNotificationProps) => {
+const Notification = (props: NotificationProps) => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   return (
@@ -23,9 +23,9 @@ const SettingsNotification = (props: SettingsNotificationProps) => {
         </label>
         <Switch
           ariaLabelledBy="settings-field-sound-on"
-          checked={props.notificationSettings.isSoundOn}
+          checked={props.notifSettings.isSoundOn}
           onClick={() => {
-            props.setNotificationSettings(prev => ({
+            props.setNotifSettings(prev => ({
               ...prev,
               isSoundOn: !prev.isSoundOn,
             }));
@@ -38,9 +38,9 @@ const SettingsNotification = (props: SettingsNotificationProps) => {
         </label>
         <SettingsSlider
           ariaLabelledBy="settings-field-volume"
-          value={props.notificationSettings.volume}
+          value={props.notifSettings.volume}
           onChange={newVolume => {
-            props.setNotificationSettings(prev => ({
+            props.setNotifSettings(prev => ({
               ...prev,
               volume: newVolume,
             }));
@@ -50,10 +50,10 @@ const SettingsNotification = (props: SettingsNotificationProps) => {
       <div className="flex-1 flex items-end">
         <NotifAudio audioRef={audioRef} />
         <button
-          className="h-8 rounded w-full text-xs font-bold uppercase border border-line bg-surface-2 disabled:opacity-25 enabled:hover:bg-surface-3 transition duration-150"
-          disabled={!props.notificationSettings.isSoundOn}
+          className="h-8 rounded w-full text-xs font-bold uppercase border border-line bg-surface-2 disabled:opacity-25 enabled:hover:bg-surface-3 transition duration-250 ease-out"
+          disabled={!props.notifSettings.isSoundOn}
           onClick={() => {
-            playNotif(audioRef.current, props.notificationSettings.volume);
+            playNotif(audioRef.current, props.notifSettings.volume);
           }}
         >
           Test
@@ -63,4 +63,4 @@ const SettingsNotification = (props: SettingsNotificationProps) => {
   );
 };
 
-export default SettingsNotification;
+export default Notification;

@@ -1,5 +1,5 @@
-import { Phase } from '../../../pomodoro';
-import { PhaseBarSchedule, type PhaseBarIF } from './types';
+import { Phase } from '../../pomodoro';
+import { PhaseBarSchedule, type PhaseBarIF } from './CurrentCycle';
 
 const clampProgress = (elapsedSec: number, targetSec: number) => {
   if (targetSec <= 0) return 0;
@@ -36,11 +36,11 @@ const PhaseBar = (props: PhaseBarProps) => {
     <div
       className={[
         'relative overflow-hidden rounded-md',
-        'transition duration-150',
+        'transition duration-250 ease-out',
         isCurrent
           ? props.isRunning
-            ? 'animate-bg-surface-blink-start'
-            : 'animate-bg-surface-blink-pause'
+            ? 'bg-glass-surface--hover'
+            : 'bg-glass-surface'
           : '',
         isPastIncomplete
           ? PHASE_FILL[props.phase.phaseType].light

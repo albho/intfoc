@@ -5,8 +5,17 @@ import {
   TimerStatus,
   usePomodoroContext,
 } from '../../pomodoro';
-import { formatHHMMSS } from './helpers';
-import TimerControls from './TimerControls';
+import Controls from './Controls';
+
+const formatHHMMSS = (totalSec: number): string => {
+  const safe = Math.max(0, Math.ceil(totalSec));
+  const hours = Math.floor(safe / 3600);
+  const minutes = Math.floor((safe % 3600) / 60);
+  const seconds = safe % 60;
+  const mm = String(minutes).padStart(2, '0');
+  const ss = String(seconds).padStart(2, '0');
+  return hours > 0 ? `${hours}:${mm}:${ss}` : `${mm}:${ss}`;
+};
 
 const Timer = () => {
   const { state, dispatch } = usePomodoroContext();
@@ -21,7 +30,7 @@ const Timer = () => {
       <time aria-live="polite" className="font-mono text-timer">
         {formatHHMMSS(remainingSec)}
       </time>
-      <TimerControls
+      <Controls
         isCanReset={isCanResetPhase(state.currentPhase.elapsedSec)}
         isCanSkip={isCanSkipPhase(state.currentPhase.elapsedSec)}
         toggleBtnText={isPaused ? 'Start' : 'Pause'}

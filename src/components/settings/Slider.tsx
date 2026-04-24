@@ -1,13 +1,13 @@
-interface VolumeSliderProps {
+const clamp = (value: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, value));
+
+interface SliderProps {
   value: number;
   onChange: (value: number) => void;
   ariaLabelledBy: string;
 }
 
-const clamp = (value: number, min: number, max: number) =>
-  Math.min(max, Math.max(min, value));
-
-const VolumeSlider = (props: VolumeSliderProps) => {
+const Slider = (props: SliderProps) => {
   const updateFromClientX = (clientX: number, element: HTMLButtonElement) => {
     const rect = element.getBoundingClientRect();
     const percent = clamp((clientX - rect.left) / rect.width, 0, 1);
@@ -80,4 +80,4 @@ const VolumeSlider = (props: VolumeSliderProps) => {
   );
 };
 
-export default VolumeSlider;
+export default Slider;

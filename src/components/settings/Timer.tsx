@@ -1,14 +1,22 @@
 import type { Dispatch, SetStateAction } from 'react';
 import { type SettingsTimerIF, TIMER_LIMITS } from '../../pomodoro';
-import { minToSec, secToMin, strToNum } from '../timer/helpers';
-import Switch from './SettingsSwitch';
+import Switch from './Switch';
 
-interface SettingsTimerProps {
+const secToMin = (sec: number) => sec / 60;
+
+const minToSec = (min: number) => min * 60;
+
+const strToNum = (value: string) => {
+  const num = Number(value);
+  return Number.isNaN(num) ? 0 : num;
+};
+
+interface TimerProps {
   timerSettings: SettingsTimerIF;
   setTimerSettings: Dispatch<SetStateAction<SettingsTimerIF>>;
 }
 
-const SettingsTimer = (props: SettingsTimerProps) => {
+const Timer = (props: TimerProps) => {
   return (
     <div className="grid grid-cols-3 grid-row-2 gap-3">
       {[
@@ -46,15 +54,15 @@ const SettingsTimer = (props: SettingsTimerProps) => {
             className="h-8 px-2 border border-line rounded"
             type="number"
             min={0}
-            max={secToMin(phase.max)} // UI cap (minutes)
+            max={secToMin(phase.max)}
             value={secToMin(phase.value)}
             onChange={e => {
-              const minutes = strToNum(e.target.value);
-              const sec = minToSec(minutes);
+              const min = strToNum(e.target.value);
+              const sec = minToSec(min);
 
               props.setTimerSettings(prev => ({
                 ...prev,
-                [phase.field]: Math.min(sec, phase.max), // state cap
+                [phase.field]: Math.min(sec, phase.max),
               }));
             }}
           />
@@ -94,7 +102,7 @@ const SettingsTimer = (props: SettingsTimerProps) => {
           id="settings-field-auto-start"
           className="text-sm text-foreground-1"
         >
-          Auto start
+          Auto-start
         </label>
         <Switch
           ariaLabelledBy="settings-field-auto-start"
@@ -111,4 +119,4 @@ const SettingsTimer = (props: SettingsTimerProps) => {
   );
 };
 
-export default SettingsTimer;
+export default Timer;

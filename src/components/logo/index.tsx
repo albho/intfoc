@@ -1,7 +1,5 @@
 import { SvgIntFocLogo } from './svgs';
 
-const IntFocLogo = () => {
-  return <SvgIntFocLogo className="size-7" />;
-};
+const IntFocLogo = () => <SvgIntFocLogo />;
 
 export default IntFocLogo;

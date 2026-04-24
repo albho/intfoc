@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import IntFocLogo from './components/logo';
-import NotifAudioPlayer from './components/notifAudioPlayer';
-import Report from './components/report';
-import Settings from './components/settings';
-import Status from './components/status';
-import ThemeToggle from './components/themeToggle';
-import Timer from './components/timer';
+import IntFocLogo from './components/Logo';
+import NotifAudioPlayer from './components/NotifAudioPlayer';
+import Report from './components/Report';
+import Settings from './components/Settings';
+import Status from './components/Status';
+import ThemeToggle from './components/ThemeToggle';
+import Timer from './components/Timer';
 import { PomodoroProvider } from './pomodoro';
 
 type FullscreenDocument = Document & {
@@ -102,7 +102,7 @@ const IntFoc = () => {
               type="button"
               title="Exit fullscreen"
               aria-label="Exit fullscreen"
-              className="absolute top-0 right-0 m-1 opacity-50 hover:opacity-100 transition duration-150"
+              className="absolute top-0 right-0 m-1 opacity-50 hover:opacity-100 transition duration-250 ease-out"
               onClick={exitFullscreen}
             >
               <svg
@@ -120,7 +120,7 @@ const IntFoc = () => {
               type="button"
               title="Enter fullscreen"
               aria-label="Enter fullscreen"
-              className="absolute top-0 right-0 m-1 opacity-50 hover:opacity-100 transition duration-150"
+              className="absolute top-0 right-0 m-1 opacity-50 hover:opacity-100 transition duration-250 ease-out"
               onClick={enterFullscreen}
             >
               <svg

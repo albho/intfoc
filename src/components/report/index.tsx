@@ -1,8 +1,8 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import { TimerStatus, usePomodoroContext } from '../../pomodoro';
-import ReportCurrentCycle from './currentCycle';
-import ReportSummary from './ReportSummary';
+import CurrentCycle from './CurrentCycle';
+import Summary from './Summary';
 import { SvgNext, SvgPrev } from './svgs';
 
 const transitionVariants = {
@@ -30,7 +30,7 @@ const Report = () => {
       id: 'report-current-cycle',
       label: 'Current cycle',
       component: (
-        <ReportCurrentCycle
+        <CurrentCycle
           timerSettings={state.settings.timer}
           isRunning={state.timerStatus === TimerStatus.Running}
           currentPhase={state.currentPhase}
@@ -43,10 +43,7 @@ const Report = () => {
       id: 'report-summary',
       label: 'Summary',
       component: (
-        <ReportSummary
-          currentPhase={state.currentPhase}
-          history={state.history}
-        />
+        <Summary currentPhase={state.currentPhase} history={state.history} />
       ),
     },
   ];
@@ -74,7 +71,7 @@ const Report = () => {
         <button
           type="button"
           aria-label="Previous report"
-          className="absolute left-0 disabled:opacity-25 enabled:hover:opacity-50 transition duration-150"
+          className="absolute left-0 disabled:opacity-25 enabled:hover:opacity-50 transition duration-250 ease-out"
           disabled={isFirstPage}
           onClick={goPrev}
         >
@@ -99,7 +96,7 @@ const Report = () => {
         <button
           type="button"
           aria-label="Next report"
-          className="absolute right-0 disabled:opacity-25 enabled:hover:opacity-50 transition duration-150"
+          className="absolute right-0 disabled:opacity-25 enabled:hover:opacity-50 transition duration-250 ease-out"
           disabled={isLastPage}
           onClick={goNext}
         >

@@ -1,44 +1,52 @@
 import { useEffect, useRef, useState } from 'react';
 import { Phase, TimerStatus, usePomodoroContext } from '../../pomodoro';
 
-const TYPE_SPEED_MS = 10;
+const TYPE_SPEED_MS = 50;
 
 const Status = () => {
   const { state } = usePomodoroContext();
   const nextText = state.currentPhase.phaseType;
 
   const [displayText, setDisplayText] = useState<string>(nextText);
+
   const intervalRef = useRef<number | null>(null);
+  const currentTextRef = useRef(displayText);
 
   useEffect(() => {
-    if (displayText === nextText) return;
+    currentTextRef.current = displayText;
+  }, [displayText]);
+
+  useEffect(() => {
+    const prevText = currentTextRef.current;
+
+    if (prevText === nextText) return;
 
     if (intervalRef.current) {
       window.clearInterval(intervalRef.current);
     }
 
     let index = 0;
-    const maxLength = Math.max(displayText.length, nextText.length);
+    const maxLength = Math.max(prevText.length, nextText.length);
+
+    const paddedNextText = nextText.padEnd(maxLength, ' ');
 
     intervalRef.current = window.setInterval(() => {
       index += 1;
 
-      setDisplayText(prev => {
-        const prefix = nextText.slice(0, index);
-        const suffix = prev.slice(index);
-        const value = (prefix + suffix).slice(0, maxLength).trimEnd();
+      const prefix = paddedNextText.slice(0, index);
+      const suffix = currentTextRef.current.padEnd(maxLength, ' ').slice(index);
+      const value = prefix + suffix;
 
-        if (index >= maxLength) {
-          if (intervalRef.current) {
-            window.clearInterval(intervalRef.current);
-            intervalRef.current = null;
-          }
+      currentTextRef.current = value;
+      setDisplayText(value);
 
-          return nextText;
-        }
+      if (index >= maxLength) {
+        window.clearInterval(intervalRef.current!);
+        intervalRef.current = null;
 
-        return value;
-      });
+        currentTextRef.current = nextText;
+        setDisplayText(nextText);
+      }
     }, TYPE_SPEED_MS);
 
     return () => {
@@ -47,16 +55,16 @@ const Status = () => {
         intervalRef.current = null;
       }
     };
-  }, [nextText, displayText]);
+  }, [nextText]);
 
   return (
     <div
       className={[
         'relative flex items-center gap-2',
         'text-sm font-mono uppercase',
-        'transition duration-150',
+        'transition duration-250 ease-out',
         'before:content-[""] before:h-2 before:w-2 before:rounded-full before:ring-3',
-        'before:transition before:duration-150',
+        'before:transition before:duration-250 before:ease-out',
         state.timerStatus === TimerStatus.Paused
           ? 'opacity-25 before:bg-foreground-1 before:ring-transparent'
           : state.currentPhase.phaseType === Phase.Focus
@@ -66,7 +74,7 @@ const Status = () => {
               : 'before:bg-accent-2 before:ring-accent-surface-2',
       ].join(' ')}
     >
-      <span className="inline-block min-w-[11ch]">{displayText}</span>
+      {displayText}
     </div>
   );
 };

@@ -1,10 +1,5 @@
 import { Phase, type CurrentPhaseIF, type PhaseRecordIF } from '../../pomodoro';
 
-interface ReportSummaryProps {
-  currentPhase: CurrentPhaseIF;
-  history: PhaseRecordIF[];
-}
-
 interface SummaryStats {
   numFocusSessionsCompleted: number;
   numCyclesCompleted: number;
@@ -69,7 +64,12 @@ const formatDurationCompact = (totalSec: number) => {
   );
 };
 
-const ReportSummary = (props: ReportSummaryProps) => {
+interface SummaryProps {
+  currentPhase: CurrentPhaseIF;
+  history: PhaseRecordIF[];
+}
+
+const Summary = (props: SummaryProps) => {
   const {
     numFocusSessionsCompleted,
     numCyclesCompleted,
@@ -116,4 +116,4 @@ const ReportSummary = (props: ReportSummaryProps) => {
   );
 };
 
-export default ReportSummary;
+export default Summary;

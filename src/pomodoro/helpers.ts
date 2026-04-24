@@ -5,7 +5,6 @@ import {
   type PhaseRecordIF,
   type PhaseType,
   type SettingsIF,
-  type TimerStatusType,
 } from './types';
 
 export const getPhaseSec = (phase: PhaseType, settings: SettingsIF): number => {
@@ -86,15 +85,11 @@ export const createNextState = (
   };
 };
 
-export const isCanSkipPhase = (
-  elapsedSec: number,
-) => {
+export const isCanSkipPhase = (elapsedSec: number) => {
   return elapsedSec > 0;
 };
 
-export const isCanResetPhase = (
-  elapsedSec: number,
-) => {
+export const isCanResetPhase = (elapsedSec: number) => {
   return elapsedSec > 0;
 };
 

@@ -120,46 +120,6 @@
   --color-accent-surface-2--hover: var(--color-accent-surface-2--hover);
 }
 
-@layer utilities {
-  @keyframes bg-surface-blink-start {
-    0% {
-      background-color: var(--color-glass-surface);
-    }
-    33% {
-      background-color: var(--color-glass-surface--hover);
-    }
-    66% {
-      background-color: var(--color-glass-surface);
-    }
-    100% {
-      background-color: var(--color-glass-surface--hover);
-    }
-  }
-
-  @keyframes bg-surface-blink-pause {
-    0% {
-      background-color: var(--color-glass-surface--hover);
-    }
-    33% {
-      background-color: var(--color-glass-surface);
-    }
-    66% {
-      background-color: var(--color-glass-surface--hover);
-    }
-    100% {
-      background-color: var(--color-glass-surface);
-    }
-  }
-
-  .animate-bg-surface-blink-start {
-    animation: bg-surface-blink-start 1.5s ease-in-out forwards;
-  }
-
-  .animate-bg-surface-blink-pause {
-    animation: bg-surface-blink-pause 1.5s ease-in-out forwards;
-  }
-}
-
 body {
   font-family: var(--font-sans);
   font-weight: 500;

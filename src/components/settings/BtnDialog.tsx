@@ -8,25 +8,25 @@ import {
   type SetStateAction,
 } from 'react';
 
-interface SettingsBtnDialogProps {
+interface BtnDialogProps {
   isOpen: boolean;
   setIsOpen: Dispatch<SetStateAction<boolean>>;
   children: ReactNode;
 }
 
-const SettingsBtnDialog = (props: SettingsBtnDialogProps) => {
+const BtnDialog = (props: BtnDialogProps) => {
   const dialogId = useId();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const btnRef = useRef<HTMLButtonElement | null>(null);
   const dialogRef = useRef<HTMLElement | null>(null);
 
-  const closeDialog = () => {
-    props.setIsOpen(false);
-    btnRef.current?.focus();
-  };
-
   useEffect(() => {
     if (!props.isOpen) return;
+
+    const closeDialog = () => {
+      props.setIsOpen(false);
+      btnRef.current?.focus();
+    };
 
     const handlePointerDown = (event: MouseEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) {
@@ -75,10 +75,10 @@ const SettingsBtnDialog = (props: SettingsBtnDialogProps) => {
           aria-expanded={props.isOpen}
           aria-controls={props.isOpen ? dialogId : undefined}
           className={[
-            'relative z-50 aspect-square rounded-full border border-line bg-surface-0 p-1',
-            'ring-2 transition duration-150 ease-out',
-            props.isOpen ? 'ring-[var(--color-outline)]' : 'ring-transparent',
-            'hover:ring-[var(--color-outline)]',
+            'relative z-50 aspect-square rounded-full border border-line bg-surface-0 p-1 text-foreground-1',
+            'ring-2 transition duration-250 ease-out',
+            props.isOpen ? 'ring-outline' : 'ring-transparent',
+            'hover:ring-outline',
           ].join(' ')}
           onClick={() => props.setIsOpen(prev => !prev)}
         >
@@ -88,7 +88,7 @@ const SettingsBtnDialog = (props: SettingsBtnDialogProps) => {
                 key="gear"
                 aria-hidden="true"
                 focusable="false"
-                className="text-foreground-1 size-5 p-[2px]"
+                className="size-5 p-px"
                 fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 -960 960 960"
@@ -104,7 +104,7 @@ const SettingsBtnDialog = (props: SettingsBtnDialogProps) => {
                 key="close"
                 aria-hidden="true"
                 focusable="false"
-                className="text-foreground-1 size-5 p-[2px]"
+                className="size-5 p-px"
                 fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 -960 960 960"
@@ -122,7 +122,6 @@ const SettingsBtnDialog = (props: SettingsBtnDialogProps) => {
         <AnimatePresence>
           {props.isOpen && (
             <motion.section
-              aria-label="Settings"
               id={dialogId}
               ref={dialogRef}
               role="dialog"
@@ -142,4 +141,4 @@ const SettingsBtnDialog = (props: SettingsBtnDialogProps) => {
   );
 };
 
-export default SettingsBtnDialog;
+export default BtnDialog;
