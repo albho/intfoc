@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import {
   Phase,
   type CurrentPhaseIF,
@@ -111,25 +110,14 @@ const getPhaseBars = (
 };
 
 const CurrentCycle = (props: CurrentCycleProps) => {
-  const [phaseCols, setPhaseCols] = useState<null | PhaseBarIF[][]>(null);
-
-  useEffect(() => {
-    setPhaseCols(
-      chunkBy2(
-        getPhaseBars(
-          props.history,
-          props.currentPhase,
-          props.timerSettings,
-          props.focusPhasesInCycle,
-        ),
-      ),
-    );
-  }, [
-    props.history,
-    props.currentPhase,
-    props.timerSettings,
-    props.focusPhasesInCycle,
-  ]);
+  const phaseCols = chunkBy2(
+    getPhaseBars(
+      props.history,
+      props.currentPhase,
+      props.timerSettings,
+      props.focusPhasesInCycle,
+    ),
+  );
 
   return phaseCols === null ? null : (
     <div
