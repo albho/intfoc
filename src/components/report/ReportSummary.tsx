@@ -57,14 +57,14 @@ const formatDurationCompact = (totalSec: number) => {
   return hours === 0 ? (
     <span className="text-xl">
       {hours}
-      <span className="text-lg text-foreground-1">M</span>
+      <span className="text-sm text-foreground-1">M</span>
     </span>
   ) : (
     <span className="text-xl">
       {hours}
-      <span className="text-base text-foreground-1 mr-2">H</span>
+      <span className="text-sm text-foreground-1 mr-2">H</span>
       {String(minutes).padStart(2, '0')}
-      <span className="text-base text-foreground-1">M</span>
+      <span className="text-sm text-foreground-1">M</span>
     </span>
   );
 };
@@ -109,7 +109,7 @@ const ReportSummary = (props: ReportSummaryProps) => {
         >
           <div className="text-xl font-mono">{tile.value}</div>
 
-          <div className="text-foreground-1">{tile.label}</div>
+          <div className="text-sm text-foreground-1">{tile.label}</div>
         </div>
       ))}
     </div>

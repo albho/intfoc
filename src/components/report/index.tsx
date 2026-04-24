@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import { TimerStatus, usePomodoroContext } from '../../pomodoro';
-import ReportCurrentCycle from './ReportCurrentCycle';
+import ReportCurrentCycle from './currentCycle';
 import ReportSummary from './ReportSummary';
 import { SvgNext, SvgPrev } from './svgs';
 
@@ -31,10 +31,11 @@ const Report = () => {
       label: 'Current cycle',
       component: (
         <ReportCurrentCycle
-          settings={state.settings}
+          timerSettings={state.settings.timer}
           isRunning={state.timerStatus === TimerStatus.Running}
           currentPhase={state.currentPhase}
           history={state.history}
+          focusPhasesInCycle={state.focusPhasesInCycle}
         />
       ),
     },
