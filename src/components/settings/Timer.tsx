@@ -1,49 +1,114 @@
 import { useState, type Dispatch, type SetStateAction } from 'react';
-import { TIMER_LIMITS, type SettingsTimerIF } from '../../pomodoro';
+import {
+  Phase,
+  TIMER_LIMITS,
+  type PhaseType,
+  type SettingsTimerIF,
+} from '../../pomodoro';
 import Switch from './Switch';
 
 const secToMin = (sec: number) => sec / 60;
 const minToSec = (min: number) => min * 60;
-
-const clamp = (value: number, min: number, max: number) =>
-  Math.min(Math.max(value, min), max);
 
 interface TimerProps {
   timerSettings: SettingsTimerIF;
   setTimerSettings: Dispatch<SetStateAction<SettingsTimerIF>>;
 }
 
+const INTERVALS_KEY = 'intervals';
+
+type TimerField = 'focusSec' | 'shortBreakSec' | 'longBreakSec';
+
+const isValidNumberInput = (value: string, min: number, max: number) => {
+  if (value.trim() === '') return false;
+
+  const num = Number(value);
+
+  return Number.isFinite(num) && num >= min && num <= max;
+};
+
 const Timer = (props: TimerProps) => {
   const [inputs, setInputs] = useState({
-    focus: String(secToMin(props.timerSettings.focusSec)),
-    short: String(secToMin(props.timerSettings.shortBreakSec)),
-    long: String(secToMin(props.timerSettings.longBreakSec)),
-    intervals: String(props.timerSettings.numIntervalsPerCycle),
+    [Phase.Focus]: String(secToMin(props.timerSettings.focusSec)),
+    [Phase.ShortBreak]: String(secToMin(props.timerSettings.shortBreakSec)),
+    [Phase.LongBreak]: String(secToMin(props.timerSettings.longBreakSec)),
+    [INTERVALS_KEY]: String(props.timerSettings.numIntervalsPerCycle),
   });
 
   const phases = [
     {
       id: 'settings-field-focus-min',
       label: 'Focus',
-      field: 'focusSec' as const,
-      key: 'focus' as const,
+      field: 'focusSec',
+      key: Phase.Focus,
       max: TIMER_LIMITS.focusSec,
     },
     {
       id: 'settings-field-short-break-min',
       label: 'Short break',
-      field: 'shortBreakSec' as const,
-      key: 'short' as const,
+      field: 'shortBreakSec',
+      key: Phase.ShortBreak,
       max: TIMER_LIMITS.shortBreakSec,
     },
     {
       id: 'settings-field-long-break-min',
       label: 'Long break',
-      field: 'longBreakSec' as const,
-      key: 'long' as const,
+      field: 'longBreakSec',
+      key: Phase.LongBreak,
       max: TIMER_LIMITS.longBreakSec,
     },
-  ];
+  ] as const;
+
+  const handleTimerInputChange = (
+    inputKey: PhaseType,
+    field: TimerField,
+    value: string,
+    maxSec: number,
+  ) => {
+    setInputs(prev => ({
+      ...prev,
+      [inputKey]: value,
+    }));
+
+    const maxMin = secToMin(maxSec);
+
+    if (!isValidNumberInput(value, 1, maxMin)) return;
+
+    props.setTimerSettings(prev => ({
+      ...prev,
+      [field]: minToSec(Number(value)),
+    }));
+  };
+
+  const handleTimerInputBlur = (inputKey: PhaseType, field: TimerField) => {
+    setInputs(prev => ({
+      ...prev,
+      [inputKey]: String(secToMin(props.timerSettings[field])),
+    }));
+  };
+
+  const handleIntervalsChange = (value: string) => {
+    setInputs(prev => ({
+      ...prev,
+      [INTERVALS_KEY]: value,
+    }));
+
+    if (!isValidNumberInput(value, 1, TIMER_LIMITS.numIntervalsPerCycle)) {
+      return;
+    }
+
+    props.setTimerSettings(prev => ({
+      ...prev,
+      numIntervalsPerCycle: Number(value),
+    }));
+  };
+
+  const handleIntervalsBlur = () => {
+    setInputs(prev => ({
+      ...prev,
+      [INTERVALS_KEY]: String(props.timerSettings.numIntervalsPerCycle),
+    }));
+  };
 
   return (
     <div className="grid grid-cols-3 grid-row-2 gap-3">
@@ -58,39 +123,26 @@ const Timer = (props: TimerProps) => {
 
           <input
             id={phase.id}
+            className="h-8 px-2 border border-line rounded"
             type="number"
             min={1}
             max={secToMin(phase.max)}
-            className="h-8 px-2 border border-line rounded"
             value={inputs[phase.key]}
             onChange={e => {
-              const value = e.target.value;
-              setInputs(prev => ({ ...prev, [phase.key]: value }));
-            }}
-            onBlur={e => {
-              const raw = Number(e.target.value);
-
-              const clampedMin = clamp(
-                Number.isNaN(raw) ? 1 : raw,
-                1,
-                secToMin(phase.max),
+              handleTimerInputChange(
+                phase.key,
+                phase.field,
+                e.target.value,
+                phase.max,
               );
-
-              props.setTimerSettings(prev => ({
-                ...prev,
-                [phase.field]: minToSec(clampedMin),
-              }));
-
-              setInputs(prev => ({
-                ...prev,
-                [phase.key]: String(clampedMin),
-              }));
+            }}
+            onBlur={() => {
+              handleTimerInputBlur(phase.key, phase.field);
             }}
           />
         </div>
       ))}
 
-      {/* Intervals */}
       <div className="col-start-1 col-span-2 row-start-2 flex flex-col gap-1">
         <label
           htmlFor="settings-field-num-intervals-per-cycle"
@@ -101,33 +153,15 @@ const Timer = (props: TimerProps) => {
 
         <input
           id="settings-field-num-intervals-per-cycle"
+          className="h-8 px-2 border border-line rounded"
           type="number"
           min={1}
           max={TIMER_LIMITS.numIntervalsPerCycle}
-          className="h-8 px-2 border border-line rounded"
-          value={inputs.intervals}
+          value={inputs[INTERVALS_KEY]}
           onChange={e => {
-            setInputs(prev => ({ ...prev, intervals: e.target.value }));
+            handleIntervalsChange(e.target.value);
           }}
-          onBlur={e => {
-            const raw = Number(e.target.value);
-
-            const clamped = clamp(
-              Number.isNaN(raw) ? 1 : raw,
-              1,
-              TIMER_LIMITS.numIntervalsPerCycle,
-            );
-
-            props.setTimerSettings(prev => ({
-              ...prev,
-              numIntervalsPerCycle: clamped,
-            }));
-
-            setInputs(prev => ({
-              ...prev,
-              intervals: String(clamped),
-            }));
-          }}
+          onBlur={handleIntervalsBlur}
         />
       </div>
 
