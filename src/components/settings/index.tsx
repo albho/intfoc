@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Action, usePomodoroContext } from '../../pomodoro';
 import BtnDialog from './BtnDialog';
+import LocalStorage from './LocalStorage';
 import Notification from './Notification';
 import SectionHeader from './SectionHeader';
 import Timer from './Timer';
-import { SvgNotification, SvgTimer } from './svgs';
+import { SvgLocalStorage, SvgNotification, SvgTimer } from './svgs';
 
 const deepEqual = (a: Record<any, any>, b: Record<any, any>): boolean => {
   if (a === b) return true;
@@ -31,18 +32,21 @@ const Settings = () => {
 
   const { state, dispatch } = usePomodoroContext();
 
-  const { timer, notification } = state.settings;
+  const { timer, notification, localStorage } = state.settings;
 
   const [timerSettings, setTimerSettings] = useState(timer);
   const [notifSettings, setNotifSettings] = useState(notification);
+  const [locStSettings, setLocStSettings] = useState(localStorage);
 
   const hasTimerSettingsChanged = !deepEqual(timer, timerSettings);
   const hasNotifSettingsChanged = !deepEqual(notification, notifSettings);
+  const hasLocStSettingsChanged = !deepEqual(localStorage, locStSettings);
 
   useEffect(() => {
     if (!isOpen) {
       setTimerSettings(timer);
       setNotifSettings(notification);
+      setLocStSettings(localStorage);
     }
   }, [isOpen]);
 
@@ -53,7 +57,7 @@ const Settings = () => {
       </div>
 
       <div className="p-4 flex flex-col gap-4">
-        <div className="flex flex-col gap-6 pb-4 border-b border-line">
+        <div className="flex flex-col gap-5 pb-4 border-b border-line">
           {[
             {
               id: 'timer',
@@ -89,8 +93,28 @@ const Settings = () => {
                 />
               ),
             },
+            {
+              id: 'localStorage',
+              header: (
+                <SectionHeader
+                  svg={<SvgLocalStorage />}
+                  label="Local Storage"
+                  isUndoDisabled={!hasLocStSettingsChanged}
+                  handleUndoClick={() => setLocStSettings(localStorage)}
+                />
+              ),
+              body: (
+                <LocalStorage
+                  localStorageSettings={locStSettings}
+                  setLocalStorageSettings={setLocStSettings}
+                />
+              ),
+            },
           ].map(section => (
-            <div key={section.id}>
+            <div
+              key={section.id}
+              className="[&:not(:first-child)]:border-t border-line [&:not(:first-child)]:pt-4"
+            >
               {section.header}
               {section.body}
             </div>
@@ -104,13 +128,18 @@ const Settings = () => {
             'enabled:opacity-100 enabled:bg-accent-surface-0 enabled:text-accent-0 enabled:hover:bg-accent-surface-0--hover',
             'transition duration-250 ease-out',
           ].join(' ')}
-          disabled={!hasTimerSettingsChanged && !hasNotifSettingsChanged}
+          disabled={
+            !hasTimerSettingsChanged &&
+            !hasNotifSettingsChanged &&
+            !hasLocStSettingsChanged
+          }
           onClick={() => {
             dispatch({
               type: Action.UpdateSettings,
               settings: {
                 timer: timerSettings,
                 notification: notifSettings,
+                localStorage: locStSettings,
               },
             });
             setIsOpen(false);

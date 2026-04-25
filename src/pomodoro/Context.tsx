@@ -59,12 +59,16 @@ export const PomodoroProvider = ({ children }: PomodoroProviderProps) => {
   const [state, dispatch] = useReducer(pomodoroReducer, INITIAL_STATE);
 
   useEffect(() => {
-    saveSettings(state.settings);
+    if (state.settings.localStorage.isSaveSettings) {
+      saveSettings(state.settings);
+    }
   }, [state.settings]);
 
   useEffect(() => {
-    saveHistory(state.history);
-  }, [state.history]);
+    if (state.settings.localStorage.isSaveHistory) {
+      saveHistory(state.history);
+    }
+  }, [state.history, state.settings.localStorage.isSaveHistory]);
 
   const statusRef = useRef(state.timerStatus);
   useEffect(() => {

@@ -12,6 +12,10 @@ export const DEFAULT_SETTINGS: SettingsIF = {
     isSoundOn: true,
     volume: 50,
   },
+  localStorage: {
+    isSaveHistory: true,
+    isSaveSettings: true,
+  }
 } as const;
 
 export const TIMER_LIMITS = {

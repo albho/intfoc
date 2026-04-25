@@ -35,9 +35,15 @@ export interface SettingsNotificationIF {
   volume: number;
 }
 
+export interface SettingsLocalStorageIF {
+  isSaveHistory: boolean;
+  isSaveSettings: boolean;
+}
+
 export interface SettingsIF {
   timer: SettingsTimerIF;
   notification: SettingsNotificationIF;
+  localStorage: SettingsLocalStorageIF;
 }
 
 export interface PhaseRecordIF {
@@ -88,7 +94,7 @@ export interface ResetActionIF {
 
 export interface UpdateSettingsActionIF {
   type: typeof Action.UpdateSettings;
-  settings: Partial<SettingsIF>;
+  settings: SettingsIF;
 }
 
 export type ActionType =

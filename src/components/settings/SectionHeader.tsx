@@ -10,7 +10,7 @@ interface SectionHeaderProps {
 
 const SectionHeader = (props: SectionHeaderProps) => {
   return (
-    <div className="flex items-center mb-3">
+    <div className="flex items-center mb-2">
       {props.svg}
       <h3 className="ml-2 font-mono text-sm uppercase">{props.label}</h3>
       <button
