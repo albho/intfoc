@@ -50,7 +50,7 @@ const Notification = (props: NotificationProps) => {
       <div className="flex-1 flex items-end">
         <NotifAudio audioRef={audioRef} />
         <button
-          className="h-8 rounded w-full text-xs font-bold uppercase border border-line bg-surface-2 disabled:opacity-25 enabled:hover:bg-surface-3 transition duration-250 ease-out"
+          className="h-8 rounded w-full text-xs font-semibold uppercase border border-line bg-surface-2 disabled:opacity-25 enabled:hover:bg-surface-3 transition duration-250 ease-out"
           disabled={!props.notifSettings.isSoundOn}
           onClick={() => {
             playNotif(audioRef.current, props.notifSettings.volume);

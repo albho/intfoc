@@ -28,15 +28,15 @@ const Footer = () => {
       <h3 className="text-lg mt-4">IntFoc features — a quick overview</h3>
       <p className="text-balance text-foreground-1 mt-1">
         Configurable durations for{' '}
-        <span className="font-mono bg-accent-surface-0 text-accent-0 px-1 rounded font-bold">
+        <span className="font-mono font-semibold uppercase text-sm bg-accent-surface-0 text-accent-0 px-1 rounded">
           focus
         </span>{' '}
         ,{' '}
-        <span className="font-mono bg-accent-surface-1 text-accent-1 px-1 rounded font-bold">
+        <span className="font-mono font-semibold uppercase text-sm bg-accent-surface-1 text-accent-1 px-1 rounded">
           short break
         </span>{' '}
         ,{' '}
-        <span className="font-mono bg-accent-surface-2 text-accent-2 px-1 rounded font-bold">
+        <span className="font-mono font-semibold uppercase text-sm bg-accent-surface-2 text-accent-2 px-1 rounded">
           long break
         </span>
         , along with control over the number of intervals per cycle. Optional
@@ -45,7 +45,7 @@ const Footer = () => {
         persisted in local storage.
       </p>
       <p className="text-balance text-foreground-1 mt-1">
-        <span className="font-mono bg-line px-1 rounded font-bold">
+        <span className="font-mono font-semibold uppercase text-sm bg-line px-1 rounded">
           Spacebar
         </span>{' '}
         start/pause control is supported. Current cycle position and elapsed

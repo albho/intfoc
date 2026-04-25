@@ -74,7 +74,7 @@ const Slider = (props: SliderProps) => {
       />
 
       <div className="relative w-full">
-        <span className="text-xs font-bold">{props.value}</span>
+        <span className="text-xs font-semibold">{props.value}</span>
       </div>
     </button>
   );
