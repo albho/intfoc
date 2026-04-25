@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import {
   Action,
   isCanResetPhase,
@@ -25,10 +26,22 @@ const Timer = () => {
 
   const isPaused = state.timerStatus === TimerStatus.Paused;
 
+  const formattedTime = formatHHMMSS(remainingSec);
+
+  useEffect(() => {
+    const prevTitle = document.title;
+
+    document.title = `IntFoc • ${state.currentPhase.phaseType} ${formattedTime}`;
+
+    return () => {
+      document.title = prevTitle;
+    };
+  }, [formattedTime, state.currentPhase.phaseType]);
+
   return (
     <section className="w-100 flex flex-col items-center">
       <time aria-live="polite" className="font-mono text-timer">
-        {formatHHMMSS(remainingSec)}
+        {formattedTime}
       </time>
       <Controls
         isCanReset={isCanResetPhase(state.currentPhase.elapsedSec)}
