@@ -15,14 +15,14 @@ export const DEFAULT_SETTINGS: SettingsIF = {
   localStorage: {
     isSaveHistory: true,
     isSaveSettings: true,
-  }
+  },
 } as const;
 
 export const TIMER_LIMITS = {
   focusSec: 120 * 60,
   shortBreakSec: 120 * 60,
   longBreakSec: 120 * 60,
-  numIntervalsPerCycle: 10,
+  numIntervalsPerCycle: 20,
 } as const;
 
 export const TICK_INTERVAL_MS = 200;
