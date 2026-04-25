@@ -6,11 +6,17 @@ import {
   usePomodoroContext,
 } from '../../pomodoro';
 
+const GREYS = ['#5f6368', '#6b7280', '#7a8088', '#8a919b'];
+
+const PHASE_COLORS = {
+  [Phase.Focus]: '#00c853',
+  [Phase.ShortBreak]: '#00b0ff',
+  [Phase.LongBreak]: '#aa00ff',
+} as const;
+
 interface BackgroundClustersProps {
-  className?: string;
   density?: number;
   pixelSize?: number;
-  showFloaties?: boolean;
 }
 
 type ClusterCell = {
@@ -31,14 +37,6 @@ type Particle = {
   overlayColor: string | null;
   overlayOffsetX: number;
 };
-
-const GREYS = ['#5f6368', '#6b7280', '#7a8088', '#8a919b'];
-
-const PHASE_COLORS = {
-  [Phase.Focus]: '#00c853',
-  [Phase.ShortBreak]: '#00b0ff',
-  [Phase.LongBreak]: '#aa00ff',
-} as const;
 
 const randomBetween = (min: number, max: number) =>
   Math.random() * (max - min) + min;
@@ -105,7 +103,6 @@ const createParticle = (
   height: number,
   basePixelSize: number,
   phaseColor: string,
-  spawnFromBottom = false,
 ): Particle => {
   const isDualLayer = Math.random() < 1 / 3;
   const baseVy = randomBetween(-0.22, -0.08);
@@ -113,16 +110,14 @@ const createParticle = (
 
   return {
     x: randomBetween(0, width),
-    y: spawnFromBottom
-      ? height + randomBetween(8, 120)
-      : randomBetween(0, height),
+    y: height + randomBetween(8, 120),
     vy: baseVy,
     baseVy,
     pixelSize: randomInt(
       Math.max(2, basePixelSize - 2),
       Math.max(3, basePixelSize + 2),
     ),
-    alpha: spawnFromBottom ? 0 : baseAlpha,
+    alpha: 0,
     baseAlpha,
     cells: createRandomClusterCells(),
     baseColor: randomItem(GREYS),
@@ -138,7 +133,7 @@ const resetParticle = (
   basePixelSize: number,
   phaseColor: string,
 ) => {
-  const next = createParticle(width, height, basePixelSize, phaseColor, true);
+  const next = createParticle(width, height, basePixelSize, phaseColor);
 
   particle.x = next.x;
   particle.y = next.y;
@@ -154,10 +149,8 @@ const resetParticle = (
 };
 
 const BackgroundClusters = ({
-  className,
   density = 0.25,
   pixelSize = 8,
-  showFloaties = true,
 }: BackgroundClustersProps) => {
   const { state } = usePomodoroContext();
 
@@ -170,7 +163,6 @@ const BackgroundClusters = ({
 
   const phaseColorRef = useRef(getPhaseColor(state.currentPhase.phaseType));
   const isRunningRef = useRef(state.timerStatus === TimerStatus.Running);
-  const showFloatiesRef = useRef(showFloaties);
 
   const hasStartedRef = useRef(
     state.focusPhasesInCycle > 0 || state.timerStatus === TimerStatus.Running,
@@ -182,7 +174,6 @@ const BackgroundClusters = ({
 
     phaseColorRef.current = getPhaseColor(state.currentPhase.phaseType);
     isRunningRef.current = isRunning;
-    showFloatiesRef.current = showFloaties;
 
     if (!didJustStart) return;
 
@@ -202,7 +193,6 @@ const BackgroundClusters = ({
         height,
         pixelSize,
         phaseColorRef.current,
-        true,
       );
 
       particle.y = height + 8 + index * randomBetween(4, 14);
@@ -213,7 +203,6 @@ const BackgroundClusters = ({
     state.currentPhase.phaseType,
     state.timerStatus,
     state.focusPhasesInCycle,
-    showFloaties,
     density,
     pixelSize,
   ]);
@@ -238,13 +227,7 @@ const BackgroundClusters = ({
 
       particlesRef.current = hasStartedRef.current
         ? Array.from({ length: count }, () =>
-            createParticle(
-              width,
-              height,
-              pixelSize,
-              phaseColorRef.current,
-              true,
-            ),
+            createParticle(width, height, pixelSize, phaseColorRef.current),
           )
         : [];
     };
@@ -314,12 +297,11 @@ const BackgroundClusters = ({
     const tick = () => {
       context.clearRect(0, 0, width, height);
 
-      const isVisible = showFloatiesRef.current;
       const isRunning = isRunningRef.current;
 
       for (const particle of particlesRef.current) {
-        const targetSpeed = isVisible && isRunning ? particle.baseVy : 0;
-        const targetAlpha = isVisible ? particle.baseAlpha : 0;
+        const targetSpeed = isRunning ? particle.baseVy : 0;
+        const targetAlpha = particle.baseAlpha;
 
         particle.vy = lerp(particle.vy, targetSpeed, 0.025);
         particle.alpha = lerp(particle.alpha, targetAlpha, 0.04);
@@ -363,11 +345,7 @@ const BackgroundClusters = ({
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      
-      className={[
-        'pointer-events-none absolute inset-0 h-full w-full',
-        className ?? '',
-      ].join(' ')}
+      className="pointer-events-none absolute inset-0 h-full w-full"
     />
   );
 };
