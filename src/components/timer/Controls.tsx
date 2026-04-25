@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { SvgReset, SvgSkip } from './svgs';
 
 interface ControlsProps {
@@ -10,6 +11,18 @@ interface ControlsProps {
 }
 
 const Controls = (props: ControlsProps) => {
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        props.handleToggle();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [props.handleToggle]);
+
   return (
     <div className="w-full flex items-center gap-2 px-4">
       <button
@@ -22,18 +35,20 @@ const Controls = (props: ControlsProps) => {
       >
         <SvgReset />
       </button>
+
       <button
         type="button"
         onClick={props.handleToggle}
         className={[
           'flex-grow p-3 rounded-full',
           'text-lg font-mono uppercase bg-glass-card backdrop-blur-sm border border-glass-card-border',
-          'hover:bg-glass-card--hover hover:border-glass-card-border--hover hover:ease-out',
+          'hover:bg-glass-card--hover hover:border-glass-card-border--hover',
           'transition duration-250 ease-out',
         ].join(' ')}
       >
         {props.toggleBtnText}
       </button>
+
       <button
         type="button"
         aria-label="Skip"
