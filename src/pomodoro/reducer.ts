@@ -93,14 +93,8 @@ export const pomodoroReducer = (
 
     case Action.UpdateSettings: {
       const { isSaveHistory, isSaveSettings } = action.settings.localStorage;
-
-      if (!isSaveHistory) {
-        clearHistory();
-      }
-
-      if (!isSaveSettings) {
-        clearSettings();
-      }
+      if (!isSaveHistory) clearHistory();
+      if (!isSaveSettings) clearSettings();
 
       const newSettings: SettingsIF = {
         ...state.settings,

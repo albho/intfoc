@@ -37,12 +37,12 @@ const Slider = (props: SliderProps) => {
       case 'ArrowLeft':
       case 'ArrowDown':
         event.preventDefault();
-        props.onChange(clamp(props.value - 5, 0, 100));
+        props.onChange(clamp(props.value - 1, 0, 100));
         break;
       case 'ArrowRight':
       case 'ArrowUp':
         event.preventDefault();
-        props.onChange(clamp(props.value + 5, 0, 100));
+        props.onChange(clamp(props.value + 1, 0, 100));
         break;
       case 'Home':
         event.preventDefault();

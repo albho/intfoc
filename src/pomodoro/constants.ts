@@ -9,12 +9,12 @@ export const DEFAULT_SETTINGS: SettingsIF = {
     isAutoStart: false,
   },
   notification: {
-    isSoundOn: true,
+    isSoundOn: false,
     volume: 50,
   },
   localStorage: {
-    isSaveHistory: true,
-    isSaveSettings: true,
+    isSaveHistory: false,
+    isSaveSettings: false,
   },
 } as const;
 

@@ -15,7 +15,7 @@ const LocalStorage = (props: LocalStorageProps) => {
           id="settings-field-save-settings"
           className="text-sm text-foreground-1"
         >
-          Persist settings
+          Store settings
         </label>
         <Switch
           ariaLabelledBy="settings-field-save-settings"
@@ -33,7 +33,7 @@ const LocalStorage = (props: LocalStorageProps) => {
           id="settings-field-save-history"
           className="text-sm text-foreground-1"
         >
-          Persist history
+          Store history
         </label>
         <Switch
           ariaLabelledBy="settings-field-save-history"
