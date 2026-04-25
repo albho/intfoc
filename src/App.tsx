@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import BackgroundClusters from './components/BackgroundClusters';
+import Footer from './components/Footer';
 import FullScreen from './components/FullScreen';
 import IntFocLogo from './components/IntFocLogo';
 import NotifAudioPlayer from './components/NotifAudioPlayer';
@@ -46,12 +47,7 @@ const IntFoc = () => {
         </main>
       </div>
 
-      <footer className="mx-auto max-w-5xl">
-        <div className="flex items-center justify-between py-3">
-          <span>© 2026 ALBERT HO</span>
-          <span>Main / About</span>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 };

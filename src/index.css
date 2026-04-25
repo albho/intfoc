@@ -7,16 +7,23 @@
   box-sizing: border-box;
 }
 
+html[data-theme-changing] *,
+html[data-theme-changing] *::before,
+html[data-theme-changing] *::after {
+  transition: none !important;
+}
+
 :root {
   --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Font sizes */
   --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.333rem;
-  --text-xl: 1.777rem;
+  --text-sm: 0.85rem;
+  --text-base: 0.95rem;
+  --text-lg: 1.15rem;
+  --text-xl: 1.4rem;
+
   --text-timer: 4.21rem;
 
   /* Colors */
@@ -48,6 +55,8 @@
   --color-accent-surface-0--hover: rgba(0, 200, 83, 0.3);
   --color-accent-surface-1--hover: rgba(41, 121, 255, 0.3);
   --color-accent-surface-2--hover: rgba(180, 79, 255, 0.3);
+
+  --color-foreground-black: #010101;
 }
 
 .dark {
@@ -80,6 +89,12 @@
 /* Standard syntax */
 @media screen and (min-width: 768px) {
   :root {
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.333rem;
+    --text-xl: 1.777rem;
+
     --text-timer: 5.61rem;
   }
 }
@@ -122,6 +137,8 @@
   --color-accent-surface-0--hover: var(--color-accent-surface-0--hover);
   --color-accent-surface-1--hover: var(--color-accent-surface-1--hover);
   --color-accent-surface-2--hover: var(--color-accent-surface-2--hover);
+
+  --color-foreground-black: var(----color-foreground-black);
 }
 
 body {
@@ -132,13 +149,29 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-::selection {
-  background: var(--color-accent-0);
-  color: #010101;
+a {
+  position: relative;
+  text-decoration: underline;
+
+  background-image: linear-gradient(
+    var(--color-accent-0),
+    var(--color-accent-0)
+  );
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  background-position: left bottom;
+
+  transition:
+    color 250ms ease-out,
+    background-size 250ms ease-out;
+
+  &:hover {
+    color: var(--color-foreground-black);
+    background-size: 100% 100%;
+  }
 }
 
-html[data-theme-changing] *,
-html[data-theme-changing] *::before,
-html[data-theme-changing] *::after {
-  transition: none !important;
+::selection {
+  background: var(--color-accent-0);
+  color: var(--color-foreground-black);
 }
