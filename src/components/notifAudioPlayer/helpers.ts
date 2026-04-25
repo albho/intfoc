@@ -6,10 +6,7 @@ const volumePercentToGain = (value: number) => {
   return Math.pow(normalized, 2);
 };
 
-export const playNotif = (
-  audio: HTMLAudioElement | null,
-  volume: number,
-) => {
+export const playNotif = (audio: HTMLAudioElement | null, volume: number) => {
   if (!audio) return;
 
   audio.currentTime = 0;

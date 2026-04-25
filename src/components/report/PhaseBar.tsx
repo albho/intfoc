@@ -26,10 +26,17 @@ interface PhaseBarProps {
   isRunning: boolean;
 }
 
+const MIN_VISIBLE_PROGRESS = 0.01;
+
 const PhaseBar = (props: PhaseBarProps) => {
   const progress = clampProgress(props.phase.elapsedSec, props.phase.targetSec);
+
+  const visibleProgress =
+    progress > 0 ? Math.max(progress, MIN_VISIBLE_PROGRESS) : 0;
+
   const isPastIncomplete =
     props.phase.schedule === PhaseBarSchedule.Past && progress < 1;
+
   const isCurrent = props.phase.schedule === PhaseBarSchedule.Current;
 
   return (
@@ -37,22 +44,23 @@ const PhaseBar = (props: PhaseBarProps) => {
       className={[
         'relative overflow-hidden rounded-md',
         'transition duration-250 ease-out',
-        isCurrent
-          ? props.isRunning
-            ? 'bg-glass-surface--hover'
-            : 'bg-glass-surface'
-          : '',
-        isPastIncomplete
-          ? PHASE_FILL[props.phase.phaseType].light
-          : 'bg-glass-surface',
+        isCurrent && props.isRunning
+          ? 'bg-glass-surface--hover'
+          : isPastIncomplete
+            ? PHASE_FILL[props.phase.phaseType].light
+            : 'bg-glass-surface',
       ].join(' ')}
     >
-      {progress > 0 && (
+      {visibleProgress > 0 && (
         <div
-          className={`absolute inset-x-0 bottom-0 ${
-            PHASE_FILL[props.phase.phaseType].solid
-          }`}
-          style={{ height: `${progress * 100}%` }}
+          className={[
+            'absolute inset-x-0 bottom-0',
+            'transition-[height] duration-250 ease-out',
+            PHASE_FILL[props.phase.phaseType].solid,
+          ].join(' ')}
+          style={{
+            height: `${visibleProgress * 100}%`,
+          }}
         />
       )}
     </div>

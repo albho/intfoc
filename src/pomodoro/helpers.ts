@@ -2,6 +2,7 @@ import {
   Phase,
   TimerStatus,
   type AppStateIF,
+  type CurrentPhaseIF,
   type PhaseRecordIF,
   type PhaseType,
   type SettingsIF,
@@ -36,17 +37,16 @@ export const createHistoryRecord = (
   state: AppStateIF,
   now: number,
 ): PhaseRecordIF => {
-  const { phaseType, elapsedSec, targetSec } = state.currentPhase;
   return {
-    phaseType: phaseType,
-    elapsedSec,
-    targetSec,
+    phaseType: state.currentPhase.phaseType,
+    elapsedSec: state.currentPhase.elapsedSec,
+    targetSec: state.currentPhase.targetSec,
     completedAt: now,
   };
 };
 
 interface CreateNextStateOptions {
-  isForceStartPaused?: boolean;
+  isForcePaused?: boolean;
 }
 
 export const createNextState = (
@@ -54,44 +54,41 @@ export const createNextState = (
   now: number,
   options: CreateNextStateOptions = {},
 ): AppStateIF => {
-  const { isForceStartPaused = false } = options;
+  const { isForcePaused = false } = options;
 
   const newFocusPhasesInCycle =
     state.currentPhase.phaseType === Phase.Focus
       ? state.focusPhasesInCycle + 1
       : state.focusPhasesInCycle;
 
-  const nextPhase = getNextPhaseType(
+  const nextPhaseType = getNextPhaseType(
     state.currentPhase.phaseType,
     newFocusPhasesInCycle,
     state.settings.timer.numIntervalsPerCycle,
   );
 
-  const isNextStartPaused =
-    isForceStartPaused || !state.settings.timer.isAutoStart;
+  const isInitPaused = isForcePaused || !state.settings.timer.isAutoStart;
 
   return {
     ...state,
-    timerStatus: isNextStartPaused ? TimerStatus.Paused : TimerStatus.Running,
-    lastTickAt: isNextStartPaused ? null : Date.now(),
+    timerStatus: isInitPaused ? TimerStatus.Paused : TimerStatus.Running,
+    lastTickAt: isInitPaused ? null : Date.now(),
     focusPhasesInCycle:
-      nextPhase === Phase.LongBreak ? 0 : newFocusPhasesInCycle,
+      state.currentPhase.phaseType === Phase.LongBreak
+        ? 0
+        : newFocusPhasesInCycle,
     history: [...state.history, createHistoryRecord(state, now)],
     currentPhase: {
-      phaseType: nextPhase,
+      phaseType: nextPhaseType,
       elapsedSec: 0,
-      targetSec: getPhaseSec(nextPhase, state.settings),
+      targetSec: getPhaseSec(nextPhaseType, state.settings),
     },
   };
 };
 
-export const isCanSkipPhase = (elapsedSec: number) => {
-  return elapsedSec > 0;
-};
+export const isCanSkipPhase = (elapsedSec: number) => elapsedSec > 0;
 
-export const isCanResetPhase = (elapsedSec: number) => {
-  return elapsedSec > 0;
-};
+export const isCanResetPhase = (elapsedSec: number) => elapsedSec > 0;
 
 const SETTINGS_STORAGE_KEY = 'intfoc-settings';
 
@@ -141,11 +138,7 @@ interface GetDataFromHistoryArgs {
 }
 
 interface HistoryDerivedData {
-  currentPhase: {
-    phaseType: PhaseType;
-    elapsedSec: number;
-    targetSec: number;
-  };
+  currentPhase: CurrentPhaseIF;
   focusPhasesInCycle: number;
 }
 
@@ -153,14 +146,6 @@ export const getDataFromHistory = ({
   history,
   settings,
 }: GetDataFromHistoryArgs): HistoryDerivedData => {
-  const numFocusCompleted = history.reduce(
-    (count, phase) => (phase.phaseType === Phase.Focus ? count + 1 : count),
-    0,
-  );
-
-  const focusPhasesInCycle =
-    numFocusCompleted % settings.timer.numIntervalsPerCycle;
-
   if (history.length === 0) {
     return {
       currentPhase: {
@@ -172,10 +157,19 @@ export const getDataFromHistory = ({
     };
   }
 
+  const lastLbIdx = history.findLastIndex(p => p.phaseType === Phase.LongBreak);
+  const focusPhasesInCycle = history
+    .slice(lastLbIdx + 1)
+    .reduce(
+      (count, phase) => (phase.phaseType === Phase.Focus ? count + 1 : count),
+      0,
+    );
+
   const last = history[history.length - 1];
 
   if (last.phaseType === Phase.Focus) {
-    const isLongBreak = focusPhasesInCycle === 0;
+    const isLongBreak =
+      focusPhasesInCycle === settings.timer.numIntervalsPerCycle;
 
     return {
       currentPhase: {

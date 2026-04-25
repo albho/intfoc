@@ -15,9 +15,9 @@ export const DEFAULT_SETTINGS: SettingsIF = {
 } as const;
 
 export const TIMER_LIMITS = {
-  focusSec: 90 * 60,
-  shortBreakSec: 20 * 60,
-  longBreakSec: 60 * 60,
+  focusSec: 120 * 60,
+  shortBreakSec: 120 * 60,
+  longBreakSec: 120 * 60,
   numIntervalsPerCycle: 10,
 } as const;
 

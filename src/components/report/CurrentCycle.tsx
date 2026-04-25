@@ -135,25 +135,38 @@ const CurrentCycle = (props: CurrentCycleProps) => {
     ),
   );
 
-  return phaseCols === null ? null : (
+  return (
     <div
       className="grid h-full gap-2"
       style={{
         gridTemplateColumns: `repeat(${phaseCols.length}, minmax(0, 1fr))`,
       }}
     >
-      {phaseCols?.map((column, columnIndex) => (
-        <div
-          key={`column-${columnIndex}`}
-          className="grid h-full gap-2"
-          style={{
-            gridTemplateRows: `${column[1].targetSec}fr ${column[0].targetSec}fr`,
-          }}
-        >
-          <PhaseBar phase={column[1]} isRunning={props.isRunning} />
-          <PhaseBar phase={column[0]} isRunning={props.isRunning} />
-        </div>
-      ))}
+      {phaseCols?.map((column, columnIndex) => {
+        const [bottom, top] = column;
+
+        const key = [
+          bottom.schedule,
+          bottom.phaseType,
+          top.schedule,
+          top.phaseType,
+          columnIndex,
+        ].join('-');
+
+        return (
+          <div
+            key={key}
+            id={key}
+            className="grid h-full gap-2"
+            style={{
+              gridTemplateRows: `${column[1].targetSec}fr ${column[0].targetSec}fr`,
+            }}
+          >
+            <PhaseBar phase={column[1]} isRunning={props.isRunning} />
+            <PhaseBar phase={column[0]} isRunning={props.isRunning} />
+          </div>
+        );
+      })}
     </div>
   );
 };

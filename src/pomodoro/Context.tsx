@@ -29,13 +29,9 @@ const PomodoroContext = createContext<PomodoroContextValue | null>(null);
 
 interface PomodoroProviderProps {
   children: ReactNode;
-  persistedState?: Partial<AppStateIF>;
 }
 
-export const PomodoroProvider = ({
-  children,
-  persistedState,
-}: PomodoroProviderProps) => {
+export const PomodoroProvider = ({ children }: PomodoroProviderProps) => {
   const settings =
     typeof window !== 'undefined'
       ? {
@@ -60,20 +56,7 @@ export const PomodoroProvider = ({
     history,
   };
 
-  const [state, dispatch] = useReducer(
-    pomodoroReducer,
-    INITIAL_STATE,
-    initialState => {
-      return persistedState
-        ? {
-            ...initialState,
-            ...persistedState,
-            timerStatus: TimerStatus.Paused,
-            lastTickAt: null,
-          }
-        : initialState;
-    },
-  );
+  const [state, dispatch] = useReducer(pomodoroReducer, INITIAL_STATE);
 
   useEffect(() => {
     saveSettings(state.settings);
