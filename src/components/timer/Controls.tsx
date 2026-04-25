@@ -27,7 +27,7 @@ const Controls = (props: ControlsProps) => {
         onClick={props.handleToggle}
         className={[
           'flex-grow p-3 rounded-full',
-          'text-lg font-mono uppercase bg-glass-card border border-glass-card-border',
+          'text-lg font-mono uppercase bg-glass-card backdrop-blur-sm border border-glass-card-border',
           'hover:bg-glass-card--hover hover:border-glass-card-border--hover hover:ease-out',
           'transition duration-250 ease-out',
         ].join(' ')}

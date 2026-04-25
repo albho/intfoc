@@ -1,3 +1,5 @@
+import { motion } from 'motion/react';
+
 export const SvgTimer = () => (
   <svg
     aria-hidden="true"
@@ -48,4 +50,40 @@ export const SvgUndo = () => (
   >
     <path d="M288-192v-72h288q50 0 85-35t35-85q0-50-35-85t-85-35H330l93 93-51 51-180-180 180-180 51 51-93 93h246q80 0 136 56t56 136q0 80-56 136t-136 56H288Z" />
   </svg>
+);
+
+export const MotionSvgGear = () => (
+  <motion.svg
+    key="gear"
+    aria-hidden="true"
+    focusable="false"
+    className="size-5 p-px"
+    fill="currentColor"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 -960 960 960"
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    exit={{ opacity: 0 }}
+    transition={{ duration: 0.15, ease: 'easeOut' }}
+  >
+    <path d="m403-96-22-114q-23-9-44.5-21T296-259l-110 37-77-133 87-76q-2-12-3-24t-1-25q0-13 1-25t3-24l-87-76 77-133 110 37q19-16 40.5-28t44.5-21l22-114h154l22 114q23 9 44.5 21t40.5 28l110-37 77 133-87 76q2 12 3 24t1 25q0 13-1 25t-3 24l87 76-77 133-110-37q-19 16-40.5 28T579-210L557-96H403Zm77-240q60 0 102-42t42-102q0-60-42-102t-102-42q-60 0-102 42t-42 102q0 60 42 102t102 42Z" />
+  </motion.svg>
+);
+
+export const MotionSvgClose = () => (
+  <motion.svg
+    key="close"
+    aria-hidden="true"
+    focusable="false"
+    className="size-5 p-px"
+    fill="currentColor"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 -960 960 960"
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    exit={{ opacity: 0 }}
+    transition={{ duration: 0.15, ease: 'easeOut' }}
+  >
+    <path d="m291-240-51-51 189-189-189-189 51-51 189 189 189-189 51 51-189 189 189 189-51 51-189-189-189 189Z" />
+  </motion.svg>
 );

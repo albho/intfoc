@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import BackgroundClusters from './components/BackgroundClusters';
 import FullScreen from './components/FullScreen';
 import IntFocLogo from './components/Logo';
 import NotifAudioPlayer from './components/NotifAudioPlayer';
@@ -30,15 +31,16 @@ const IntFoc = () => {
           ref={fullScreenRef}
           className="relative mb-4 flex flex-1 flex-col bg-surface-0"
         >
+          <BackgroundClusters />
           <FullScreen fullScreenRef={fullScreenRef} />
-          <div className="absolute top-2 left-3">
+          <div className="absolute top-2 left-3 z-20">
             <Status />
           </div>
 
-          <div className="flex flex-5 items-end justify-center">
+          <div className="flex flex-5 items-end justify-center z-10">
             <Timer />
           </div>
-          <div className="flex flex-4 justify-center">
+          <div className="flex flex-4 justify-center z-10">
             <Report />
           </div>
         </main>
