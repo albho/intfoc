@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import BackgroundClusters from './components/BackgroundClusters';
 import FullScreen from './components/FullScreen';
-import IntFocLogo from './components/Logo';
+import IntFocLogo from './components/IntFocLogo';
 import NotifAudioPlayer from './components/NotifAudioPlayer';
 import Report from './components/Report';
 import Settings from './components/Settings';
