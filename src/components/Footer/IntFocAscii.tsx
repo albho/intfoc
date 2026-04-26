@@ -32,10 +32,10 @@ const IntFocAscii = () => {
       const { x, y } = mouseRef.current;
 
       spansRef.current.forEach(el => {
-        if (!el) return;
+        if (!el || !containerRef.current) return;
 
         const rect = el.getBoundingClientRect();
-        const parentRect = containerRef.current!.getBoundingClientRect();
+        const parentRect = containerRef.current.getBoundingClientRect();
 
         const cx = rect.left - parentRect.left + rect.width / 2;
         const cy = rect.top - parentRect.top + rect.height / 2;
