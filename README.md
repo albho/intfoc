@@ -2,6 +2,8 @@
 
 A browser-based [Pomodoro](https://www.pomodorotechnique.com/) timer built with React and TypeScript, with a focus on accurate tracking, flexible settings, and a clean, accessible user experience.
 
+> See it live at [intfoc.ca](https://intfoc.ca)
+
 ![IntFoc UI — fully responsive on mobile / laptop](./screenshots/intfoc_presentation.png)
 
 ## Core Features
@@ -32,6 +34,10 @@ A browser-based [Pomodoro](https://www.pomodorotechnique.com/) timer built with 
 - [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
 - [Vite](https://vite.dev/)
 - [Tailwind CSS](https://tailwindcss.com/) + (Framer) [Motion](https://motion.dev/)
+
+### Deployment
+
+- Hosted on [Cloudflare](https://www.cloudflare.com/) (Pages + CDN)
 
 ### Architecture
 
