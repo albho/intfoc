@@ -168,9 +168,16 @@ const BgCanvas = ({ density = 0.25, pixelSize = 8 }: BgCanvasProps) => {
   useEffect(() => {
     const isRunning = state.timerStatus === TimerStatus.Running;
     const didJustStart = !hasStartedRef.current && isRunning;
+    const nextPhaseColor = getPhaseColor(state.currentPhase.phaseType);
 
-    phaseColorRef.current = getPhaseColor(state.currentPhase.phaseType);
+    phaseColorRef.current = nextPhaseColor;
     isRunningRef.current = isRunning;
+
+    for (const particle of particlesRef.current) {
+      if (particle.overlayColor !== null) {
+        particle.overlayColor = nextPhaseColor;
+      }
+    }
 
     if (!didJustStart) return;
 
@@ -185,12 +192,7 @@ const BgCanvas = ({ density = 0.25, pixelSize = 8 }: BgCanvasProps) => {
     const count = Math.max(1, Math.round((area / 18000) * density));
 
     particlesRef.current = Array.from({ length: count }, (_, index) => {
-      const particle = createParticle(
-        width,
-        height,
-        pixelSize,
-        phaseColorRef.current,
-      );
+      const particle = createParticle(width, height, pixelSize, nextPhaseColor);
 
       particle.y = height + 8 + index * randomBetween(4, 14);
 

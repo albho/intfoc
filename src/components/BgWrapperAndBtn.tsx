@@ -2,8 +2,26 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import BgCanvas from './BgCanvas';
 
+const BG_IS_SHOW_STORAGE_KEY = 'intfoc-show-background';
+
+const getInitialIsShow = () => {
+  if (typeof window === 'undefined') return true;
+
+  const stored = window.localStorage.getItem(BG_IS_SHOW_STORAGE_KEY);
+
+  return stored === null ? true : stored === 'true';
+};
+
 const BgWrapperAndBtn = () => {
-  const [isShow, setIsShow] = useState(true);
+  const [isShow, setIsShow] = useState(getInitialIsShow);
+
+  const handleToggle = () => {
+    setIsShow(prev => {
+      const next = !prev;
+      window.localStorage.setItem(BG_IS_SHOW_STORAGE_KEY, String(next));
+      return next;
+    });
+  };
 
   return (
     <>
@@ -25,9 +43,9 @@ const BgWrapperAndBtn = () => {
       <button
         type="button"
         title={isShow ? 'Hide background' : 'Show background'}
-        aria-label="Toggle background"
+        aria-label={isShow ? 'Hide background' : 'Show background'}
         className="absolute top-8 right-1 m-px z-20 opacity-50 hover:opacity-100 transition duration-250 ease-out"
-        onClick={() => setIsShow(prev => !prev)}
+        onClick={handleToggle}
       >
         <AnimatePresence mode="wait" initial={false}>
           {isShow ? (
