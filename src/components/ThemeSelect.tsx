@@ -90,7 +90,7 @@ const ThemeSelect = () => {
       <div
         role="group"
         aria-label="Theme"
-        className="relative h-8 rounded-full bg-surface-0 border border-line inline-grid grid-cols-3"
+        className="relative h-8 w-23 rounded-full bg-surface-0 border border-line inline-grid grid-cols-3"
       >
         <motion.div
           initial={false}
