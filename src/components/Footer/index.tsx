@@ -40,9 +40,9 @@ const Footer = () => {
           long break
         </span>
         , along with control over the number of intervals per cycle. Optional
-        auto-start behavior for phases is supported. End-of-phase notification
-        sound can be enabled or disabled. Settings and session history are
-        persisted in local storage.
+        auto-continue behavior for phases is supported. End-of-phase
+        notification sound can be enabled or disabled. Settings and session
+        history are persisted in local storage.
       </p>
       <p className="text-balance text-foreground-1 mt-1">
         <span className="font-mono font-semibold uppercase text-sm bg-line px-1 rounded">
@@ -55,7 +55,7 @@ const Footer = () => {
 
       <IntFocAscii />
       <div className="flex items-center justify-between py-4 border-t border-line text-foreground-1">
-        <span className="font-mono">v1.0.0</span>
+        <span className="font-mono">© 2026 IntFoc</span>
         <span className="font-mono">
           <a
             href="https://github.com/albho/intfoc"

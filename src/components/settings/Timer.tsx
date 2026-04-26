@@ -167,14 +167,14 @@ const Timer = (props: TimerProps) => {
 
       <div className="col-start-3 row-start-2 flex flex-col gap-1">
         <label
-          id="settings-field-auto-start"
+          id="settings-field-auto-continue"
           className="text-sm text-foreground-1"
         >
-          Auto-start
+          Auto-continue
         </label>
 
         <Switch
-          ariaLabelledBy="settings-field-auto-start"
+          ariaLabelledBy="settings-field-auto-continue"
           checked={props.timerSettings.isAutoStart}
           onClick={() => {
             props.setTimerSettings(prev => ({
