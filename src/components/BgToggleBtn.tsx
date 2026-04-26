@@ -1,0 +1,56 @@
+import { AnimatePresence, motion } from 'motion/react';
+
+interface BgToggleBtnProps {
+  isShowBg: boolean;
+  handleToggle: () => void;
+}
+
+const BgToggleBtn = (props: BgToggleBtnProps) => {
+  return (
+    <button
+      type="button"
+      title={props.isShowBg ? 'Hide background' : 'Show background'}
+      aria-label={props.isShowBg ? 'Hide background' : 'Show background'}
+      className="z-20 opacity-50 hover:opacity-100 transition duration-250 ease-out"
+      onClick={props.handleToggle}
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        {props.isShowBg ? (
+          <motion.svg
+            key="cluster-show"
+            aria-hidden="true"
+            focusable="false"
+            className="size-5"
+            fill="currentColor"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 -960 960 960"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15, ease: 'easeOut' }}
+          >
+            <path d="M480-144 144-408l58-46 278 218 278-218 58 46-336 264Zm0-192L144-600l336-264 336 264-336 264Zm0-258Zm0 166 219-172-219-172-219 172 219 172Z" />
+          </motion.svg>
+        ) : (
+          <motion.svg
+            key="cluster-hide"
+            aria-hidden="true"
+            focusable="false"
+            className="size-5"
+            fill="currentColor"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 -960 960 960"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15, ease: 'easeOut' }}
+          >
+            <path d="m631-455-51-51 119-94-219-173-93 74-51-51 144-114 336 264-185 145Zm108 108-52-52 71-55 58 46-77 61Zm29 233L624-258 480-144 144-408l58-46 278 218 93-73-56-57-37 30-336-264 77-61L90-793l51-51 678 679-51 51ZM480-603Z" />
+          </motion.svg>
+        )}
+      </AnimatePresence>
+    </button>
+  );
+};
+
+export default BgToggleBtn;

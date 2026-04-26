@@ -1,6 +1,8 @@
-import { useRef } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useRef, useState } from 'react';
 import { SvgIntFocLogo } from './components/assets/svgs';
-import BgWrapperAndBtn from './components/BgWrapperAndBtn';
+import BgCanvas from './components/BgCanvas';
+import BgToggleBtn from './components/BgToggleBtn';
 import Footer from './components/Footer';
 import FullScreenBtn from './components/FullScreenBtn';
 import MainTimerDisplay from './components/MainTimerDisplay';
@@ -11,7 +13,27 @@ import StatusIndicator from './components/StatusIndicator';
 import ThemeSelect from './components/ThemeSelect';
 import { PomodoroProvider } from './pomodoro';
 
+const BG_IS_SHOW_STORAGE_KEY = 'intfoc-show-background';
+
+const getInitialIsShow = () => {
+  if (typeof window === 'undefined') return true;
+
+  const stored = window.localStorage.getItem(BG_IS_SHOW_STORAGE_KEY);
+
+  return stored === null ? true : stored === 'true';
+};
+
 const IntFoc = () => {
+  const [isShowBg, setIsShowBg] = useState(getInitialIsShow);
+
+  const handleToggleBg = () => {
+    setIsShowBg(prev => {
+      const next = !prev;
+      window.localStorage.setItem(BG_IS_SHOW_STORAGE_KEY, String(next));
+      return next;
+    });
+  };
+
   const fullScreenRef = useRef<HTMLDivElement | null>(null);
 
   return (
@@ -32,9 +54,24 @@ const IntFoc = () => {
           ref={fullScreenRef}
           className="relative mb-4 flex flex-1 flex-col bg-surface-0"
         >
+          <AnimatePresence>
+            {isShowBg && (
+              <motion.div
+                key="canvas-container"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.5, ease: 'easeOut' }}
+                className="absolute inset-0"
+              >
+                <BgCanvas />
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           <div className="absolute top-1 right-1 m-px flex flex-col gap-2">
             <FullScreenBtn fullScreenRef={fullScreenRef} />
-            <BgWrapperAndBtn />
+            <BgToggleBtn isShowBg={isShowBg} handleToggle={handleToggleBg} />
           </div>
           <div className="absolute top-2 left-3 z-20">
             <StatusIndicator />
