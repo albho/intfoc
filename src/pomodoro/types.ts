@@ -37,7 +37,6 @@ export interface SettingsNotificationIF {
 
 export interface SettingsLocalStorageIF {
   isSaveHistory: boolean;
-  isSaveSettings: boolean;
 }
 
 export interface SettingsIF {

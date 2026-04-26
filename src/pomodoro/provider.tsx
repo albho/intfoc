@@ -43,9 +43,7 @@ export const PomodoroProvider = ({ children }: PomodoroProviderProps) => {
   const [state, dispatch] = useReducer(pomodoroReducer, initialState);
 
   useEffect(() => {
-    if (state.settings.localStorage.isSaveSettings) {
-      saveSettings(state.settings);
-    }
+    saveSettings(state.settings);
   }, [state.settings]);
 
   useEffect(() => {

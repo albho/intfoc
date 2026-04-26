@@ -4,6 +4,7 @@ import { SvgEnterFullScreen, SvgExitFullScreen } from './assets/svgs';
 type FullscreenDocument = Document & {
   webkitFullscreenElement?: Element | null;
   webkitExitFullscreen?: () => Promise<void> | void;
+  webkitFullscreenEnabled?: boolean;
 };
 
 type FullscreenElement = HTMLDivElement & {
@@ -16,14 +17,24 @@ interface FullScreenBtnProps {
 
 const FullScreenBtn = (props: FullScreenBtnProps) => {
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isSupported, setIsSupported] = useState(false);
 
   useEffect(() => {
+    const el = props.fullScreenRef.current as FullscreenElement | null;
+    const doc = document as FullscreenDocument;
+
+    const canEnter = !!(el?.requestFullscreen || el?.webkitRequestFullscreen);
+    const canExit = !!(doc.exitFullscreen || doc.webkitExitFullscreen);
+    const enabled =
+      doc.fullscreenEnabled ?? doc.webkitFullscreenEnabled ?? true;
+
+    setIsSupported(canEnter && canExit && enabled);
+
     const syncFullscreenState = () => {
-      const doc = document as FullscreenDocument;
       const fullscreenElement =
         doc.fullscreenElement ?? doc.webkitFullscreenElement ?? null;
 
-      setIsFullscreen(fullscreenElement === props.fullScreenRef?.current);
+      setIsFullscreen(fullscreenElement === el);
     };
 
     syncFullscreenState();
@@ -41,10 +52,10 @@ const FullScreenBtn = (props: FullScreenBtnProps) => {
         syncFullscreenState as EventListener,
       );
     };
-  }, []);
+  }, [props.fullScreenRef]);
 
   const enterFullscreen = async () => {
-    const el = props.fullScreenRef?.current as FullscreenElement | null;
+    const el = props.fullScreenRef.current as FullscreenElement | null;
     if (!el) return;
 
     try {
@@ -53,9 +64,7 @@ const FullScreenBtn = (props: FullScreenBtnProps) => {
       } else if (el.webkitRequestFullscreen) {
         await el.webkitRequestFullscreen();
       }
-    } catch {
-      // noop
-    }
+    } catch {}
   };
 
   const exitFullscreen = async () => {
@@ -67,17 +76,17 @@ const FullScreenBtn = (props: FullScreenBtnProps) => {
       } else if (doc.webkitExitFullscreen) {
         await doc.webkitExitFullscreen();
       }
-    } catch {
-      // noop
-    }
+    } catch {}
   };
+
+  if (!isSupported) return null;
 
   return isFullscreen ? (
     <button
       type="button"
       title="Exit fullscreen"
       aria-label="Exit fullscreen"
-      className="absolute top-1 right-1 m-px opacity-50 hover:opacity-100 transition duration-250 ease-out z-20"
+      className="opacity-50 hover:opacity-100 transition duration-250 ease-out z-20"
       onClick={exitFullscreen}
     >
       <SvgExitFullScreen />
@@ -87,7 +96,7 @@ const FullScreenBtn = (props: FullScreenBtnProps) => {
       type="button"
       title="Enter fullscreen"
       aria-label="Enter fullscreen"
-      className="absolute top-1 right-1 m-px opacity-50 hover:opacity-100 transition duration-250 ease-out z-20"
+      className="opacity-50 hover:opacity-100 transition duration-250 ease-out z-20"
       onClick={enterFullscreen}
     >
       <SvgEnterFullScreen />

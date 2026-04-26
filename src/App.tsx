@@ -32,8 +32,10 @@ const IntFoc = () => {
           ref={fullScreenRef}
           className="relative mb-4 flex flex-1 flex-col bg-surface-0"
         >
-          <BgWrapperAndBtn />
-          <FullScreenBtn fullScreenRef={fullScreenRef} />
+          <div className="absolute top-1 right-1 m-px flex flex-col gap-2">
+            <FullScreenBtn fullScreenRef={fullScreenRef} />
+            <BgWrapperAndBtn />
+          </div>
           <div className="absolute top-2 left-3 z-20">
             <StatusIndicator />
           </div>
