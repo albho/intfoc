@@ -58,8 +58,8 @@ const Footer = () => {
 
       <IntFocAscii />
       <div className="flex items-center justify-between py-4 border-t border-line text-foreground-1">
-        <span className="font-mono">© 2026 IntFoc</span>
-        <span className="font-mono">
+        <span className="font-mono text-sm">© 2026 IntFoc</span>
+        <span className="font-mono text-sm">
           <a
             href="https://github.com/albho/intfoc"
             target="_blank"
