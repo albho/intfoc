@@ -1,5 +1,7 @@
-import { PomodoroProvider, usePomodoroContext } from './Context';
-import { isCanResetPhase, isCanSkipPhase } from './reducer';
+import { TIMER_LIMITS } from './constants';
+import { usePomodoroContext } from './context';
+import { isCanResetPhase, isCanSkipPhase } from './helpers';
+import { PomodoroProvider } from './provider';
 import {
   Action,
   Phase,
@@ -7,6 +9,8 @@ import {
   type CurrentPhaseIF,
   type PhaseRecordIF,
   type PhaseType,
+  type SettingsLocalStorageIF,
+  type SettingsNotificationIF,
   type SettingsTimerIF,
 } from './types';
 export {
@@ -15,10 +19,13 @@ export {
   isCanSkipPhase,
   Phase,
   PomodoroProvider,
+  TIMER_LIMITS,
   TimerStatus,
   usePomodoroContext,
   type CurrentPhaseIF,
   type PhaseRecordIF,
   type PhaseType,
+  type SettingsLocalStorageIF,
+  type SettingsNotificationIF,
   type SettingsTimerIF,
 };

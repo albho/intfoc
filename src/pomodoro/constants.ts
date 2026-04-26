@@ -1,11 +1,6 @@
-import {
-  Phase,
-  type SettingsIF,
-  type AppStateIF,
-  TimerStatus,
-} from './types';
+import { type SettingsIF } from './types';
 
-const DEFAULT_SETTINGS: SettingsIF = {
+export const DEFAULT_SETTINGS: SettingsIF = {
   timer: {
     focusSec: 25 * 60,
     shortBreakSec: 5 * 60,
@@ -13,19 +8,27 @@ const DEFAULT_SETTINGS: SettingsIF = {
     numIntervalsPerCycle: 4,
     isAutoStart: false,
   },
-};
-
-export const INITIAL_STATE: AppStateIF = {
-  timerStatus: TimerStatus.Paused,
-  settings: DEFAULT_SETTINGS,
-  currentPhase: {
-    phaseType: Phase.Focus,
-    elapsedSec: 0,
-    targetSec: DEFAULT_SETTINGS.timer.focusSec,
+  notification: {
+    isSoundOn: false,
+    volume: 50,
   },
-  lastTickAt: null,
-  focusPhasesInCycle: 0,
-  history: [],
-};
+  localStorage: {
+    isSaveHistory: false,
+    isSaveSettings: false,
+  },
+} as const;
+
+export const TIMER_LIMITS = {
+  focusSec: 120 * 60,
+  shortBreakSec: 120 * 60,
+  longBreakSec: 120 * 60,
+  numIntervalsPerCycle: 20,
+} as const;
 
 export const TICK_INTERVAL_MS = 200;
+
+export const SETTINGS_STORAGE_KEY = 'intfoc-settings';
+
+export const HISTORY_STORAGE_KEY = 'intfoc-history';
+
+export const MAX_HISTORY_ENTRIES = 500;

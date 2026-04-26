@@ -1,0 +1,208 @@
+@import 'tailwindcss';
+
+/* host-grotesk-500 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Host Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  src: url('/fonts/host-grotesk-v5-latin-500.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+/* host-grotesk-600 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Host Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  src: url('/fonts/host-grotesk-v5-latin-600.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+/* geist-mono-500 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 500;
+  src: url('/fonts/geist-mono-v4-latin-500.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+/* geist-mono-600 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 600;
+  src: url('/fonts/geist-mono-v4-latin-600.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html[data-theme-changing] *,
+html[data-theme-changing] *::before,
+html[data-theme-changing] *::after {
+  transition: none !important;
+}
+
+:root {
+  --font-sans: 'Host Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Font sizes */
+  --text-xs: 0.75rem;
+  --text-sm: 0.85rem;
+  --text-base: 0.95rem;
+  --text-lg: 1.15rem;
+  --text-xl: 1.4rem;
+
+  --text-timer: 4.21rem;
+
+  /* Colors */
+  --color-surface-0: #f8f9fb;
+  --color-surface-1: #eef1f5;
+  --color-surface-2: #e4e8ee;
+  --color-surface-3: #d7dde6;
+  --color-glass-card: rgba(210, 218, 230, 0.45);
+  --color-glass-card--hover: rgba(200, 210, 224, 0.75);
+  --color-glass-card-border: rgba(255, 255, 255, 0.35);
+  --color-glass-card-border--hover: rgba(255, 255, 255, 0.7);
+  --color-glass-surface: rgba(255, 255, 255, 0.45);
+  --color-glass-surface--hover: rgba(255, 255, 255, 0.85);
+  --color-foreground-0: #1f2328;
+  --color-foreground-1: #5f6b7a;
+  --color-line: #dde3ea;
+  --color-outline: rgba(60, 72, 88, 0.32);
+
+  --color-accent-0: #00c853;
+  --color-accent-1: #2962ff;
+  --color-accent-2: #a142f4;
+  --color-accent-surface-0: rgba(0, 200, 83, 0.16);
+  --color-accent-surface-1: rgba(41, 98, 255, 0.16);
+  --color-accent-surface-2: rgba(161, 66, 244, 0.16);
+  --color-accent-surface-0--hover: rgba(0, 200, 83, 0.28);
+  --color-accent-surface-1--hover: rgba(41, 98, 255, 0.28);
+  --color-accent-surface-2--hover: rgba(161, 66, 244, 0.28);
+
+  --color-foreground-black: #010101;
+}
+
+.dark {
+  --color-surface-0: #010101;
+  --color-surface-1: #121212;
+  --color-surface-2: #1f242b;
+  --color-surface-3: #2a313a;
+  --color-glass-card: rgba(21, 24, 29, 0.6);
+  --color-glass-card--hover: rgba(30, 34, 40, 0.75);
+  --color-glass-card-border: rgba(200, 210, 225, 0.07);
+  --color-glass-card-border--hover: rgba(200, 210, 225, 0.13);
+  --color-glass-surface: rgba(28, 33, 40, 0.72);
+  --color-glass-surface--hover: rgba(38, 44, 53, 0.85);
+  --color-foreground-0: #e6e8eb;
+  --color-foreground-1: #a3adb8;
+  --color-line: #262c35;
+  --color-outline: #1f242b;
+
+  --color-accent-0: #00e564;
+  --color-accent-1: #2d8cff;
+  --color-accent-2: #c46eff;
+  --color-accent-surface-0: rgba(0, 229, 100, 0.1);
+  --color-accent-surface-1: rgba(45, 140, 255, 0.1);
+  --color-accent-surface-2: rgba(196, 110, 255, 0.1);
+  --color-accent-surface-0--hover: rgba(0, 229, 100, 0.18);
+  --color-accent-surface-1--hover: rgba(45, 140, 255, 0.18);
+  --color-accent-surface-2--hover: rgba(196, 110, 255, 0.18);
+}
+
+/* Standard syntax */
+@media screen and (min-width: 768px) {
+  :root {
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.333rem;
+    --text-xl: 1.777rem;
+
+    --text-timer: 5.61rem;
+  }
+}
+
+/* Tailwind theme tokens */
+@theme {
+  /* Fonts */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Font sizes */
+  --text-xs: var(--text-xs);
+  --text-sm: var(--text-sm);
+  --text-base: var(--text-base);
+  --text-lg: var(--text-lg);
+  --text-timer: var(--text-timer);
+
+  /* Colors */
+  --color-surface-0: var(--color-surface-0);
+  --color-surface-1: var(--color-surface-1);
+  --color-surface-2: var(--color-surface-2);
+  --color-surface-3: var(--color-surface-3);
+  --color-glass-card: var(--color-glass-card);
+  --color-glass-card--hover: var(--color-glass-card--hover);
+  --color-glass-card-border: var(--color-glass-card-border);
+  --color-glass-card-border--hover: var(--color-glass-card-border--hover);
+  --color-glass-surface: var(--color-glass-surface);
+  --color-glass-surface--hover: var(--color-glass-surface--hover);
+  --color-foreground-0: var(--color-foreground-0);
+  --color-foreground-1: var(--color-foreground-1);
+  --color-line: var(--color-line);
+  --color-outline: var(--color-outline);
+
+  --color-accent-0: var(--color-accent-0);
+  --color-accent-1: var(--color-accent-1);
+  --color-accent-2: var(--color-accent-2);
+  --color-accent-surface-0: var(--color-accent-surface-0);
+  --color-accent-surface-1: var(--color-accent-surface-1);
+  --color-accent-surface-2: var(--color-accent-surface-2);
+  --color-accent-surface-0--hover: var(--color-accent-surface-0--hover);
+  --color-accent-surface-1--hover: var(--color-accent-surface-1--hover);
+  --color-accent-surface-2--hover: var(--color-accent-surface-2--hover);
+
+  --color-foreground-black: var(----color-foreground-black);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  color: var(--color-foreground-0);
+  background-color: var(--color-surface-1);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  position: relative;
+  text-decoration: underline;
+
+  background-image: linear-gradient(
+    var(--color-accent-0),
+    var(--color-accent-0)
+  );
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  background-position: left bottom;
+
+  transition:
+    color 250ms ease-out,
+    background-size 250ms ease-out;
+
+  &:hover {
+    color: var(--color-foreground-black);
+    background-size: 100% 100%;
+  }
+}
+
+::selection {
+  background: var(--color-accent-0);
+  color: var(--color-foreground-black);
+}
