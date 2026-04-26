@@ -4,7 +4,7 @@ import {
   Phase,
   TimerStatus,
   usePomodoroContext,
-} from '../../pomodoro';
+} from '../pomodoro';
 
 const GREYS = ['#5f6368', '#6b7280', '#7a8088', '#8a919b'];
 
@@ -14,10 +14,20 @@ const PHASE_COLORS = {
   [Phase.LongBreak]: '#aa00ff',
 } as const;
 
-interface BackgroundClustersProps {
-  density?: number;
-  pixelSize?: number;
-}
+const randomBetween = (min: number, max: number) =>
+  Math.random() * (max - min) + min;
+
+const randomInt = (min: number, max: number) =>
+  Math.floor(randomBetween(min, max + 1));
+
+const randomItem = <T,>(items: T[]): T =>
+  items[Math.floor(Math.random() * items.length)];
+
+const clamp = (value: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, value));
+
+const lerp = (from: number, to: number, amount: number) =>
+  from + (to - from) * amount;
 
 type ClusterCell = {
   x: number;
@@ -37,21 +47,6 @@ type Particle = {
   overlayColor: string | null;
   overlayOffsetX: number;
 };
-
-const randomBetween = (min: number, max: number) =>
-  Math.random() * (max - min) + min;
-
-const randomInt = (min: number, max: number) =>
-  Math.floor(randomBetween(min, max + 1));
-
-const randomItem = <T,>(items: T[]): T =>
-  items[Math.floor(Math.random() * items.length)];
-
-const clamp = (value: number, min: number, max: number) =>
-  Math.min(max, Math.max(min, value));
-
-const lerp = (from: number, to: number, amount: number) =>
-  from + (to - from) * amount;
 
 const createRandomClusterCells = (): ClusterCell[] => {
   const cellCount = randomInt(3, 8);
@@ -148,10 +143,12 @@ const resetParticle = (
   particle.overlayOffsetX = next.overlayOffsetX;
 };
 
-const BackgroundClusters = ({
-  density = 0.25,
-  pixelSize = 8,
-}: BackgroundClustersProps) => {
+interface BgCanvasProps {
+  density?: number;
+  pixelSize?: number;
+}
+
+const BgCanvas = ({ density = 0.25, pixelSize = 8 }: BgCanvasProps) => {
   const { state } = usePomodoroContext();
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -350,4 +347,4 @@ const BackgroundClusters = ({
   );
 };
 
-export default BackgroundClusters;
+export default BgCanvas;

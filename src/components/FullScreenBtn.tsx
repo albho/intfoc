@@ -1,5 +1,5 @@
 import { useEffect, useState, type RefObject } from 'react';
-import { SvgEnterFullScreen, SvgExitFullScreen } from './svgs';
+import { SvgEnterFullScreen, SvgExitFullScreen } from './assets/svgs';
 
 type FullscreenDocument = Document & {
   webkitFullscreenElement?: Element | null;
@@ -10,11 +10,11 @@ type FullscreenElement = HTMLDivElement & {
   webkitRequestFullscreen?: () => Promise<void> | void;
 };
 
-interface FullScreenProps {
+interface FullScreenBtnProps {
   fullScreenRef: RefObject<HTMLDivElement | null>;
 }
 
-const FullScreen = (props: FullScreenProps) => {
+const FullScreenBtn = (props: FullScreenBtnProps) => {
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
@@ -95,4 +95,4 @@ const FullScreen = (props: FullScreenProps) => {
   );
 };
 
-export default FullScreen;
+export default FullScreenBtn;

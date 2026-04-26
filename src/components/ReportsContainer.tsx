@@ -1,9 +1,9 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
-import { TimerStatus, usePomodoroContext } from '../../pomodoro';
-import CurrentCycle from './CurrentCycle';
-import Summary from './Summary';
-import { SvgNext, SvgPrev } from './svgs';
+import { TimerStatus, usePomodoroContext } from '../pomodoro';
+import { SvgNext, SvgPrev } from './assets/svgs';
+import ReportCurrentCycle from './ReportCurrentCycle';
+import ReportSummary from './ReportSummary';
 
 const transitionVariants = {
   enter: (direction: number) => ({
@@ -20,7 +20,7 @@ const transitionVariants = {
   }),
 };
 
-const Report = () => {
+const ReportsContainer = () => {
   const { state } = usePomodoroContext();
   const [pageIndex, setPageIndex] = useState(0);
   const [direction, setDirection] = useState(1);
@@ -30,7 +30,7 @@ const Report = () => {
       id: 'report-current-cycle',
       label: 'Current cycle',
       component: (
-        <CurrentCycle
+        <ReportCurrentCycle
           timerSettings={state.settings.timer}
           isRunning={state.timerStatus === TimerStatus.Running}
           currentPhase={state.currentPhase}
@@ -43,7 +43,10 @@ const Report = () => {
       id: 'report-summary',
       label: 'Summary',
       component: (
-        <Summary currentPhase={state.currentPhase} history={state.history} />
+        <ReportSummary
+          currentPhase={state.currentPhase}
+          history={state.history}
+        />
       ),
     },
   ];
@@ -124,4 +127,4 @@ const Report = () => {
   );
 };
 
-export default Report;
+export default ReportsContainer;

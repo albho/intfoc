@@ -1,15 +1,16 @@
 import { type Dispatch, type SetStateAction, useRef } from 'react';
-import { type SettingsNotificationIF } from '../../pomodoro';
-import { NotifAudio, playNotif } from '../NotifAudioPlayer';
-import SettingsSlider from './Slider';
+import { type SettingsNotificationIF } from '../pomodoro';
+import { playNotif } from './helpers/playNotif';
+import NotifAudioEl from './NotfifAudioEl';
+import Slider from './Slider';
 import Switch from './Switch';
 
-interface NotificationProps {
+interface SettingsNotificationProps {
   notifSettings: SettingsNotificationIF;
   setNotifSettings: Dispatch<SetStateAction<SettingsNotificationIF>>;
 }
 
-const Notification = (props: NotificationProps) => {
+const SettingsNotification = (props: SettingsNotificationProps) => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   return (
@@ -36,7 +37,7 @@ const Notification = (props: NotificationProps) => {
         <label id="settings-field-volume" className="text-sm text-foreground-1">
           Volume
         </label>
-        <SettingsSlider
+        <Slider
           ariaLabelledBy="settings-field-volume"
           value={props.notifSettings.volume}
           onChange={newVolume => {
@@ -48,7 +49,7 @@ const Notification = (props: NotificationProps) => {
         />
       </div>
       <div className="flex-1 flex items-end">
-        <NotifAudio audioRef={audioRef} />
+        <NotifAudioEl audioRef={audioRef} />
         <button
           className="h-8 rounded w-full text-xs font-semibold uppercase border border-line bg-surface-2 disabled:opacity-25 enabled:hover:bg-surface-3 transition duration-250 ease-out"
           disabled={!props.notifSettings.isSoundOn}
@@ -63,4 +64,4 @@ const Notification = (props: NotificationProps) => {
   );
 };
 
-export default Notification;
+export default SettingsNotification;

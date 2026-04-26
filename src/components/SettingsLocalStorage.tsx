@@ -1,13 +1,13 @@
 import { type Dispatch, type SetStateAction } from 'react';
-import { type SettingsLocalStorageIF } from '../../pomodoro';
+import { type SettingsLocalStorageIF } from '../pomodoro';
 import Switch from './Switch';
 
-interface LocalStorageProps {
+interface SettingsLocalStorageProps {
   localStorageSettings: SettingsLocalStorageIF;
   setLocalStorageSettings: Dispatch<SetStateAction<SettingsLocalStorageIF>>;
 }
 
-const LocalStorage = (props: LocalStorageProps) => {
+const SettingsLocalStorage = (props: SettingsLocalStorageProps) => {
   return (
     <div className="flex gap-3">
       <div className="flex-1 flex flex-col gap-1">
@@ -50,4 +50,4 @@ const LocalStorage = (props: LocalStorageProps) => {
   );
 };
 
-export default LocalStorage;
+export default SettingsLocalStorage;

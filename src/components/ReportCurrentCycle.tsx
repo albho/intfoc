@@ -4,53 +4,79 @@ import {
   type PhaseRecordIF,
   type PhaseType,
   type SettingsTimerIF,
-} from '../../pomodoro';
-import PhaseBar from './PhaseBar';
+} from '../pomodoro';
 
-const repeatArr = (arr: PhaseBarIF[], n: number): PhaseBarIF[] => {
-  const result = [];
-  for (let i = 0; i < n; i++) {
-    result.push(...arr);
-  }
-  return result;
+const PHASE_FILL = {
+  [Phase.Focus]: {
+    solid: 'bg-accent-0',
+    light: 'bg-accent-surface-0',
+  },
+  [Phase.ShortBreak]: {
+    solid: 'bg-accent-1',
+    light: 'bg-accent-surface-1',
+  },
+  [Phase.LongBreak]: {
+    solid: 'bg-accent-2',
+    light: 'bg-accent-surface-2',
+  },
 };
 
-const chunkBy2 = (arr: PhaseBarIF[]): PhaseBarIF[][] => {
-  const result = [];
-  for (let i = 0; i < arr.length; i += 2) {
-    result.push([arr[i], arr[i + 1]]);
-  }
-  return result;
-};
-
-export const PhaseBarSchedule = {
+const PhaseBarSchedule = {
   Past: 'Past',
   Current: 'Current',
   Future: 'Future',
 } as const;
 
-export type PhaseBarScheduleType =
+type PhaseBarScheduleType =
   (typeof PhaseBarSchedule)[keyof typeof PhaseBarSchedule];
 
-export interface PhaseBarIF {
+interface PhaseBarIF {
   phaseType: PhaseType;
   targetSec: number;
   elapsedSec: number;
   schedule: PhaseBarScheduleType;
 }
 
-const PHASE_BAR_FUTURE = {
-  elapsedSec: 0,
-  schedule: PhaseBarSchedule.Future,
+const clampProgress = (elapsedSec: number, targetSec: number) => {
+  if (targetSec <= 0) return 0;
+  return Math.max(0, Math.min(elapsedSec / targetSec, 1));
 };
 
-interface CurrentCycleProps {
-  isRunning: boolean;
-  currentPhase: CurrentPhaseIF;
-  history: PhaseRecordIF[];
-  timerSettings: SettingsTimerIF;
-  focusPhasesInCycle: number;
-}
+const phaseBar = (phase: PhaseBarIF, isRunning: boolean) => {
+  const progress = clampProgress(phase.elapsedSec, phase.targetSec);
+
+  const isPastIncomplete =
+    phase.schedule === PhaseBarSchedule.Past && progress < 1;
+
+  const isCurrent = phase.schedule === PhaseBarSchedule.Current;
+
+  return (
+    <div
+      className={[
+        'relative overflow-hidden rounded-md',
+        'transition duration-250 ease-out',
+        isCurrent && isRunning
+          ? 'bg-glass-surface--hover'
+          : isPastIncomplete
+            ? PHASE_FILL[phase.phaseType].light
+            : 'bg-glass-surface',
+      ].join(' ')}
+    >
+      {progress > 0 && (
+        <div
+          className={[
+            'absolute inset-x-0 bottom-0',
+            'transition-[height] duration-250 ease-out',
+            PHASE_FILL[phase.phaseType].solid,
+          ].join(' ')}
+          style={{
+            height: progress < 0.01 ? '1px' : `${progress * 100}%`,
+          }}
+        />
+      )}
+    </div>
+  );
+};
 
 const getPhaseBars = (
   history: PhaseRecordIF[],
@@ -83,17 +109,20 @@ const getPhaseBars = (
   const PHASE_BAR_S = {
     phaseType: Phase.ShortBreak,
     targetSec: timerSettings.shortBreakSec,
-    ...PHASE_BAR_FUTURE,
+    elapsedSec: 0,
+    schedule: PhaseBarSchedule.Future,
   };
   const PHASE_BAR_L = {
     phaseType: Phase.LongBreak,
     targetSec: timerSettings.longBreakSec,
-    ...PHASE_BAR_FUTURE,
+    elapsedSec: 0,
+    schedule: PhaseBarSchedule.Future,
   };
   const PHASE_BAR_F = {
     phaseType: Phase.Focus,
     targetSec: timerSettings.focusSec,
-    ...PHASE_BAR_FUTURE,
+    elapsedSec: 0,
+    schedule: PhaseBarSchedule.Future,
   };
 
   const isCurrInLastInterval =
@@ -125,7 +154,31 @@ const getPhaseBars = (
   }
 };
 
-const CurrentCycle = (props: CurrentCycleProps) => {
+const repeatArr = (arr: PhaseBarIF[], n: number): PhaseBarIF[] => {
+  const result = [];
+  for (let i = 0; i < n; i++) {
+    result.push(...arr);
+  }
+  return result;
+};
+
+const chunkBy2 = (arr: PhaseBarIF[]): PhaseBarIF[][] => {
+  const result = [];
+  for (let i = 0; i < arr.length; i += 2) {
+    result.push([arr[i], arr[i + 1]]);
+  }
+  return result;
+};
+
+interface ReportCurrentCycleProps {
+  isRunning: boolean;
+  currentPhase: CurrentPhaseIF;
+  history: PhaseRecordIF[];
+  timerSettings: SettingsTimerIF;
+  focusPhasesInCycle: number;
+}
+
+const ReportCurrentCycle = (props: ReportCurrentCycleProps) => {
   const phaseCols = chunkBy2(
     getPhaseBars(
       props.history,
@@ -162,8 +215,8 @@ const CurrentCycle = (props: CurrentCycleProps) => {
               gridTemplateRows: `${column[1].targetSec}fr ${column[0].targetSec}fr`,
             }}
           >
-            <PhaseBar phase={column[1]} isRunning={props.isRunning} />
-            <PhaseBar phase={column[0]} isRunning={props.isRunning} />
+            {phaseBar(column[1], props.isRunning)}
+            {phaseBar(column[0], props.isRunning)}
           </div>
         );
       })}
@@ -171,4 +224,4 @@ const CurrentCycle = (props: CurrentCycleProps) => {
   );
 };
 
-export default CurrentCycle;
+export default ReportCurrentCycle;

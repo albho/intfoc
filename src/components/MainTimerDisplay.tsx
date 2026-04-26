@@ -5,8 +5,8 @@ import {
   isCanSkipPhase,
   TimerStatus,
   usePomodoroContext,
-} from '../../pomodoro';
-import Controls from './Controls';
+} from '../pomodoro';
+import MainTimerControls from './MainTimerControls';
 
 const formatHHMMSS = (totalSec: number): string => {
   const safe = Math.max(0, Math.ceil(totalSec));
@@ -18,7 +18,7 @@ const formatHHMMSS = (totalSec: number): string => {
   return hours > 0 ? `${hours}:${mm}:${ss}` : `${mm}:${ss}`;
 };
 
-const Timer = () => {
+const MainTimerDisplay = () => {
   const { state, dispatch } = usePomodoroContext();
 
   const remainingSec =
@@ -43,7 +43,7 @@ const Timer = () => {
       <time aria-live="polite" className="font-mono text-timer">
         {formattedTime}
       </time>
-      <Controls
+      <MainTimerControls
         isCanReset={isCanResetPhase(state.currentPhase.elapsedSec)}
         isCanSkip={isCanSkipPhase(state.currentPhase.elapsedSec)}
         toggleBtnText={isPaused ? 'Start' : 'Pause'}
@@ -59,4 +59,4 @@ const Timer = () => {
   );
 };
 
-export default Timer;
+export default MainTimerDisplay;

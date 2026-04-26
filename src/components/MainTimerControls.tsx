@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
-import { SvgReset, SvgSkip } from './svgs';
+import { SvgReset, SvgSkip } from './assets/svgs';
 
-interface ControlsProps {
+interface MainTimerControlsProps {
   isCanReset: boolean;
   isCanSkip: boolean;
   toggleBtnText: string;
@@ -10,7 +10,7 @@ interface ControlsProps {
   handleToggle: () => void;
 }
 
-const Controls = (props: ControlsProps) => {
+const MainTimerControls = (props: MainTimerControlsProps) => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.code === 'Space') {
@@ -63,4 +63,4 @@ const Controls = (props: ControlsProps) => {
   );
 };
 
-export default Controls;
+export default MainTimerControls;

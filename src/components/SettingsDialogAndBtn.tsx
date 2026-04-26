@@ -8,13 +8,13 @@ import {
   type SetStateAction,
 } from 'react';
 
-interface BtnDialogProps {
+interface SettingsDialogAndBtnProps {
   isOpen: boolean;
   setIsOpen: Dispatch<SetStateAction<boolean>>;
   children: ReactNode;
 }
 
-const BtnDialog = (props: BtnDialogProps) => {
+const SettingsDialogAndBtn = (props: SettingsDialogAndBtnProps) => {
   const dialogId = useId();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const btnRef = useRef<HTMLButtonElement | null>(null);
@@ -141,4 +141,4 @@ const BtnDialog = (props: BtnDialogProps) => {
   );
 };
 
-export default BtnDialog;
+export default SettingsDialogAndBtn;

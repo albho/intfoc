@@ -1,14 +1,14 @@
 import { type ReactNode } from 'react';
-import { SvgUndo } from './svgs';
+import { SvgUndo } from './assets/svgs';
 
-interface SectionHeaderProps {
+interface SettingsSectionHeaderProps {
   svg: ReactNode;
   label: string;
   isUndoDisabled: boolean;
   handleUndoClick: () => void;
 }
 
-const SectionHeader = (props: SectionHeaderProps) => {
+const SettingsSectionHeader = (props: SettingsSectionHeaderProps) => {
   return (
     <div className="flex items-center mb-2">
       {props.svg}
@@ -27,4 +27,4 @@ const SectionHeader = (props: SectionHeaderProps) => {
   );
 };
 
-export default SectionHeader;
+export default SettingsSectionHeader;

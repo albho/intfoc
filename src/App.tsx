@@ -1,14 +1,14 @@
 import { useRef } from 'react';
-import BackgroundClusters from './components/BackgroundClusters';
+import { SvgIntFocLogo } from './components/assets/svgs';
+import BgWrapperAndBtn from './components/BgWrapperAndBtn';
 import Footer from './components/Footer';
-import FullScreen from './components/FullScreen';
-import IntFocLogo from './components/IntFocLogo';
-import NotifAudioPlayer from './components/NotifAudioPlayer';
-import Report from './components/Report';
-import Settings from './components/Settings';
-import Status from './components/Status';
-import ThemeToggle from './components/ThemeToggle';
-import Timer from './components/Timer';
+import FullScreenBtn from './components/FullScreenBtn';
+import MainTimerDisplay from './components/MainTimerDisplay';
+import NotifAudioAutoPlayer from './components/NotifAudioAutoPlayer';
+import ReportsContainer from './components/ReportsContainer';
+import SettingsContainer from './components/SettingsContainer';
+import StatusIndicator from './components/StatusIndicator';
+import ThemeSelect from './components/ThemeSelect';
 import { PomodoroProvider } from './pomodoro';
 
 const IntFoc = () => {
@@ -17,14 +17,14 @@ const IntFoc = () => {
   return (
     <div className="mx-auto min-w-xs max-w-5xl px-3">
       <h1 className="sr-only">IntFoc: Interval Focus Pomodoro Timer</h1>
-      <NotifAudioPlayer />
+      <NotifAudioAutoPlayer />
 
       <div className="flex h-dvh min-h-160 flex-col">
         <header className="flex items-center justify-between py-4">
-          <IntFocLogo />
+          <SvgIntFocLogo />
           <div className="flex items-center gap-4">
-            <ThemeToggle />
-            <Settings />
+            <ThemeSelect />
+            <SettingsContainer />
           </div>
         </header>
 
@@ -32,17 +32,17 @@ const IntFoc = () => {
           ref={fullScreenRef}
           className="relative mb-4 flex flex-1 flex-col bg-surface-0"
         >
-          <BackgroundClusters />
-          <FullScreen fullScreenRef={fullScreenRef} />
+          <BgWrapperAndBtn />
+          <FullScreenBtn fullScreenRef={fullScreenRef} />
           <div className="absolute top-2 left-3 z-20">
-            <Status />
+            <StatusIndicator />
           </div>
 
           <div className="flex flex-5 items-end justify-center z-10">
-            <Timer />
+            <MainTimerDisplay />
           </div>
           <div className="flex flex-4 justify-center z-10">
-            <Report />
+            <ReportsContainer />
           </div>
         </main>
       </div>

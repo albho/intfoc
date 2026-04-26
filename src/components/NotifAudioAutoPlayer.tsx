@@ -1,13 +1,19 @@
 import { useEffect, useRef } from 'react';
-import { type PhaseRecordIF } from '../../pomodoro';
-import { playNotif } from './helpers';
+import { usePomodoroContext } from '../pomodoro';
+import { playNotif } from './helpers/playNotif';
+import NotifAudioEl from './NotfifAudioEl';
 
-export const useNotifAudio = (
-  audioRef: React.RefObject<HTMLAudioElement | null>,
-  history: PhaseRecordIF[],
-  volume: number,
-  isSoundOn: boolean,
-) => {
+const NotifAudioAutoPlayer = () => {
+  const { state } = usePomodoroContext();
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  const {
+    history,
+    settings: {
+      notification: { volume, isSoundOn },
+    },
+  } = state;
+
   const prevHistoryLengthRef = useRef(history.length);
 
   useEffect(() => {
@@ -26,4 +32,10 @@ export const useNotifAudio = (
 
     prevHistoryLengthRef.current = historyLength;
   }, [history, volume, isSoundOn, audioRef]);
+
+  if (!state.settings.notification.isSoundOn) return null;
+
+  return <NotifAudioEl audioRef={audioRef} />;
 };
+
+export default NotifAudioAutoPlayer;

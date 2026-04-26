@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-const text = `
+const ascii = `
 ░▒▓█▓▒░▒▓███████▓▒░▒▓████████▓▒░▒▓████████▓▒░▒▓██████▓▒░ ░▒▓██████▓▒░  
 ░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ ░▒▓█▓▒░   ░▒▓█▓▒░     ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ 
 ░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ ░▒▓█▓▒░   ░▒▓█▓▒░     ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░        
@@ -15,7 +15,7 @@ const IntFocAscii = () => {
   const spansRef = useRef<HTMLSpanElement[]>([]);
   const mouseRef = useRef({ x: -9999, y: -9999 });
 
-  const lines = text.split('\n');
+  const lines = ascii.split('\n');
 
   useEffect(() => {
     const handleMove = (e: MouseEvent) => {

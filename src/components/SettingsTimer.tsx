@@ -4,16 +4,8 @@ import {
   TIMER_LIMITS,
   type PhaseType,
   type SettingsTimerIF,
-} from '../../pomodoro';
+} from '../pomodoro';
 import Switch from './Switch';
-
-const secToMin = (sec: number) => sec / 60;
-const minToSec = (min: number) => min * 60;
-
-interface TimerProps {
-  timerSettings: SettingsTimerIF;
-  setTimerSettings: Dispatch<SetStateAction<SettingsTimerIF>>;
-}
 
 const INTERVALS_KEY = 'intervals';
 
@@ -27,7 +19,15 @@ const isValidNumberInput = (value: string, min: number, max: number) => {
   return Number.isFinite(num) && num >= min && num <= max;
 };
 
-const Timer = (props: TimerProps) => {
+const secToMin = (sec: number) => sec / 60;
+const minToSec = (min: number) => min * 60;
+
+interface SettingsTimerProps {
+  timerSettings: SettingsTimerIF;
+  setTimerSettings: Dispatch<SetStateAction<SettingsTimerIF>>;
+}
+
+const SettingsTimer = (props: SettingsTimerProps) => {
   const [inputs, setInputs] = useState({
     [Phase.Focus]: String(secToMin(props.timerSettings.focusSec)),
     [Phase.ShortBreak]: String(secToMin(props.timerSettings.shortBreakSec)),
@@ -188,4 +188,4 @@ const Timer = (props: TimerProps) => {
   );
 };
 
-export default Timer;
+export default SettingsTimer;

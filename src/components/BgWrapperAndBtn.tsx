@@ -1,8 +1,8 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
-import ClustersCanvas from './ClustersCanvas';
+import BgCanvas from './BgCanvas';
 
-const BackgroundClusters = () => {
+const BgWrapperAndBtn = () => {
   const [isShow, setIsShow] = useState(true);
 
   return (
@@ -17,7 +17,7 @@ const BackgroundClusters = () => {
             transition={{ duration: 0.5, ease: 'easeOut' }}
             className="absolute inset-0"
           >
-            <ClustersCanvas />
+            <BgCanvas />
           </motion.div>
         )}
       </AnimatePresence>
@@ -69,4 +69,4 @@ const BackgroundClusters = () => {
   );
 };
 
-export default BackgroundClusters;
+export default BgWrapperAndBtn;

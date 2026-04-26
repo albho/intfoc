@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Phase, TimerStatus, usePomodoroContext } from '../../pomodoro';
+import { Phase, TimerStatus, usePomodoroContext } from '../pomodoro';
 
 const TYPE_SPEED_MS = 50;
 
-const Status = () => {
+const StatusIndicator = () => {
   const { state } = usePomodoroContext();
   const nextText = state.currentPhase.phaseType;
 
@@ -79,4 +79,4 @@ const Status = () => {
   );
 };
 
-export default Status;
+export default StatusIndicator;

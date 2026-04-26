@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { useState, type ReactNode } from 'react';
-import { SvgDark, SvgLight, SvgSystem } from './svgs';
+import { SvgDark, SvgLight, SvgSystem } from './assets/svgs';
 
 const THEME_STORAGE_KEY = 'theme';
 const THEME_CHANGING_CLASS = 'data-theme-changing';
@@ -74,7 +74,7 @@ const applyTheme = (theme: ThemeType) => {
   });
 };
 
-const ThemeToggle = () => {
+const ThemeSelect = () => {
   const [theme, setThemeState] = useState<ThemeType>(() => getInitialTheme());
 
   const setTheme = (nextTheme: ThemeType) => {
@@ -125,4 +125,4 @@ const ThemeToggle = () => {
   );
 };
 
-export default ThemeToggle;
+export default ThemeSelect;

@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Action, usePomodoroContext } from '../../pomodoro';
-import BtnDialog from './BtnDialog';
-import LocalStorage from './LocalStorage';
-import Notification from './Notification';
-import SectionHeader from './SectionHeader';
-import Timer from './Timer';
-import { SvgLocalStorage, SvgNotification, SvgTimer } from './svgs';
+import { Action, usePomodoroContext } from '../pomodoro';
+import SettingsDialogAndBtn from './SettingsDialogAndBtn';
+import SettingsLocalStorage from './SettingsLocalStorage';
+import SettingsNotification from './SettingsNotification';
+import SettingsSectionHeader from './SettingsSectionHeader';
+import SettingsTimer from './SettingsTimer';
+import { SvgLocalStorage, SvgNotification, SvgTimer } from './assets/svgs';
 
 const deepEqual = (a: Record<any, any>, b: Record<any, any>): boolean => {
   if (a === b) return true;
@@ -27,7 +27,7 @@ const deepEqual = (a: Record<any, any>, b: Record<any, any>): boolean => {
   return aKeys.every(key => deepEqual(a[key], b[key]));
 };
 
-const Settings = () => {
+const SettingsContainer = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   const { state, dispatch } = usePomodoroContext();
@@ -51,7 +51,7 @@ const Settings = () => {
   }, [isOpen]);
 
   return (
-    <BtnDialog isOpen={isOpen} setIsOpen={setIsOpen}>
+    <SettingsDialogAndBtn isOpen={isOpen} setIsOpen={setIsOpen}>
       <div className="py-3 px-4 border-b border-line">
         <h2 className="text-foreground-1">Settings</h2>
       </div>
@@ -62,7 +62,7 @@ const Settings = () => {
             {
               id: 'timer',
               header: (
-                <SectionHeader
+                <SettingsSectionHeader
                   svg={<SvgTimer />}
                   label="Timer"
                   isUndoDisabled={!hasTimerSettingsChanged}
@@ -70,7 +70,7 @@ const Settings = () => {
                 />
               ),
               body: (
-                <Timer
+                <SettingsTimer
                   timerSettings={timerSettings}
                   setTimerSettings={setTimerSettings}
                 />
@@ -79,7 +79,7 @@ const Settings = () => {
             {
               id: 'notification',
               header: (
-                <SectionHeader
+                <SettingsSectionHeader
                   svg={<SvgNotification />}
                   label="Notification"
                   isUndoDisabled={!hasNotifSettingsChanged}
@@ -87,7 +87,7 @@ const Settings = () => {
                 />
               ),
               body: (
-                <Notification
+                <SettingsNotification
                   notifSettings={notifSettings}
                   setNotifSettings={setNotifSettings}
                 />
@@ -96,7 +96,7 @@ const Settings = () => {
             {
               id: 'localStorage',
               header: (
-                <SectionHeader
+                <SettingsSectionHeader
                   svg={<SvgLocalStorage />}
                   label="Local Storage"
                   isUndoDisabled={!hasLocStSettingsChanged}
@@ -104,7 +104,7 @@ const Settings = () => {
                 />
               ),
               body: (
-                <LocalStorage
+                <SettingsLocalStorage
                   localStorageSettings={locStSettings}
                   setLocalStorageSettings={setLocStSettings}
                 />
@@ -148,8 +148,8 @@ const Settings = () => {
           Save Changes
         </button>
       </div>
-    </BtnDialog>
+    </SettingsDialogAndBtn>
   );
 };
 
-export default Settings;
+export default SettingsContainer;
