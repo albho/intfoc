@@ -1,20 +1,10 @@
 # IntFoc — Interval Focus Pomodoro Timer
 
-A browser-based [Pomodoro](https://www.pomodorotechnique.com/) timer built with React and TypeScript, focused on accurate time tracking, predictable and robust state transitions, and a minimal, accessible UI.
+A browser-based [Pomodoro](https://www.pomodorotechnique.com/) timer built with React and TypeScript, with a focus on accurate tracking, flexible settings, and a clean, accessible user experience.
 
-## Overview
+![IntFoc UI — fully responsive on mobile / laptop](./screenshots/intfoc_presentation.png)
 
-IntFoc is a local-first Pomodoro timer that runs entirely in the browser. It supports configurable intervals, cycle-based workflows, and session tracking without requiring a backend.
-
-The project emphasizes correctness (timekeeping, state transitions), thoughtful UI/UX design, and maintainable frontend architecture.
-
-### Preview
-
-![Mobile view](./screenshots/mobile.png)![Desktop view](./screenshots/laptop.png)
-
-![Settings panel](./screenshots/settings.png)
-
-### Core Features
+## Core Features
 
 - Configurable focus, short break, and long break durations
 - Configurable intervals per cycle
@@ -28,7 +18,7 @@ The project emphasizes correctness (timekeeping, state transitions), thoughtful 
 - System / light / dark mode
 - Fullscreen mode
 
-### Usage
+## Getting Started
 
 1. Configure settings in the settings panel
 2. Start/pause via UI or spacebar
