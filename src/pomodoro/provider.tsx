@@ -6,7 +6,6 @@ import {
   getStoredHistory,
   getStoredSettings,
   saveHistory,
-  saveSettings,
 } from './helpers';
 import { pomodoroReducer } from './reducer';
 import { Action, TimerStatus, type AppStateIF } from './types';
@@ -41,12 +40,6 @@ export const PomodoroProvider = ({ children }: PomodoroProviderProps) => {
   };
 
   const [state, dispatch] = useReducer(pomodoroReducer, initialState);
-
-  useEffect(() => {
-    if (state.settings.localStorage.isSaveSettings) {
-      saveSettings(state.settings);
-    }
-  }, [state.settings]);
 
   useEffect(() => {
     if (state.settings.localStorage.isSaveHistory) {

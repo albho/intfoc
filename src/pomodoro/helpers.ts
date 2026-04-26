@@ -193,6 +193,3 @@ export const getDataFromHistory = ({
 };
 
 export const clearHistory = () => localStorage.removeItem(HISTORY_STORAGE_KEY);
-
-export const clearSettings = () =>
-  localStorage.removeItem(SETTINGS_STORAGE_KEY);

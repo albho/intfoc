@@ -13,8 +13,7 @@ export const DEFAULT_SETTINGS: SettingsIF = {
     volume: 50,
   },
   localStorage: {
-    isSaveHistory: false,
-    isSaveSettings: false,
+    isSaveHistory: true,
   },
 } as const;
 
