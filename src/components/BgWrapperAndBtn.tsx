@@ -44,7 +44,7 @@ const BgWrapperAndBtn = () => {
         type="button"
         title={isShow ? 'Hide background' : 'Show background'}
         aria-label={isShow ? 'Hide background' : 'Show background'}
-        className="absolute top-8 right-1 m-px z-20 opacity-50 hover:opacity-100 transition duration-250 ease-out"
+        className="z-20 opacity-50 hover:opacity-100 transition duration-250 ease-out"
         onClick={handleToggle}
       >
         <AnimatePresence mode="wait" initial={false}>
