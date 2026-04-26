@@ -1,4 +1,9 @@
 import {
+  HISTORY_STORAGE_KEY,
+  MAX_HISTORY_ENTRIES,
+  SETTINGS_STORAGE_KEY,
+} from './constants';
+import {
   Phase,
   TimerStatus,
   type AppStateIF,
@@ -90,8 +95,6 @@ export const isCanSkipPhase = (elapsedSec: number) => elapsedSec > 0;
 
 export const isCanResetPhase = (elapsedSec: number) => elapsedSec > 0;
 
-const SETTINGS_STORAGE_KEY = 'intfoc-settings';
-
 export const getStoredSettings = (): SettingsIF | null => {
   try {
     const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
@@ -109,8 +112,6 @@ export const saveSettings = (settings: SettingsIF) => {
   } catch {}
 };
 
-const HISTORY_STORAGE_KEY = 'intfoc-history';
-
 export const getStoredHistory = (): PhaseRecordIF[] => {
   try {
     const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
@@ -123,11 +124,9 @@ export const getStoredHistory = (): PhaseRecordIF[] => {
   }
 };
 
-const MAX_HISTORY = 500;
-
 export const saveHistory = (history: PhaseRecordIF[]) => {
   try {
-    const trimmed = history.slice(-MAX_HISTORY);
+    const trimmed = history.slice(-MAX_HISTORY_ENTRIES);
     localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(trimmed));
   } catch {}
 };
@@ -195,4 +194,5 @@ export const getDataFromHistory = ({
 
 export const clearHistory = () => localStorage.removeItem(HISTORY_STORAGE_KEY);
 
-export const clearSettings = () => localStorage.removeItem(SETTINGS_STORAGE_KEY);
+export const clearSettings = () =>
+  localStorage.removeItem(SETTINGS_STORAGE_KEY);

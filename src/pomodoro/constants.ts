@@ -26,3 +26,9 @@ export const TIMER_LIMITS = {
 } as const;
 
 export const TICK_INTERVAL_MS = 200;
+
+export const SETTINGS_STORAGE_KEY = 'intfoc-settings';
+
+export const HISTORY_STORAGE_KEY = 'intfoc-history';
+
+export const MAX_HISTORY_ENTRIES = 500;

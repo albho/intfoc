@@ -1,17 +1,6 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useReducer,
-  useRef,
-  type ActionDispatch,
-  type ReactNode,
-} from 'react';
-
-import { pomodoroReducer } from './reducer';
-import { Action, TimerStatus, type ActionType, type AppStateIF } from './types';
-
+import { useEffect, useReducer, useRef, type ReactNode } from 'react';
 import { DEFAULT_SETTINGS, TICK_INTERVAL_MS } from './constants';
+import { PomodoroContext } from './context';
 import {
   getDataFromHistory,
   getStoredHistory,
@@ -19,13 +8,8 @@ import {
   saveHistory,
   saveSettings,
 } from './helpers';
-
-interface PomodoroContextValue {
-  state: AppStateIF;
-  dispatch: ActionDispatch<[action: ActionType]>;
-}
-
-const PomodoroContext = createContext<PomodoroContextValue | null>(null);
+import { pomodoroReducer } from './reducer';
+import { Action, TimerStatus, type AppStateIF } from './types';
 
 interface PomodoroProviderProps {
   children: ReactNode;
@@ -47,7 +31,7 @@ export const PomodoroProvider = ({ children }: PomodoroProviderProps) => {
     settings,
   });
 
-  const INITIAL_STATE: AppStateIF = {
+  const initialState: AppStateIF = {
     timerStatus: TimerStatus.Paused,
     settings,
     currentPhase,
@@ -56,7 +40,7 @@ export const PomodoroProvider = ({ children }: PomodoroProviderProps) => {
     history,
   };
 
-  const [state, dispatch] = useReducer(pomodoroReducer, INITIAL_STATE);
+  const [state, dispatch] = useReducer(pomodoroReducer, initialState);
 
   useEffect(() => {
     if (state.settings.localStorage.isSaveSettings) {
@@ -71,6 +55,7 @@ export const PomodoroProvider = ({ children }: PomodoroProviderProps) => {
   }, [state.history, state.settings.localStorage.isSaveHistory]);
 
   const statusRef = useRef(state.timerStatus);
+
   useEffect(() => {
     statusRef.current = state.timerStatus;
   }, [state.timerStatus]);
@@ -81,6 +66,7 @@ export const PomodoroProvider = ({ children }: PomodoroProviderProps) => {
         dispatch({ type: Action.Tick, now: Date.now() });
       }
     }, TICK_INTERVAL_MS);
+
     return () => clearInterval(id);
   }, []);
 
@@ -89,14 +75,4 @@ export const PomodoroProvider = ({ children }: PomodoroProviderProps) => {
       {children}
     </PomodoroContext.Provider>
   );
-};
-
-export const usePomodoroContext = (): PomodoroContextValue => {
-  const ctx = useContext(PomodoroContext);
-  if (!ctx) {
-    throw new Error(
-      'usePomodoroContext must be used inside a <PomodoroProvider>',
-    );
-  }
-  return ctx;
 };
