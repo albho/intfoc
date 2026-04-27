@@ -193,8 +193,8 @@ a {
   background-position: left bottom;
 
   transition:
-    color 250ms ease-out,
-    background-size 250ms ease-out;
+    color 100ms ease-out,
+    background-size 100ms ease-out;
 
   &:hover {
     color: var(--color-foreground-black);

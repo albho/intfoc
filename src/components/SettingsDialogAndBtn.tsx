@@ -56,7 +56,7 @@ const SettingsDialogAndBtn = (props: SettingsDialogAndBtnProps) => {
         {props.isOpen && (
           <motion.div
             aria-hidden="true"
-            className="fixed inset-0 z-40 bg-black/10 backdrop-blur-sm"
+            className="fixed inset-0 z-40 bg-black/10 sm:backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -76,7 +76,7 @@ const SettingsDialogAndBtn = (props: SettingsDialogAndBtnProps) => {
           aria-controls={props.isOpen ? dialogId : undefined}
           className={[
             'relative z-50 aspect-square rounded-full border border-line bg-surface-0 p-1 text-foreground-1',
-            'ring-2 transition duration-250 ease-out',
+            'ring-2 transition duration-100 ease-out',
             props.isOpen ? 'ring-outline' : 'ring-transparent',
             'hover:ring-outline',
           ].join(' ')}
@@ -130,7 +130,7 @@ const SettingsDialogAndBtn = (props: SettingsDialogAndBtnProps) => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -5 }}
               transition={{ duration: 0.15, ease: 'easeOut' }}
-              className="absolute right-0 z-50 mt-2 w-[clamp(300px,calc(100dvw-1.5rem),480px)] rounded-lg border border-line bg-surface-1 shadow-md"
+              className="absolute right-0 z-50 mt-2 w-[clamp(300px,calc(100vw-1.5rem),420px)] rounded-lg border border-line bg-surface-1 shadow-md"
             >
               {props.children}
             </motion.section>

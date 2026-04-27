@@ -86,7 +86,7 @@ const FullScreenBtn = (props: FullScreenBtnProps) => {
       type="button"
       title="Exit fullscreen"
       aria-label="Exit fullscreen"
-      className="opacity-50 hover:opacity-100 transition duration-250 ease-out z-20"
+      className="opacity-50 hover:opacity-100 transition duration-100 ease-out z-20"
       onClick={exitFullscreen}
     >
       <SvgExitFullScreen />
@@ -96,7 +96,7 @@ const FullScreenBtn = (props: FullScreenBtnProps) => {
       type="button"
       title="Enter fullscreen"
       aria-label="Enter fullscreen"
-      className="opacity-50 hover:opacity-100 transition duration-250 ease-out z-20"
+      className="opacity-50 hover:opacity-100 transition duration-100 ease-out z-20"
       onClick={enterFullscreen}
     >
       <SvgEnterFullScreen />

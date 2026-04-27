@@ -74,7 +74,7 @@ const ReportsContainer = () => {
         <button
           type="button"
           aria-label="Previous report"
-          className="absolute left-0 disabled:opacity-25 enabled:hover:opacity-50 transition duration-250 ease-out"
+          className="absolute left-0 disabled:opacity-25 enabled:hover:opacity-50 transition duration-100 ease-out"
           disabled={isFirstPage}
           onClick={goPrev}
         >
@@ -99,7 +99,7 @@ const ReportsContainer = () => {
         <button
           type="button"
           aria-label="Next report"
-          className="absolute right-0 disabled:opacity-25 enabled:hover:opacity-50 transition duration-250 ease-out"
+          className="absolute right-0 disabled:opacity-25 enabled:hover:opacity-50 transition duration-100 ease-out"
           disabled={isLastPage}
           onClick={goNext}
         >

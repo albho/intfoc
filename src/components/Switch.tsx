@@ -25,14 +25,14 @@ const Switch = (props: SwitchProps) => {
 
       <div className="relative flex w-full text-xs">
         <span
-          className={`font-semibold uppercase w-1/2 text-center transition duration-250 ease-out ${
+          className={`font-semibold uppercase w-1/2 text-center transition duration-100 ease-out ${
             props.checked ? 'opacity-50' : ''
           }`}
         >
           Off
         </span>
         <span
-          className={`font-semibold uppercase w-1/2 text-center transition duration-250 ease-out ${
+          className={`font-semibold uppercase w-1/2 text-center transition duration-100 ease-out ${
             props.checked ? '' : 'opacity-50'
           }`}
         >

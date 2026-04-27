@@ -9,7 +9,7 @@ interface SettingsLocalStorageProps {
 
 const SettingsLocalStorage = (props: SettingsLocalStorageProps) => {
   return (
-    <div className="flex-1 flex flex-col gap-1 w-1/2">
+    <div className="flex flex-col gap-1 w-[calc((100%-theme(spacing.3)*2)/3)]">
       <label
         id="settings-field-save-history"
         className="text-sm text-foreground-1"
