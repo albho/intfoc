@@ -7,6 +7,7 @@ import {
   usePomodoroContext,
 } from '../pomodoro';
 import MainTimerControls from './MainTimerControls';
+import { unlockAudio } from './helpers/playNotif';
 
 const formatHHMMSS = (totalSec: number): string => {
   const safe = Math.max(0, Math.ceil(totalSec));
@@ -49,11 +50,14 @@ const MainTimerDisplay = () => {
         toggleBtnText={isPaused ? 'Start' : 'Pause'}
         handleReset={() => dispatch({ type: Action.Reset, now: Date.now() })}
         handleSkip={() => dispatch({ type: Action.Skip, now: Date.now() })}
-        handleToggle={() =>
-          isPaused
-            ? dispatch({ type: Action.Start, now: Date.now() })
-            : dispatch({ type: Action.Pause })
-        }
+        handleToggle={() => {
+          if (isPaused) {
+            unlockAudio();
+            dispatch({ type: Action.Start, now: Date.now() });
+          } else {
+            dispatch({ type: Action.Pause });
+          }
+        }}
       />
     </section>
   );

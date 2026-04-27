@@ -1,41 +1,36 @@
 import { useEffect, useRef } from 'react';
 import { usePomodoroContext } from '../pomodoro';
-import { playNotif } from './helpers/playNotif';
-import NotifAudioEl from './NotfifAudioEl';
+import { disposeAudio, initAudio, playNotif } from './helpers/playNotif';
 
 const NotifAudioAutoPlayer = () => {
-  const { state } = usePomodoroContext();
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-
-  const {
+  const { state: {
     history,
     settings: {
       notification: { volume, isSoundOn },
     },
-  } = state;
+  } } = usePomodoroContext();
 
   const prevHistoryLengthRef = useRef(history.length);
 
   useEffect(() => {
-    if (!isSoundOn) return;
+    initAudio();
+    return () => disposeAudio();
+  }, []);
 
-    const historyLength = history.length;
-    const lastEntry = historyLength > 0 ? history.at(-1) : null;
-
-    const didAddHistoryEntry = historyLength > prevHistoryLengthRef.current;
-    const didCompletePhase =
+  useEffect(() => {
+    const didAddEntry = history.length > prevHistoryLengthRef.current;
+    const lastEntry = history.at(-1);
+    const didComplete =
       lastEntry != null && lastEntry.elapsedSec === lastEntry.targetSec;
 
-    if (didAddHistoryEntry && didCompletePhase) {
-      playNotif(audioRef.current, volume);
+    if (didAddEntry && didComplete && isSoundOn) {
+      playNotif(volume).catch(console.error);
     }
 
-    prevHistoryLengthRef.current = historyLength;
-  }, [history, volume, isSoundOn, audioRef]);
+    prevHistoryLengthRef.current = history.length;
+  }, [history, volume, isSoundOn]);
 
-  if (!state.settings.notification.isSoundOn) return null;
-
-  return <NotifAudioEl audioRef={audioRef} />;
+  return null;
 };
 
 export default NotifAudioAutoPlayer;
