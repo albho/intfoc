@@ -30,9 +30,12 @@ const deepEqual = (a: Record<any, any>, b: Record<any, any>): boolean => {
 const SettingsContainer = () => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const { state, dispatch } = usePomodoroContext();
-
-  const { timer, notification, localStorage } = state.settings;
+  const {
+    state: {
+      settings: { timer, notification, localStorage },
+    },
+    dispatch,
+  } = usePomodoroContext();
 
   const [timerSettings, setTimerSettings] = useState(timer);
   const [notifSettings, setNotifSettings] = useState(notification);
