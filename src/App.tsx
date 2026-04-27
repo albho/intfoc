@@ -41,7 +41,7 @@ const IntFoc = () => {
       <h1 className="sr-only">IntFoc: Interval Focus Pomodoro Timer</h1>
       <NotifAudioAutoPlayer />
 
-      <div className="flex h-dvh min-h-160 flex-col">
+      <div className="flex h-svh min-h-120 flex-col">
         <header className="flex items-center justify-between py-4">
           <SvgIntFocLogo />
           <div className="flex items-center gap-4">
