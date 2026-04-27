@@ -54,7 +54,7 @@ const phaseBar = (phase: PhaseBarIF, isRunning: boolean) => {
     <div
       className={[
         'relative overflow-hidden rounded-md',
-        'transition duration-250 ease-out',
+        'transition duration-100 ease-out',
         isCurrent && isRunning
           ? 'bg-glass-surface--hover'
           : isPastIncomplete
@@ -66,7 +66,7 @@ const phaseBar = (phase: PhaseBarIF, isRunning: boolean) => {
         <div
           className={[
             'absolute inset-x-0 bottom-0',
-            'transition-[height] duration-250 ease-out',
+            'transition-[height] duration-100 ease-out',
             PHASE_FILL[phase.phaseType].solid,
           ].join(' ')}
           style={{

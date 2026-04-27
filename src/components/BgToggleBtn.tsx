@@ -11,7 +11,7 @@ const BgToggleBtn = (props: BgToggleBtnProps) => {
       type="button"
       title={props.isShowBg ? 'Hide background' : 'Show background'}
       aria-label={props.isShowBg ? 'Hide background' : 'Show background'}
-      className="z-20 opacity-50 hover:opacity-100 transition duration-250 ease-out"
+      className="z-20 opacity-50 hover:opacity-100 transition duration-100 ease-out"
       onClick={props.handleToggle}
     >
       <AnimatePresence mode="wait" initial={false}>

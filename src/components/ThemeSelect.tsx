@@ -111,7 +111,7 @@ const ThemeSelect = () => {
               aria-label={option.label}
               aria-pressed={isActive}
               title={labelCapitalized}
-              className={`relative h-full aspect-square grid place-items-center rounded-full hover:opacity-100 transition duration-250 ease-out ${
+              className={`relative h-full aspect-square grid place-items-center rounded-full hover:opacity-100 transition duration-100 ease-out ${
                 isActive ? '' : 'opacity-50'
               }`}
               onClick={() => setTheme(option.label)}

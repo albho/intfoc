@@ -76,7 +76,7 @@ const SettingsDialogAndBtn = (props: SettingsDialogAndBtnProps) => {
           aria-controls={props.isOpen ? dialogId : undefined}
           className={[
             'relative z-50 aspect-square rounded-full border border-line bg-surface-0 p-1 text-foreground-1',
-            'ring-2 transition duration-250 ease-out',
+            'ring-2 transition duration-100 ease-out',
             props.isOpen ? 'ring-outline' : 'ring-transparent',
             'hover:ring-outline',
           ].join(' ')}

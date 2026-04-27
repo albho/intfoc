@@ -129,7 +129,7 @@ const SettingsContainer = () => {
             'w-full p-3 rounded',
             'font-mono font-semibold uppercase bg-surface-2 opacity-25',
             'enabled:opacity-100 enabled:bg-accent-surface-0 enabled:text-accent-0 enabled:hover:bg-accent-surface-0--hover',
-            'transition duration-250 ease-out',
+            'transition duration-100 ease-out',
           ].join(' ')}
           disabled={
             !hasTimerSettingsChanged &&

@@ -62,9 +62,9 @@ const StatusIndicator = () => {
       className={[
         'relative flex items-center gap-2',
         'text-sm font-mono uppercase',
-        'transition duration-250 ease-out',
+        'transition duration-100 ease-out',
         'before:content-[""] before:h-2 before:w-2 before:rounded-full before:ring-3',
-        'before:transition before:duration-250 before:ease-out',
+        'before:transition before:duration-100 before:ease-out',
         state.timerStatus === TimerStatus.Paused
           ? 'opacity-25 before:bg-foreground-1 before:ring-transparent'
           : state.currentPhase.phaseType === Phase.Focus

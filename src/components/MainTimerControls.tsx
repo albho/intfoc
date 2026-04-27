@@ -29,7 +29,7 @@ const MainTimerControls = (props: MainTimerControlsProps) => {
         type="button"
         aria-label="Reset"
         title="Reset"
-        className="p-3 opacity-25 enabled:opacity-100 enabled:hover:opacity-50 transition duration-250 ease-out"
+        className="p-3 opacity-25 enabled:opacity-100 enabled:hover:opacity-50 transition duration-100 ease-out"
         disabled={!props.isCanReset}
         onClick={props.handleReset}
       >
@@ -43,7 +43,7 @@ const MainTimerControls = (props: MainTimerControlsProps) => {
           'flex-grow p-3 rounded-full',
           'text-lg font-mono uppercase bg-glass-card backdrop-blur-sm border border-glass-card-border',
           'hover:bg-glass-card--hover hover:border-glass-card-border--hover',
-          'transition duration-250 ease-out',
+          'transition duration-100 ease-out',
         ].join(' ')}
       >
         {props.toggleBtnText}
@@ -53,7 +53,7 @@ const MainTimerControls = (props: MainTimerControlsProps) => {
         type="button"
         aria-label="Skip"
         title="Skip"
-        className="p-3 opacity-25 enabled:opacity-100 enabled:hover:opacity-50 transition duration-250 ease-out"
+        className="p-3 opacity-25 enabled:opacity-100 enabled:hover:opacity-50 transition duration-100 ease-out"
         disabled={!props.isCanSkip}
         onClick={props.handleSkip}
       >
