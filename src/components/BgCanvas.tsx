@@ -148,7 +148,7 @@ interface BgCanvasProps {
   pixelSize?: number;
 }
 
-const BgCanvas = ({ density = 0.25, pixelSize = 8 }: BgCanvasProps) => {
+const BgCanvas = ({ density = 1, pixelSize = 10 }: BgCanvasProps) => {
   const { state } = usePomodoroContext();
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
