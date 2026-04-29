@@ -1,4 +1,4 @@
-import { useState, type Dispatch, type SetStateAction } from 'react';
+import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 import {
   Phase,
   TIMER_LIMITS,
@@ -19,6 +19,14 @@ const isValidNumberInput = (value: string, min: number, max: number) => {
   return Number.isFinite(num) && num >= min && num <= max;
 };
 
+const clampNumber = (value: string, min: number, max: number) => {
+  const num = Number(value);
+
+  if (!Number.isFinite(num)) return min;
+
+  return Math.min(Math.max(num, min), max);
+};
+
 const secToMin = (sec: number) => sec / 60;
 const minToSec = (min: number) => min * 60;
 
@@ -34,6 +42,20 @@ const SettingsTimer = (props: SettingsTimerProps) => {
     [Phase.LongBreak]: String(secToMin(props.timerSettings.longBreakSec)),
     [INTERVALS_KEY]: String(props.timerSettings.numIntervalsPerCycle),
   });
+
+  useEffect(() => {
+    setInputs({
+      [Phase.Focus]: String(secToMin(props.timerSettings.focusSec)),
+      [Phase.ShortBreak]: String(secToMin(props.timerSettings.shortBreakSec)),
+      [Phase.LongBreak]: String(secToMin(props.timerSettings.longBreakSec)),
+      [INTERVALS_KEY]: String(props.timerSettings.numIntervalsPerCycle),
+    });
+  }, [
+    props.timerSettings.focusSec,
+    props.timerSettings.shortBreakSec,
+    props.timerSettings.longBreakSec,
+    props.timerSettings.numIntervalsPerCycle,
+  ]);
 
   const phases = [
     {
@@ -80,10 +102,22 @@ const SettingsTimer = (props: SettingsTimerProps) => {
     }));
   };
 
-  const handleTimerInputBlur = (inputKey: PhaseType, field: TimerField) => {
+  const handleTimerInputBlur = (
+    inputKey: PhaseType,
+    field: TimerField,
+    maxSec: number,
+  ) => {
+    const maxMin = secToMin(maxSec);
+    const clampedMin = clampNumber(inputs[inputKey], 1, maxMin);
+
     setInputs(prev => ({
       ...prev,
-      [inputKey]: String(secToMin(props.timerSettings[field])),
+      [inputKey]: String(clampedMin),
+    }));
+
+    props.setTimerSettings(prev => ({
+      ...prev,
+      [field]: minToSec(clampedMin),
     }));
   };
 
@@ -104,9 +138,20 @@ const SettingsTimer = (props: SettingsTimerProps) => {
   };
 
   const handleIntervalsBlur = () => {
+    const clamped = clampNumber(
+      inputs[INTERVALS_KEY],
+      1,
+      TIMER_LIMITS.numIntervalsPerCycle,
+    );
+
     setInputs(prev => ({
       ...prev,
-      [INTERVALS_KEY]: String(props.timerSettings.numIntervalsPerCycle),
+      [INTERVALS_KEY]: String(clamped),
+    }));
+
+    props.setTimerSettings(prev => ({
+      ...prev,
+      numIntervalsPerCycle: clamped,
     }));
   };
 
@@ -137,7 +182,7 @@ const SettingsTimer = (props: SettingsTimerProps) => {
               );
             }}
             onBlur={() => {
-              handleTimerInputBlur(phase.key, phase.field);
+              handleTimerInputBlur(phase.key, phase.field, phase.max);
             }}
           />
         </div>
